@@ -71,8 +71,7 @@ export interface RoutePrep {
 }
 
 export function createRoutePrep(queryClient: QueryClient): RoutePrep {
-  const ensure: RoutePrep["ensure"] = (options) =>
-    queryClient.ensureQueryData({ ...options, staleTime: Infinity });
+  const ensure: RoutePrep["ensure"] = (options) => queryClient.ensureQueryData(options);
 
   return {
     ensure,
@@ -81,7 +80,7 @@ export function createRoutePrep(queryClient: QueryClient): RoutePrep {
 }
 ```
 
-- `staleTime: Infinity`를 준비 단계에 지정하면 이미 캐시에 값이 있을 때 전환을 멈추지 않고 즉시 통과하고, 화면 컴포넌트의 `useQuery`가 원래 `staleTime` 기준으로 백그라운드 재조회(`stale-while-revalidate`)를 수행합니다.
+- `ensureQueryData`는 기본값(`revalidateIfStale: false`)에서 캐시에 데이터가 있으면 `staleTime`과 무관하게 전환을 멈추지 않고 즉시 반환하며, 화면 컴포넌트의 `useQuery`가 원래 `staleTime` 기준으로 백그라운드 재조회(`stale-while-revalidate`)를 수행합니다.
 - 사용 중단(deprecated)된 옵션이나 예전 버전 API 대신 현재 설치된 TanStack Query 메이저 버전이 권장하는 시그니처를 씁니다.
 
 ## 3. 변경(Mutation), 무효화, 계정 전환
@@ -97,8 +96,7 @@ export function useUpdateItem(id: string) {
     mutationFn: (payload: UpdateItemInput) =>
       api.patch<Item>(`/api/v1/items/${id}`, payload),
     onSuccess: () => {
-      // 저장 성공 후 재조회 실패가 저장 실패로 전파되지 않게 분리
-      void queryClient.invalidateQueries({ queryKey: ITEM_KEYS.detail(id) });
+      // 저장 성공 후 재조회 실패가 저장 실패로 전파되지 않게 분리 (상위 접두 키로 목록·상세를 함께 무효화)
       void queryClient.invalidateQueries({ queryKey: ITEM_KEYS.all });
     },
   });

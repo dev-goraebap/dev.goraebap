@@ -7,9 +7,9 @@
 준비 영역에 최소 높이를 주고, 대기 표시는 `Suspense`의 대체 화면으로 둡니다.
 
 ```tsx
-<DialogContent>
+<DialogContent className="min-h-[24rem]">
   <Suspense fallback={<SearchLoading />}>
-    <SearchPanel className="min-h-[24rem]" />
+    <SearchPanel />
   </Suspense>
 </DialogContent>
 ```

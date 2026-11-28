@@ -47,7 +47,7 @@ tasks.named('bootJar') {
 DB를 띄우지 않고도 빌드 시점에 타입 안전한 쿼리 코드를 생성하도록 설정합니다.
 
 1. `src/main/resources/db/migration/V1__schema.sql` 파일을 만듭니다.
-2. `build.gradle`의 `jooq` 블록에서 `DDLDatabase`가 `src/main/resources/db/migration/*.sql`을 읽어 `build/generated-sources/jooq` 아래에 코드를 생성하게 설정합니다.
+2. `build.gradle`의 `jooqCodegen` 의존성에 `org.jooq:jooq-meta-extensions`를 추가하고, `jooq` 블록에서 `DDLDatabase`가 `src/main/resources/db/migration/*.sql`을 읽어 `build/generated-sources/jooq` 아래에 코드를 생성하게 설정합니다.
 3. 생성 디렉토리를 `sourceSets.main.java`에 포함하고, `compileJava`가 `jooqCodegen`에 의존하도록 연결합니다.
 
 ```groovy
@@ -97,6 +97,8 @@ tasks.named('test') {
 }
 
 tasks.register('integrationTest', Test) {
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
     useJUnitPlatform { includeTags 'integration' }
     shouldRunAfter tasks.named('test')
 }
@@ -115,4 +117,4 @@ tasks.named('check') {
 ./gradlew bootRun --args='--spring.profiles.active=dev'
 ```
 
-서버가 뜨면 `GET /api/v1/health` 응답과 `GET /api/openapi` 스펙 노출을 확인합니다.
+서버가 뜨면 `GET /api/v1/health` 응답과 `GET /api/openapi` 스펙 노출을 확인합니다(`application.properties`에 `springdoc.api-docs.path=/api/openapi`를 지정하며, 미설정 시 springdoc 기본 경로는 `/v3/api-docs`입니다).

@@ -13,7 +13,7 @@
 | 핵심 | 스타일 · UI | Tailwind CSS v4 (`@tailwindcss/postcss`), `tailwind-variants`, Angular CDK · Angular Aria · Spartan | 디자인 시스템 레시피 + Angular 어댑터 |
 | 선택 | 폼 | `@angular/forms` (Reactive Forms / Signal 기반 폼) | 화면 복잡도에 따라 선택 |
 | 품질 | 포맷 · 린트 | Prettier (`prettier-plugin-tailwindcss`), ESLint (`typescript-eslint`) | 경고 없이 통과 기준 |
-| 품질 | 미사용 코드 · 타입 | Knip, `tsc -p tsconfig.app.json --noEmit` | 템플릿·타입 오류 사전 검출 |
+| 품질 | 미사용 코드 · 타입 | Knip, `ngc -p tsconfig.app.json --noEmit` (`@angular/compiler-cli`) | Angular 템플릿(`strictTemplates`)·타입 오류 사전 검출 |
 
 ## 적용 기준
 

@@ -45,17 +45,18 @@ html {
 
 ## 부드러운 스크롤
 
-마우스 휠의 단계별 스크롤은 긴 문서나 브랜드 페이지를 읽을 때 딱딱하게 끊겨 보일 수 있습니다. CSS의 `scroll-behavior: smooth`는 앵커 이동에만 적용되므로, 휠 스크롤까지 관성으로 부드럽게 다루려면 lenis 같은 전용 라이브러리가 필요합니다.
+마우스 휠의 단계별 스크롤은 긴 문서나 브랜드 페이지를 읽을 때 딱딱하게 끊겨 보일 수 있습니다. CSS의 `scroll-behavior: smooth`는 앵커 이동과 `scrollTo`·`scrollIntoView` 같은 프로그래밍 스크롤에만 적용되므로, 마우스 휠 스크롤까지 관성으로 부드럽게 다루려면 lenis 같은 전용 라이브러리가 필요합니다.
 
 ```ts
 import Lenis from "lenis";
 
 // 빌드 때 정적 페이지를 만드는 서버에는 window가 없다.
-const prefersReducedMotion =
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!prefersReducedMotion) {
-  const lenis = new Lenis({ autoRaf: true });
-  // 언마운트 시 lenis.destroy() 호출
+if (typeof window !== "undefined") {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion) {
+    const lenis = new Lenis({ autoRaf: true });
+    // 언마운트 시 lenis.destroy() 호출
+  }
 }
 
 // 독립 스크롤 컨테이너(사이드바·모달 등)에는 data-lenis-prevent 속성 추가

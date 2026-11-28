@@ -75,10 +75,14 @@ export class ServerState {
     return entry.view;
   }
 
-  /** 키 접두사가 일치하는 항목을 무효화하고 활성 구독만 다시 조회 */
+  /** 키 접두사가 일치하는 항목을 stale 처리하고 활성 구독만 다시 조회 */
   async invalidate(prefix: readonly unknown[]): Promise<void> {
     const targets = [...this.entries.values()].filter((e) => hasPrefix(e.key, prefix));
-    await Promise.allSettled(targets.map((e) => this.load(e)));
+    for (const entry of targets) {
+      entry.fetchedAt = 0;
+    }
+    const activeTargets = targets.filter((e) => e.subscribers > 0);
+    await Promise.allSettled(activeTargets.map((e) => this.load(e)));
   }
 
   /** 로그아웃·계정 전환: 진행 중 요청을 취소하고 세대를 올려 늦은 응답 차단 */
@@ -142,42 +146,63 @@ export class ItemSearchBar {
   protected readonly results = signal<Item[]>([]);
   protected readonly loading = signal(false);
 
+  private debounceTimer: number | null = null;
+  private activeController: AbortController | null = null;
+
   constructor() {
     effect((onCleanup) => {
       const q = this.rawQuery().trim();
+      this.cancelPending();
       if (!q) {
         this.results.set([]);
         this.loading.set(false);
         return;
       }
 
-      const controller = new AbortController();
-      const timer = window.setTimeout(() => {
-        void this.fetchSearch(q, controller.signal);
+      this.debounceTimer = window.setTimeout(() => {
+        this.debounceTimer = null;
+        void this.runSearch(q);
       }, 250);
 
-      onCleanup(() => {
-        window.clearTimeout(timer);
-        controller.abort();
-      });
+      onCleanup(() => this.cancelPending());
     });
   }
 
   protected submitNow() {
     const q = this.rawQuery().trim();
-    if (!q) return;
-    void this.fetchSearch(q);
+    this.cancelPending();
+    if (!q) {
+      this.results.set([]);
+      this.loading.set(false);
+      return;
+    }
+    void this.runSearch(q);
   }
 
-  private async fetchSearch(q: string, signal?: AbortSignal) {
+  private cancelPending() {
+    if (this.debounceTimer !== null) {
+      window.clearTimeout(this.debounceTimer);
+      this.debounceTimer = null;
+    }
+    this.activeController?.abort();
+    this.activeController = null;
+  }
+
+  private async runSearch(q: string) {
+    const controller = new AbortController();
+    this.activeController = controller;
     this.loading.set(true);
     try {
-      const data = await this.api.list({ q }).fetch(signal);
-      this.results.set(data);
+      const data = await this.api.list({ q }).fetch(controller.signal);
+      if (this.activeController === controller) {
+        this.results.set(data);
+      }
     } catch (error) {
       if ((error as Error).name !== "AbortError") throw error;
     } finally {
-      this.loading.set(false);
+      if (this.activeController === controller) {
+        this.loading.set(false);
+      }
     }
   }
 }

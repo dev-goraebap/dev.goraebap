@@ -91,11 +91,12 @@ export default defineConfig({
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "knip": "knip",
-    "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm typecheck && pnpm build"
+    "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm build && pnpm typecheck"
   }
 }
 ```
 
+- `routeTree.gen.ts`는 `vite build`(또는 `vite dev`) 시점에 생성되므로, `check` 스크립트는 `build`를 `typecheck`보다 먼저 실행합니다.
 - ESLint·Prettier·Knip 설정에서 `src/app/router/routeTree.gen.ts`와 `dist/`를 제외합니다.
 
 ## 6. 동작 확인

@@ -37,7 +37,7 @@ summary: 표준 지정 영역에 대응하는 Spring Boot 채택 도구 목록�
 | 코드 포맷 | Spotless (`palantirJavaFormat`) | 자동 포맷, 미사용 import 제거, 어노테이션 정렬 |
 | 컨벤션 검사 | Checkstyle | 코드 규칙 검사 (`maxWarnings = 0`) |
 | 정적 결함 분석 | SpotBugs | 바이트코드 기반 잠재 결함 탐지 |
-| 단위·웹 테스트 | JUnit 5, AssertJ, `spring-boot-starter-webmvc-test`, `spring-security-test` | 컨트롤러·보안·도메인 테스트 |
+| 단위·웹 테스트 | JUnit 6 (Spring Boot 4.x 기본), AssertJ, `spring-boot-starter-webmvc-test`, `spring-security-test` | 컨트롤러·보안·도메인 테스트 |
 
 - `build/generated-sources/` 아래 생성 코드는 Spotless, Checkstyle, SpotBugs 검사에서 제외합니다.
 - 통합 테스트에는 `@Tag("integration")`을 붙여 `test`와 `integrationTest` 태스크로 분리합니다.

@@ -1,5 +1,3223 @@
 {
   "schemaVersion": 1,
   "scale": "1-5",
-  "scores": {}
+  "scores": {
+    "backend/articles/command-and-query.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "단일 DB 경량 CQRS와 컨텍스트 간 조회(결과 보강 대 집합 결정) 기준을 트레이드오프와 함께 명료하게 설명하며 데이터 접근 레퍼런스와도 정확히 정합합니다.",
+      "factIssues": [],
+      "contentHash": "6a267222f950e3f9",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/articles/context-and-layers.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "모듈러 모놀리스 경계, 비대칭 3계층, 애그리거트·피처 분할의 대안과 타협 근거를 균형 있게 서술하고 관련 레퍼런스 규칙과 일관됩니다.",
+      "factIssues": [],
+      "contentHash": "3dec8a8bc0c1b7af",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/articles/sql-first-data-access.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "전통 ORM과 SQL 중심 도구(jOOQ·Drizzle)의 장단점을 도메인 순수성, 쿼리 투명성, AI 협업 리뷰 관점에서 설득력 있게 비교하며 남은 트레이드오프도 솔직히 다룹니다.",
+      "factIssues": [],
+      "contentHash": "dabbf04c730df4b6",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/articles/type-vs-feature-packaging.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "타입 기준과 기능 기준 패키징의 트레이드오프는 명료하지만 도입부에 메타 서술('이 글은 ~ 정리합니다')이 남아 있고 FSD 비유 괄호의 백엔드 레이어 예시가 FSD 자체 레이어처럼 오독될 여지가 있습니다.",
+      "factIssues": [],
+      "contentHash": "8a236d789a14ea9a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/playbooks/new-feature-and-api/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성과 레퍼런스 연결은 깔끔하지만 5단계 체크리스트에서 단위·통합 테스트 통과를 점검하면서도 앞 단계에 컨트롤러·서비스 구현, 테스트 작성, OpenAPI 명세 갱신 절차가 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "61a37e0c887ca4bb",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/playbooks/project-setup/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성을 유지하면서 초기화부터 경계 테스트·동작 확인까지 7단계를 빠짐없이 정리했고 Spring Boot 스택 문서 및 레퍼런스와도 정합합니다.",
+      "factIssues": [],
+      "contentHash": "ed24c28158dce923",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/playbooks/project-setup/springboot.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Gradle 9 호환 integrationTest 설정, jooq-meta-extensions, springdoc OpenAPI 경로 설정까지 보완해 재현성이 정확합니다.",
+      "factIssues": [],
+      "contentHash": "fc6e033411a59ee5",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/api-design/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "HTTP API 경로·상태 코드·DTO 정규화·커서 페이징·OpenAPI 계약 규칙이 프레임워크 중립적으로 명확히 명세되어 있으며 사실·정합성 오류가 없습니다.",
+      "factIssues": [],
+      "contentHash": "6521c9d3e090eefa",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/api-design/springboot.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Spring WebMVC·Bean Validation·springdoc 바인딩과 레코드 정규화 기준은 정확하나, `./gradlew exportOpenApi` 태스크가 연결된 프로젝트 구성 플레이북·표준 라이브러리 문서에 정의되어 있지 않아 정합성이 비어 있습니다.",
+      "factIssues": [],
+      "contentHash": "1f41cc88687ff7d1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/code-style/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "역할별 네이밍·불변성·품질 도구 역할 분리 규칙은 명확하고 정확하나, 공통 문서(`index.md`) 본문에 특정 라이브러리명(`JooqAttachmentRepository`)과 Java 고유 예외 타입(`Throwable`, `Error`)이 포함되어 프레임워크·언어 중립성 원칙과 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "4904c1dc36e96d90",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/code-style/springboot.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Spotless·Checkstyle·SpotBugs 규칙명과 예외 기준, `lombok.config` 키, Java `record` 방어 복사 패턴이 모두 정확하며 관련 프로젝트 구성 문서와 일관됩니다.",
+      "factIssues": [],
+      "contentHash": "f2df43c7ef49e1e2",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/components-and-flow/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "컨텍스트 내부 계층 책임·호출 방향·규모별 분할 기준이 명확하고 도식도 정확하나, 공통 문서(`index.md`) 상단에 특정 스택 이름(`Spring Boot`)을 직접 표기해 프레임워크 중립성 원칙에 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "db6ec0f526d1afbd",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/components-and-flow/springboot.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "공통 계층 구조와 트랜잭션 경계(`readOnly`, `Propagation.MANDATORY`), 피처·애그리거트 분리 규칙이 Spring Boot 어노테이션과 패키지 예시로 정확하고 일관되게 매핑되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "2fdbd09f873add60",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/data-access/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "읽기 전용 트랜잭션 분리 근거를 DB 중립적으로 바로잡아 명령·조회 분리와 컨텍스트 경계 규칙이 명료합니다.",
+      "factIssues": [],
+      "contentHash": "9dad248546fd626c",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/data-access/springboot.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "jOOQ DDLDatabase 파서 주석, SQLite JDBC URL 파라미터, Spring Boot ExceptionTranslatorExecuteListener 출처를 정확히 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "27934150d4ec766e",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/directory-structure/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "업무 컨텍스트와 기술 기반(`shared`) 분리, 컨텍스트 내부 3계층, 의존성 경계 표가 프레임워크 중립적이고 모호함 없이 명세되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "23312d6695868ff3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/directory-structure/springboot.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Gradle·Spring Boot 디렉토리와 패키지 배치, `ArchitectureTest` 금지 import 경계 표가 공통 구조 기준 및 프로젝트 구성 플레이북과 정확히 일치합니다.",
+      "factIssues": [],
+      "contentHash": "76e13c0e57f7ea33",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/error-handling/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "RFC 9457 Problem Details 응답 스키마, 계층별 예외 분류, 에러 코드 접두사, `traceId` 추적 및 로그 레벨 기준이 프레임워크 중립적이고 명확하게 정의되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "6c194d8b3816c9b7",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/error-handling/springboot.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Spring Boot 4·Jackson 3 기준의 예외 매핑과 `ProblemDetail` 처리 기준은 정확하나, `shared.web`의 `GlobalExceptionHandler`가 컨텍스트 접두사 코드(`AUTH_FORBIDDEN`)를 반환하는 방식이 `shared` 독립성·에러 코드 접두사 규칙과 충돌할 여지를 설명하지 않았습니다.",
+      "factIssues": [],
+      "contentHash": "92494043130a9cfe",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/standard-libraries/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "백엔드 표준 지정 영역 12개와 중복 금지·선택 도입·생성 코드 제외·테스트 분리 원칙이 프레임워크 중립적이고 간결하게 명세되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "07e3b7acdd65f3a3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "backend/reference/standard-libraries/springboot.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Spring Boot 4.x 기준 JUnit 6 표기를 반영해 전체 라이브러리 목록과 기준이 최신 스펙과 일치합니다.",
+      "factIssues": [],
+      "contentHash": "054b41acc3e5c9a5",
+      "evaluatedAt": "2026-11-28"
+    },
+    "blog/autonomous-guideline-pipeline.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 워크플로·스크립트·라벨 구조와 정확히 일치하고, 수집과 반영 분리·자동화 경계·한계 성찰까지 담백한 문체로 설득력 있게 서술했습니다.",
+      "factIssues": [],
+      "contentHash": "4f0b5cfc89351c48",
+      "evaluatedAt": "2026-11-28"
+    },
+    "blog/page-transition.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "외부 출처 인용과 전환 API 서술은 정확하나, 본문의 1초 기준 진행 막대 설명과 레퍼런스의 150ms 임계치 사이 연결이 빠졌고 '첫째·둘째·셋째' 기계적 나열이 남아 있습니다.",
+      "factIssues": [],
+      "contentHash": "8bb3fafb6d073a59",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/adaptive-ui/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "적응형 표면 전환 기준과 `bottom-sheet`·`responsive-overlay` 스펙이 명확하고 실제 코드와 일치하나, 모바일 팝오버 유지 허용 여부와 시트 항목 높이(44px vs 48px)가 `composites.mdx`·`spacing.mdx`와 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "904da0d394213471",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/adaptive-ui/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "`ResponsiveDialog`·`ResponsivePopover`·`useIsMobile` API는 실제 `ui-react` 코드와 맞지만, 하단 바 예제에 설명한 `dvh`가 누락되었고 모바일 버튼에 40px 높이의 `size=\"lg\"`를 써서 기준과 어긋납니다.",
+      "factIssues": [
+        "본문(83행)과 주석(92행)은 커스텀 하단 고정 바에 `dvh`와 `safe-area-inset-bottom`을 함께 지정한다고 설명하지만, 실제 예제 코드(93~95행)에는 `env(safe-area-inset-bottom)`만 있고 `dvh` 지정이 빠져 있습니다.",
+        "모바일 실행 버튼 예시(76·94행)에 `Button` `size=\"lg\"`를 사용했으나 실제 `web/packages/design-system/src/recipes/button.ts`의 `lg` 높이는 `h-10`(40px)이어서 공통 문서의 모바일 44px 최소 터치 영역 기준에 미달합니다."
+      ],
+      "contentHash": "56b6b22617e14a15",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/app-shell.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "공간 구조, Inset·Split 배치, 사이드바, 64rem 기준 모바일 전환과 확인 절차까지 프레임워크 중립적으로 명확하게 정의되어 있으며 연결 문서와도 정합합니다.",
+      "factIssues": [],
+      "contentHash": "033e26ff45db5246",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/component-list.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 0,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "37개 컴포넌트를 쓰임별로 간결하게 분류하고 링크를 정확히 연결했으나, 서머리의 '39개' 표기가 실제 표 항목 수(37개) 및 컴포넌트 문서 수와 맞지 않습니다.",
+      "factIssues": [
+        "서머리에 '컴포넌트 39개'라고 명시했으나 실제 본문 표에 나열된 항목과 content/design-system/components/ 하위 문서는 모두 37개(동작·입력 13, 표시·구조 11, 오버레이·탐색 13)이며, design-system/src/recipes/에는 44개 레시피가 있어 숫자가 불일치합니다."
+      ],
+      "contentHash": "bf75d7a2e8bd782d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/accordion/angular.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Spartan의 brnAccordion·brnAccordionItem과 accordionItemVariants() 명칭은 실제 코드와 일치하지만, import와 트리거·패널 구성 및 나머지 레시피가 생략된 3줄 골격이라 바로 실행하기 어렵습니다.",
+      "factIssues": [],
+      "contentHash": "4f4530c845cfc652",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/accordion/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 ui-react Accordion 4개 하위 컴포넌트와 Base UI v1의 Tab 기반 접근성 동작을 정확히 반영했고 쓰임·제약·관련 컴포넌트 구분이 명료합니다.",
+      "factIssues": [],
+      "contentHash": "b854510575a367c5",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/accordion/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-react/components/accordion 내보내기와 Base UI의 배열형 defaultValue 계약을 정확히 따르는 실행 가능한 React 사용 예시입니다.",
+      "factIssues": [],
+      "contentHash": "544cfce9c3dad964",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/alert-dialog/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "alertDialogPopupVariants 레시피명은 실제 디자인 시스템과 맞지만, 미설치된 Spartan(brn-alert-dialog)에 의존하며 배경 막·임포트·내부 버튼 구성을 생략한 스텁입니다.",
+      "factIssues": [
+        "@spartan-ng/brain(brn-alert-dialog)을 전제하지만 실제 @goraebap/ui-angular와 angular-demo에는 해당 패키지와 AlertDialog 어댑터가 없습니다(현재 ui-angular는 @angular/cdk/dialog 기반 GbDialog만 제공).",
+        "alertDialogPopupVariants 임포트·컴포넌트 바인딩과 배경 막(alertDialogBackdropVariants), 제목·설명·취소/실행 버튼 구현이 생략된 스텁입니다."
+      ],
+      "contentHash": "f73fc176b5a2aa33",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/alert-dialog/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "휴대폰 바텀시트 전환 기준을 adaptive-ui/index.mdx·dialog.mdx와 일치시켜 구성·접근성·적응형 규칙이 일관됩니다.",
+      "factIssues": [],
+      "contentHash": "32bf6715c99bca60",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/alert-dialog/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-react API와 Base UI render 패턴을 정확히 따르지만, 상위 index.mdx가 권장한 대상 포함 동사('프로젝트 삭제') 대신 실행 버튼 문구를 '삭제'로만 적었습니다.",
+      "factIssues": [],
+      "contentHash": "63920d7e7118e8be",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/alert/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-angular의 GbAlertDirective 구현·role 분기와 어긋나고 import 및 본문(<p>) 예시가 빠져 있습니다.",
+      "factIssues": [
+        "@goraebap/ui-angular(web/packages/ui-angular/src/display.ts)에 GbAlertDirective(gbAlert) 어댑터가 이미 구현되어 있고 variant가 destructive일 때만 role=\"alert\", 그 외에는 role=\"status\"를 부여하지만, 문서는 어댑터 대신 레시피 직접 호출과 variant: 'info'에 role=\"alert\" 고정을 제시해 실제 구현 및 index.mdx 접근성 기준과 어긋납니다."
+      ],
+      "contentHash": "8ffd9350136fdd8d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/alert/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "역할·접근성·관련 컴포넌트 안내가 정확하고 간결하지만, variant 축(default·info·success·warning·destructive)의 텍스트 명세가 빠져 있고 닫기 기능이 없는 기본 Alert에 '닫기 전까지'라는 표현을 썼습니다.",
+      "factIssues": [],
+      "contentHash": "8d8eda1ce0eea893",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/alert/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@goraebap/ui-react/components/alert의 import 경로와 컴포넌트 사용법이 코드와 정확히 일치하지만, 다른 variant나 상시 안내 시 role 조정 예시는 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "c2f0914453f3c6b1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/autocomplete/angular.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "ARIA combobox·Signal과 autocomplete 레시피 바인딩을 정확히 제시했으나 키보드 화살표 탐색 핸들러 예시는 간략화되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "20f4bfe3f952fe52",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/autocomplete/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "구성·접근성·관련 컴포넌트 안내가 실제 React 구현과 일치하고 명료하지만, 프레임워크 중립이어야 할 공통 문서 본문에 React 전용 훅 이름인 useIsMobile이 직접 노출되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "92c75f48a538aab7",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/autocomplete/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "export 경로와 심볼 이름은 실제 @goraebap/ui-react/components/autocomplete와 일치하지만, import 한 줄만 있고 JSX 사용 예시(items 전달·AutocompleteList 렌더 함수)와 index.mdx에 명시된 AutocompleteEmpty가 누락되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "e5c30ba08eb5a15a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/avatar/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-angular의 GbAvatarComponent(<gb-avatar>) API와 입력 속성에 맞춰 정확히 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "1afcfe96868b2300",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/avatar/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "아바타의 용도와 접근성 기준이 간결하고 정확하나, 공통 문서의 구성 표가 React 전용 하위 컴포넌트명(`AvatarImage`, `AvatarFallback`)을 사용해 단일 컴포넌트인 `ui-angular`(`GbAvatarComponent`) 구조와 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "aad29f51122f2529",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/avatar/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 `@goraebap/ui-react` 경로와 컴포넌트 API는 정확하나, 이니셜 대체 표시만 보여 주고 핵심인 `AvatarImage`(`src`, `alt`)와 `size`/`shape` 사용법이 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "8bd4599b336610ad",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/badge/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "badgeVariants 호출 자체는 유효하지만 실제 @goraebap/ui-angular의 GbBadgeDirective와 불일치하고 import·변형 예시가 없는 1줄 스니펫입니다.",
+      "factIssues": [
+        "실제 @goraebap/ui-angular에는 GbBadgeDirective([gbBadge])가 구현·노출되어 있으나 문서에는 반영되지 않고 레시피 직접 바인딩 1줄만 남아 있습니다.",
+        "Spartan Brain을 쓰지 않는 일반 span 예시에 'Spartan Brain' 문구가 남아 있으며 import와 컴포넌트 클래스 바인딩이 생략되어 있습니다."
+      ],
+      "contentHash": "8f642d351c6e650d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/badge/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "접근성과 관련 컴포넌트 연결 및 프레임워크 중립성은 정확하나, 본문에 badgeVariants의 변형별 쓰임 기준이 빠져 <Demo> 제거 시 선택 근거가 부족합니다.",
+      "factIssues": [],
+      "contentHash": "b3beaf5f6bf32c1a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/badge/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@goraebap/ui-react/components/badge의 실제 export 및 recipes/badge.ts의 주요 variant와 정확히 일치하는 실행 가능한 예제를 제공합니다.",
+      "factIssues": [],
+      "contentHash": "cb829de3c7160a45",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/bottom-sheet/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "레시피 함수명은 실제 코드와 일치하지만 brn-sheet는 스와이프 닫기 제스처와 Base UI 전환 변수를 지원하지 않고 필수 제목·import·본문 예시가 생략되어 보완이 필요합니다.",
+      "factIssues": [
+        "Spartan의 brn-sheet는 Base UI Drawer의 아래로 끌어내려 닫는 제스처나 --drawer-swipe-movement-y·data-[swiping]·data-[starting-style] 속성을 제공하지 않아 bottomSheetPopupVariants()의 전환·스와이프 스타일과 완전히 맞지 않으며, 필수 제목 요소(brnSheetTitle)와 import도 누락되어 있습니다."
+      ],
+      "contentHash": "db4f6701d42834b3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/bottom-sheet/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "7개 구성 요소와 85dvh·내부 스크롤·하단 safe area·64rem 기준이 실제 코드와 정확히 일치하지만, 프레임워크 중립 공통 문서에서 React 전용 래퍼명인 ResponsiveDialog를 직접 언급했습니다.",
+      "factIssues": [],
+      "contentHash": "7fc1cf8cb56a2885",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/bottom-sheet/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-react/components/bottom-sheet의 7개 구성 요소와 Base UI render prop 패턴을 모두 반영한 완전하고 실행 가능한 React 예시입니다.",
+      "factIssues": [],
+      "contentHash": "d7d394856904dd90",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/button/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular 시그널 기반 디렉티브 문법은 최신이나 실제 @goraebap/ui-angular의 GbButtonDirective 구현 일부가 누락되었고 템플릿·링크 사용 예시가 없습니다.",
+      "factIssues": [
+        "문서의 GbButtonDirective 정의가 실제 web/packages/ui-angular/src/button.ts 구현과 어긋납니다(loading 입력 및 data-loading·aria-busy·aria-disabled, data-slot=\"button\", class 입력 및 cn 병합이 누락됨)."
+      ],
+      "contentHash": "25afc057bb485280",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/button/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "해부도·접근성·용어 연결·스택 분리가 깔끔하고 사실 오류는 없지만, 본문 텍스트에 variant(outline 등)·size·shape·loading 변형 명세가 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "904bf06d6485ebe2",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/button/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Button import와 Base UI의 nativeButton={false} 안내가 코드와 정확히 일치하지만, render prop을 이용한 실제 링크 합성 코드와 size·shape·loading 예시가 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "f170f544eff773e7",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/card/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "cardVariants 레시피명은 맞지만 기본 p-6 위에 내부 p-5를 덧씌워 이중 패딩이 생기고, 이미 구현된 ui-angular의 GbCardDirective를 반영하지 못했습니다.",
+      "factIssues": [
+        "cardVariants()의 기본값은 padding: 'default'(p-6)인데 내부에 <div class=\"p-5\">를 중첩해 의도치 않은 이중 패딩이 발생합니다.",
+        "@goraebap/ui-angular에 실제 구현된 GbCardDirective([gbCard])와 angular-demo 사용 방식 대신 임포트 없는 원시 cardVariants() 바인딩만 제시해 코드와 어긋납니다."
+      ],
+      "contentHash": "f6f7a29713dd3fe6",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/card/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "카드 구성과 접근성 원칙이 실제 코드와 일치하지만, padding·interactive 변형 기준이 Demo 밖 본문에는 적혀 있지 않고 CardTitle이 h3 고정이라는 제약도 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "efeb0c3b18d2ac11",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/card/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@goraebap/ui-react의 Card 하위 구성 요소 6종과 Button import·props가 실제 구현과 정확히 일치하며 바로 실행 가능한 간결한 예시입니다.",
+      "factIssues": [],
+      "contentHash": "edffad99006f1103",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/checkbox/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "brn-checkbox와 [(checked)] 바인딩 자체는 유효하지만, checkboxVariants의 상태 셀렉터 및 체크 표시 구현과 맞지 않고 import 문과 접근성 라벨도 빠져 있습니다.",
+      "factIssues": [
+        "checkboxVariants 레시피는 Base UI의 data-[checked]와 네이티브 input:checked 기준으로 체크 상태 스타일과 체크 표시(::after)를 정의하므로, data-state=\"checked\"를 쓰고 내부 아이콘 투영이 필요한 자체 닫힘 <brn-checkbox />에 그대로 입히면 체크 상태와 체크 표시가 의도대로 렌더링되지 않습니다."
+      ],
+      "contentHash": "edfd1a24cba39804",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/checkbox/index.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성과 접근성·관련 컴포넌트 구분이 깔끔하지만, 본문이 안내하는 부분 선택(indeterminate) 상태가 실제 레시피와 어댑터 코드에 구현되어 있지 않습니다.",
+      "factIssues": [
+        "본문에서 전체 선택의 부분 상태(indeterminate) 표현을 용도로 안내하지만, 실제 checkboxVariants 레시피에는 data-[indeterminate] 스타일이 없고 @goraebap/ui-react의 Checkbox도 indeterminate 분기 없이 check 아이콘만 고정 렌더링합니다."
+      ],
+      "contentHash": "2d5a02296d68f85b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/checkbox/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-react/components/checkbox API와 일치하는 실행 가능한 예시이지만, 공통 문서가 권장하는 label 요소 묶기 대신 단독 aria-label만 보여 주고 있어 정합성이 다소 아쉽습니다.",
+      "factIssues": [],
+      "contentHash": "51d2e06284ea5723",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/collapsible/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "구조 태그는 갖췄으나 워크스페이스에 없는 Spartan Brain을 전제로 하며 `@goraebap/design-system/recipes/collapsible` 레시피 바인딩과 import가 빠져 그대로는 스타일이 적용되지 않습니다.",
+      "factIssues": [
+        "워크스페이스(pnpm-workspace.yaml, @goraebap/ui-angular)에 설치되지 않은 @spartan-ng/brain(<brn-collapsible>) 마크업을 사용하면서 실제 디자인 시스템 레시피(collapsibleTriggerVariants, collapsiblePanelVariants) 바인딩과 import를 모두 누락했습니다."
+      ],
+      "contentHash": "e1f39b15a136fe5d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/collapsible/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "단일 보조 영역 접기·펼치기 용도, 키보드 접근성, 관련 컴포넌트 구분이 명확하고 정확하나, 공통 문서의 구성 표가 중립 개념어 대신 React 컴포넌트명(`CollapsibleTrigger`, `CollapsibleContent`)을 그대로 사용합니다.",
+      "factIssues": [],
+      "contentHash": "3bfb7ca35b89efc1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/collapsible/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 `@goraebap/ui-react/components/collapsible`의 3개 구성 요소와 `defaultOpen` prop을 정확히 반영한 간결하고 즉시 실행 가능한 예제입니다.",
+      "factIssues": [],
+      "contentHash": "02b48ea0a5828948",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/combobox/angular.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "ARIA combobox·Signal과 combobox 레시피 바인딩을 정확히 정리했으나 키보드 화살표 이동 핸들러는 간략화되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "063bdfd6199ec009",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/combobox/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "6개 구성 요소와 키보드 접근성·적응형 기준은 정확하나, 공통 index.mdx 본문에 React 전용 훅명(useIsMobile)과 BottomSheet를 직접 적어 프레임워크 중립성에 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "21de28cd46f2917f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/combobox/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "import 경로와 심볼명은 코드와 일치하지만 JSX 사용 예시(items·ComboboxList 렌더 함수)가 전혀 없고 index.mdx에서 안내한 ComboboxEmpty도 import에서 누락되었습니다.",
+      "factIssues": [],
+      "contentHash": "13e5a0995de21b0e",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/context-menu/angular.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "@angular/cdk/menu와 context-menu 레시피 조합을 정확히 제시했으나 전용 Gb* 어댑터는 추후 확장 여지가 있습니다.",
+      "factIssues": [],
+      "contentHash": "9bf4b59195c198cf",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/context-menu/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 ContextMenu 5개 구성 요소와 키보드·터치 대체 기준을 정확히 설명하지만, 프레임워크 중립 공통 문서의 적응형 UI 절에 React 전용 훅 이름인 useIsMobile이 노출되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "f22ae6d73e75429b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/context-menu/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "import 경로와 심볼명은 실제 코드와 일치하지만 import 한 줄만 적혀 있고 실제 JSX 조합 예시와 ContextMenuSeparator·destructive 변형 사용법이 전혀 없습니다.",
+      "factIssues": [],
+      "contentHash": "71154bf214885133",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/dialog/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-angular의 GbDialog·GbDialogPopupDirective·GbDialogCloseDirective 및 BreakpointObserver 반응형 패턴에 맞췄습니다.",
+      "factIssues": [],
+      "contentHash": "7c606d0f975517a9",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/dialog/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "구성 요소 8종·반응형 전환 기준(64rem)·접근성 설명이 코드와 정확히 일치하지만, 공통 문서에 React 전용 문법(showCloseButton={false})과 래퍼 이름(ResponsiveDialog)이 직접 노출되어 프레임워크 중립성이 약합니다.",
+      "factIssues": [],
+      "contentHash": "7389a4ce778484e3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/dialog/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Dialog와 ResponsiveDialog 컴포넌트 이름과 Base UI render prop 사용은 정확하지만, usage에 미사용 DialogClose import가 남아 있고 responsive 예시에는 별도 모듈(@goraebap/ui-react/components/responsive-overlay) import 경로가 누락되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "e86e5b21870d5676",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/drawer/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "drawerPopupVariants와 side 옵션은 실제 레시피와 일치하지만, 미설치된 Spartan(brn-sheet)에 의존하며 배경 막·임포트·내부 구성을 생략한 스텁입니다.",
+      "factIssues": [
+        "@spartan-ng/brain(brn-sheet)을 전제하지만 실제 @goraebap/ui-angular와 angular-demo에는 해당 패키지와 드로어 어댑터가 없습니다.",
+        "drawerPopupVariants 임포트·컴포넌트 바인딩과 배경 막(drawerBackdropVariants), 제목·설명·닫기 버튼 구현이 생략된 스텁입니다."
+      ],
+      "contentHash": "6d5d534caa8f7a8a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/drawer/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "드로어 구성·접근성·관련 컴포넌트 구분이 명확하지만, 공통 index.mdx에 React 전용 JSX 문법(showCloseButton={false})이 직접 노출되어 프레임워크 중립성이 깨집니다.",
+      "factIssues": [],
+      "contentHash": "4c5674334e1cf0ae",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/drawer/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "기본 구조는 실제 ui-react API와 맞지만, swipeDirection=\"right\" 지정이 빠져 Base UI 기본값('down')으로 동작하고 import한 DrawerClose도 미사용 상태입니다.",
+      "factIssues": [
+        "Drawer는 BaseDrawer.Root를 그대로 re-export해 swipeDirection 기본값이 'down'이므로 오른쪽 드로어에서는 swipeDirection=\"right\"를 함께 지정해야 스와이프 닫기 방향이 맞습니다(playgrounds.tsx·Batch2Demos.tsx와 불일치).",
+        "DrawerClose를 import했지만 예시 JSX에서 사용하지 않았습니다."
+      ],
+      "contentHash": "c802206df2dd507a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/input/angular.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "inputVariants 호출 자체는 레시피와 일치하지만 import 문과 접근성 라벨이 빠져 있고, @goraebap/ui-angular에 이미 구현된 GbInputDirective(input[gbInput]) 사용 방식과도 맞지 않습니다.",
+      "factIssues": [],
+      "contentHash": "9894817c8ff09a4d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/input/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "w-full·invalid·disabled와 readOnly 차이·접근성 기준이 실제 코드와 정확히 맞고 중립적이지만, 스킬 빌드 시 데모가 제거되는데도 레시피의 size 변형(sm·default·lg)이 본문 텍스트에 설명되어 있지 않습니다.",
+      "factIssues": [],
+      "contentHash": "e40dd4cac4591079",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/input/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Input의 기본 상태와 invalid 상태를 실행 가능한 예시로 정확히 보여 주지만, 같은 컴포넌트의 index.mdx가 필수로 명시한 label/aria-label 연결과 오류 안내 문구가 예시에서 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "1e68b399ee7080c1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/menu/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @angular/aria/menu와 @goraebap/ui-angular의 GbMenu* 디렉티브 조합으로 정확히 일치시켰습니다.",
+      "factIssues": [],
+      "contentHash": "5fe385e69a5f9583",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/menu/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "메뉴의 구성·키보드 접근성·적응형 전환 기준이 충실하고 정확하나, 프레임워크 중립이어야 할 공통 문서 본문에 React 전용 훅(`useIsMobile`)과 React 컴포넌트명이 직접 노출되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "54e94171aa1adf82",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/menu/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Base UI `render` prop을 활용한 트리거 합성과 `MenuSeparator`, `variant=\"destructive\"` 항목까지 실제 `@goraebap/ui-react` 구현과 정확히 일치하게 보여 줍니다.",
+      "factIssues": [],
+      "contentHash": "dd930bf64f42bacc",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/menubar/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "menubarVariants 바인딩만 남긴 1줄 스텁으로 하위 메뉴 구성·import가 빠져 있고 @goraebap/ui-angular의 @angular/aria/menu 기반 구조와도 어긋납니다.",
+      "factIssues": [
+        "import와 하위 메뉴 트리거(menubarTriggerVariants) 구성이 모두 '...'로 생략되어 있으며, recipes/menubar.ts의 menubarTriggerVariants는 Base UI 전용 data-[popup-open] 속성에 의존해 Spartan/Angular 환경에서 열림 상태 스타일이 그대로 동작하지 않을 수 있습니다."
+      ],
+      "contentHash": "5cea26fc250094be",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/menubar/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "키보드 접근성과 Navigation Menu·Menu와의 역할 경계는 명확하나, Menubar와 Menu·MenuTrigger의 조합을 설명하는 구성 섹션이 빠져 <Demo> 없이 구조를 파악하기 어렵습니다.",
+      "factIssues": [],
+      "contentHash": "8cf15c83d7d9a4f3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/menubar/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "ui-react의 Menubar·menubarTriggerVariants 및 Menu 계열 import 경로는 정확하지만 실제 조합 JSX 예제가 없어 menubarTriggerVariants 적용 방식을 알 수 없습니다.",
+      "factIssues": [],
+      "contentHash": "50e6bab5252b7fe1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/navigation-menu/angular.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "nav[brnNavigationMenu] 셀렉터는 실제 Spartan Brain 스펙과 맞지만, 1줄 자리표시자만 있고 import와 하위 구조 및 recipes/navigation-menu.ts의 레시피 4종 적용법이 모두 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "9e100aa55ac508cb",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/navigation-menu/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 NavigationMenu 7개 하위 컴포넌트 역할과 aria-label·aria-current·모바일 Drawer 전환 기준을 명확하고 정확하게 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "d2fa762142567992",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/navigation-menu/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "7개 심볼의 import 경로는 실제 코드와 일치하지만 import 한 줄만 제시하고 중첩 구조와 NavigationMenuViewport 배치 예시가 빠져 바로 따라 쓰기 어렵습니다.",
+      "factIssues": [],
+      "contentHash": "9b075f6ebf5abb59",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/otp-field/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-angular의 GbOtpFieldComponent(<gb-otp-field [length] [(value)]>) 사용법으로 정확히 맞췄습니다.",
+      "factIssues": [],
+      "contentHash": "fb7a592711b244ea",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/otp-field/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "구성·키보드 접근성·모바일 입력 속성 안내가 정확하고 프레임워크 중립적이지만, 필수 length 제약이나 mask·완료 콜백·기본 numeric/one-time-code 동작 설명은 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "dbfccf55410640a0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/otp-field/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Base UI OTPField의 필수 length={6}와 import 경로가 코드와 정확히 일치하지만, index.mdx에서 권장한 aria-label과 값 제어·완료 처리(onValueComplete) 예시가 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "9532938fc1b90f26",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/popover/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@angular/cdk/overlay와 popoverPopupVariants, BreakpointObserver 기반 휴대폰 바텀시트 전환 패턴을 정확히 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "06dd62fa8dd4ea45",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/popover/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "팝오버 구성·접근성·64rem 바텀시트 전환 기준이 실제 코드 및 adaptive-ui 문서와 일치하지만, 공통 index.mdx에 React 전용 ResponsivePopover와 mobile=\"popover\" prop을 직접 적어 프레임워크 중립성이 떨어집니다.",
+      "factIssues": [],
+      "contentHash": "074bfa45ac2fe25a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/popover/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Popover와 ResponsivePopover 컴포넌트명·render 패턴은 실제 코드와 정확히 맞지만, responsive 예시에 별도 모듈(@goraebap/ui-react/components/responsive-overlay)의 import 경로가 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "2ccb7369e9878c35",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/preview-card/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@angular/cdk/overlay와 previewCardPopupVariants, Angular 17+ &#64; 이스케이프 및 유효한 href 링크를 정확히 반영했습니다.",
+      "factIssues": [],
+      "contentHash": "dae3858ad994684f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/preview-card/index.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 0,
+        "toneAndStructure": 1
+      },
+      "reason": "용도·터치 환경 대체·관련 컴포넌트 안내가 명확하지만, 열림 지연 관리 책임을 구버전 Base UI 기준으로 PreviewCard(Root)에 귀속해 서술하고 있습니다.",
+      "factIssues": [
+        "구성 표에서 PreviewCard(Root)가 열림 지연을 관리한다고 서술했으나, 현재 채택된 @base-ui/react 1.x에서는 delay·closeDelay 속성이 Root가 아닌 PreviewCard.Trigger(PreviewCardTrigger)에 위치합니다."
+      ],
+      "contentHash": "ad812f89e6305551",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/preview-card/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "import 경로와 세 컴포넌트 이름은 실제 코드와 일치하지만, 실제 JSX 조합 예시가 전혀 없이 import 한 줄만 남아 있어 사용법 슬롯을 채우지 못합니다.",
+      "factIssues": [],
+      "contentHash": "6074c8c888a54adf",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/progress/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 레시피 함수명은 일치하지만 워크스페이스에 없는 Spartan Brain을 전제로 하며 import와 `progress/index.mdx`에서 요구한 `aria-label`·수치 표기가 누락되었습니다.",
+      "factIssues": [
+        "워크스페이스(@goraebap/ui-angular, pnpm-workspace.yaml)에 설치되지 않은 @spartan-ng/brain(<brn-progress>)을 전제로 하며, progressTrackVariants/progressIndicatorVariants의 import가 빠져 있습니다."
+      ],
+      "contentHash": "ca34e959310ce2a0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/progress/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "용도와 접근성 안내, 관련 컴포넌트 구분은 정확하고 프레임워크 중립적이나, 구성 요소(트랙·인디케이터)와 `shape`·확정/불확정 상태 제약 설명이 빠져 깊이가 얇습니다.",
+      "factIssues": [],
+      "contentHash": "ddf8d899c2e33353",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/progress/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 `Progress` API는 정확하나, 같은 문서의 접근성 규칙(`aria-label`과 작업 이름·퍼센트 수치 병기)을 반영하지 않은 한 줄짜리 막대 예시만 제시합니다.",
+      "factIssues": [],
+      "contentHash": "11812dadfd110028",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/radio-group/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "radioItemVariants()의 input:checked 규칙에 맞는 네이티브 input[type=radio]와 Signal 바인딩으로 정확히 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "369ac87ec881bcef",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/radio-group/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 컴포넌트 구성·키보드 접근성·라벨 연결 규칙·관련 컴포넌트 경계가 코드와 일치하며 프레임워크 중립적이고 간결합니다.",
+      "factIssues": [],
+      "contentHash": "ab1738c7511d3c95",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/radio-group/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "ui-react의 RadioGroup·RadioGroupItem 사용법과 label 감싸기는 코드와 일치하지만, index.mdx 접근성 규칙에서 요구한 그룹의 aria-label 또는 fieldset·legend가 예제에 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "ddd57f4adcb51377",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/scroll-area/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "scrollAreaRootVariants() 이름은 실제 레시피와 일치하지만 외부 패키지 출처와 import, 고정 높이 지정 없이 1줄 자리표시자만 제시해 재현성이 떨어집니다.",
+      "factIssues": [
+        "<ng-scrollbar>는 별도 서드파티 패키지(ngx-scrollbar) 컴포넌트이나 저장소의 Angular 표준 라이브러리 문서와 본문 어디에도 패키지 출처·import가 명시되지 않았으며, 스크롤 동작에 필수인 고정 높이 지정과 나머지 스크롤바 레시피 연결도 누락되어 있습니다."
+      ],
+      "contentHash": "c2d28365a69f6cd9",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/scroll-area/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 ui-react 구현(세로 스크롤바 기본 제공)과 Table 위임 경계를 정확히 반영했습니다.",
+      "factIssues": [],
+      "contentHash": "3b277917c1766897",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/scroll-area/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-react/components/scroll-area 내보내기와 고정 높이(h-40) 지정은 정확하지만 내부 본문이 생략 기호(...)로 남아 있어 스크롤 예시의 완성도가 다소 아쉽습니다.",
+      "factIssues": [],
+      "contentHash": "8ae2514d45462392",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/select/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@angular/cdk/overlay와 selectTrigger·selectPopup·selectItem 레시피 및 data-[selected] 규약을 정확히 연결했습니다.",
+      "factIssues": [],
+      "contentHash": "8988a795fdaa528a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/select/index.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "구성 6종·접근성·관련 컴포넌트 경계는 코드와 정확히 일치하지만, 공통 문서에 React 전용 훅 이름(useIsMobile)을 직접 적었고 SelectTrigger의 size 변형 설명도 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "9992c92701e3a355",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/select/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "컴포넌트 import와 기본 구조는 코드와 일치하지만 Base UI의 SelectValue 라벨 해석 조건(items 또는 children 필요)을 놓쳤고 SelectTrigger의 aria-label도 빠져 있습니다.",
+      "factIssues": [
+        "Base UI Select는 Select에 items prop을 넘기거나 SelectValue에 children(표시 라벨 또는 렌더 함수)을 전달하지 않으면 <SelectValue />가 SelectItem의 라벨(App Theme) 대신 원시 값(app)을 출력합니다(실제 데모 Batch1Demos.tsx도 SelectValue에 라벨을 직접 넘김)."
+      ],
+      "contentHash": "a3e61dcbd6a0b3ce",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/separator/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "separatorVariants 레시피명과 orientation 옵션은 맞지만, 이미 구현된 ui-angular의 GbSeparatorDirective 대신 미설치된 brn-separator를 쓰고 wave SVG 마크업도 생략했습니다.",
+      "factIssues": [
+        "@goraebap/ui-angular에 실제 구현된 GbSeparatorDirective([gbSeparator])와 angular-demo 사용 방식 대신 미설치된 @spartan-ng/brain(<brn-separator>)과 임포트 없는 separatorVariants()를 안내해 코드와 불일치합니다.",
+        "wave 예시는 실제 물결 SVG 마크업을 '...'로 생략해 그대로 재현할 수 없습니다."
+      ],
+      "contentHash": "0be748fa58d98f65",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/separator/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "구분선의 용도와 접근성 기준이 명확하지만, 공통 index.mdx에 React 어댑터 전용인 variant='wave' prop과 MenuSeparator 명칭이 직접 들어가 프레임워크 중립성이 떨어집니다.",
+      "factIssues": [],
+      "contentHash": "b5442fd1386aa6e6",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/separator/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 Separator import 경로와 기본·wave 사용법이 정확하지만, Demo가 제거되는 스킬 문맥에서도 참고할 수 있는 orientation=\"vertical\" 및 stretch 예시가 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "45db03d53db4d89b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/skeleton/angular.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "skeletonVariants({ shape: 'line' })와 aria-hidden=\"true\" 지정은 정확하지만, import 문과 크기 지정 예시가 빠져 있고 @goraebap/ui-angular의 GbSkeletonDirective([gbSkeleton])와 정합성이 맞지 않습니다.",
+      "factIssues": [],
+      "contentHash": "2818acb4d7388190",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/skeleton/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "로딩 자리 표시 용도와 aria-hidden·aria-busy 접근성 규칙이 실제 구현과 정확히 맞고 중립적이지만, 스킬 빌드 시 데모가 제거되는 환경에서 shape 변형(line·block·rounded·circle) 설명이 본문에 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "62fd7ffd166d6431",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/skeleton/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Skeleton의 circle·line 변형과 크기 지정 예시가 실제 구현과 정확히 일치하지만, 공통 문서가 강조한 컨테이너의 aria-busy=\"true\" 속성이 래퍼 div에 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "feec4f93bcb14d9b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/slider/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 recipes/slider.ts의 sliderNativeVariants와 --slider-value CSS 변수·aria-label을 정확히 적용했습니다.",
+      "factIssues": [],
+      "contentHash": "94c848eba491f88d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/slider/index.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "키보드 접근성과 관련 컴포넌트 구분은 정확하나, 구성 요소(트랙·인디케이터·손잡이)와 범위·`step` 제약 설명이 빠져 있고 터치 제어(`touch-none`) 설명이 공유 레시피가 아닌 React 어댑터 구현에만 해당합니다.",
+      "factIssues": [],
+      "contentHash": "a5ab065b08259a70",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/slider/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 `@goraebap/ui-react`의 `Slider` API와 `aria-label` 지정은 정확하나, `index.mdx`에서 권장한 현재 값 수치 병기와 제어(`value`/`onValueChange`)·`min`/`max`/`step` 예시는 생략되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "7d658a3027e03f25",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/switch/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "switchTrackVariants·switchThumbVariants의 data-[checked] 규약과 ARIA role=switch·Signal 상태를 정확히 맞췄습니다.",
+      "factIssues": [],
+      "contentHash": "5e3953d7bc3a99fa",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/switch/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "쓰임과 키보드·라벨 접근성 기준은 정확하나, recipes/switch.ts의 shape(default·pill) 및 ui-react의 compact·size 변형 기준이 본문에 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "a614d02f5ce999aa",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/switch/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "ui-react의 Switch import와 aria-label 지정은 정확하지만, 제어 상태(checked·onCheckedChange)·shape 옵션이나 index.mdx에서 권장한 label 연결 예시가 빠져 단편적입니다.",
+      "factIssues": [],
+      "contentHash": "86ebe70b1a2227cc",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/table/angular.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "tableVariants() 함수명은 실제 레시피와 일치하지만, index.mdx가 설명한 가로 스크롤 래퍼와 thead·tbody·행·셀 레시피 3종 및 import가 모두 빠진 1줄 자리표시자입니다.",
+      "factIssues": [],
+      "contentHash": "a2730268f0c2cf40",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/table/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 Table 6개 구성 요소와 가로 스크롤 래퍼 동작, caption·aria-labelledby·scope·빈 상태 접근성 기준이 코드 및 용어집과 정확히 일치합니다.",
+      "factIssues": [],
+      "contentHash": "4ff02ceadcbcd45c",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/table/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "6개 컴포넌트 import와 실행 가능한 JSX 구조는 실제 코드와 일치하지만, index.mdx 접근성 절에서 권장한 caption·aria-labelledby·scope 속성이 예시에 반영되지 않았습니다.",
+      "factIssues": [],
+      "contentHash": "2de7c06d14397861",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/tabs/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "tabsListVariants·tabsTriggerVariants의 data-[active] 규약과 ARIA tablist/tab/tabpanel 구조를 정확히 구현했습니다.",
+      "factIssues": [],
+      "contentHash": "746af51adf673ff3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/tabs/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "쓰임, 구성 4종, 키보드 접근성, URL 전환 경계, 관련 컴포넌트 구분이 코드와 정확히 일치하며 프레임워크 중립성과 문체도 깔끔합니다.",
+      "factIssues": [],
+      "contentHash": "3c885a7c48340e4f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/tabs/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 0,
+        "toneAndStructure": 1
+      },
+      "reason": "React Tabs 컴포넌트 사용법과 import는 정확하지만 예시 문구의 Angular 스택 설명이 현재 저장소 구현(@angular/aria·@angular/cdk)과 어긋납니다.",
+      "factIssues": [
+        "예시 본문(13행)에서 Angular 어댑터를 '@spartan-ng/brain + 같은 스타일 레시피'로 설명하지만, 실제 저장소의 @goraebap/ui-angular 패키지는 @spartan-ng/brain 대신 @angular/aria와 @angular/cdk를 사용합니다."
+      ],
+      "contentHash": "86dfcd34a45db8b2",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/textarea/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "textareaVariants 레시피명은 실제 코드와 맞지만, 이미 구현된 ui-angular의 GbTextareaDirective 대신 임포트 없는 원시 바인딩을 쓰고 필수 label·aria-label도 빠뜨렸습니다.",
+      "factIssues": [
+        "@goraebap/ui-angular에 실제 구현된 GbTextareaDirective(textarea[gbTextarea])와 angular-demo 사용 방식 대신 임포트 없는 원시 textareaVariants() 바인딩만 제시해 코드와 어긋납니다."
+      ],
+      "contentHash": "749476c28e850f23",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/textarea/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성을 유지하면서 유효성 오류 상태·키보드 동작·label 및 글자 수 안내 등 접근성 기준이 실제 React·Angular 어댑터 구현과 정확히 일치합니다.",
+      "factIssues": [],
+      "contentHash": "56bc0d92dd54a884",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/textarea/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "import 경로와 Textarea 사용법은 실제 코드와 일치하지만, 상위 index.mdx가 필수로 명시한 label·aria-label 연결 없이 placeholder만 작성했습니다.",
+      "factIssues": [],
+      "contentHash": "690989d8f06244d6",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toast/angular.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "ngx-sonner의 toast 호출 문법 자체는 유효하지만 토스트 렌더링에 필수인 <ngx-sonner-toaster /> 루트 배치가 빠져 있고, 디자인 시스템 toast 레시피나 Angular 표준 라이브러리 문서와도 연결되지 않습니다.",
+      "factIssues": [],
+      "contentHash": "39f829a41588a3d2",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toast/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "비모달 알림 용도와 Alert·Alert Dialog와의 경계가 간결하고 프레임워크 중립적으로 정리되어 있지만, 스킬 빌드 시 데모가 제거되는데도 variant(default·success·destructive) 구분이 본문 텍스트에 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "97fcd03ef03d72e6",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toast/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "ToastProvider와 useToastManager의 export 경로와 개념 설명은 실제 코드와 일치하지만, 실행 가능한 JSX 예시와 add({ title, description, type }) 옵션 구조가 주석 한 줄로만 축약되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "1ccec6f55a9ffdae",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toggle-group/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "toggleGroupVariants·toggleVariants의 data-[pressed] 규약과 aria-pressed·Signal 상태를 정확히 연결했습니다.",
+      "factIssues": [],
+      "contentHash": "6f3404d7af6a2dfd",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toggle-group/index.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "구성 요소와 키보드 탐색·접근성 및 관련 컴포넌트 경계는 명확하나, recipes/toggle-group.ts의 shape(default·pill)와 단일·다중 선택 기준이 본문에 구체적으로 서술되지 않았습니다.",
+      "factIssues": [],
+      "contentHash": "95582b533e2aa312",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toggle-group/react.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Base UI 기반 배열 defaultValue와 shape=\"pill\" 사용법은 ui-react 코드와 정확히 일치하지만, index.mdx 접근성 규칙에서 명시한 ToggleGroup의 aria-label이 예제에서 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "d10398f68585b462",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toggle/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "`toggleVariants` 레시피 호출은 맞지만 미설치 Spartan Brain(`brnToggle`)을 전제로 하며 import·눌림 상태 바인딩이 없고 `'고정됨'` 라벨이 `toggle/index.mdx`의 라벨 고정 원칙과 충돌합니다.",
+      "factIssues": [
+        "워크스페이스에 설치되지 않은 @spartan-ng/brain(brnToggle)을 전제로 하며 toggleVariants의 import와 눌림 상태 바인딩이 빠져 있고, recipes/toggle.ts는 Base UI의 data-[pressed] 속성을 기준으로 눌림 스타일을 적용합니다."
+      ],
+      "contentHash": "d64e92cef2901aa5",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toggle/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "토글 버튼의 용도, 키보드 접근성과 라벨 고정 원칙, 관련 컴포넌트 경계가 프레임워크 중립적으로 명확하게 정리되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "71c24b6a6dd3d310",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/toggle/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 `@goraebap/ui-react`의 `Toggle` API는 정확하나, 해제 시에도 상태 표현이 남는 `'고정됨'` 라벨을 사용해 `toggle/index.mdx`의 라벨 고정 원칙과 어긋나고 제어 상태나 아이콘 토글 예시가 부족합니다.",
+      "factIssues": [],
+      "contentHash": "04442ce195c6fb65",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/tooltip/angular.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@angular/cdk/overlay와 tooltipPopupVariants, aria-describedby·role=tooltip 접근성 연결을 정확히 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "ac48ee24f4633053",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/tooltip/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 Tooltip 4개 하위 컴포넌트 역할과 호버·포커스 동작, 터치 기기 및 비대화형 제약, 관련 컴포넌트 구분을 정확하고 간결하게 설명했습니다.",
+      "factIssues": [],
+      "contentHash": "b2cc8a639218ca88",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/components/tooltip/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "실제 @goraebap/ui-react/components/tooltip·button 내보내기와 Base UI render prop, TooltipProvider 조합을 정확히 보여 주는 실행 가능한 예시입니다.",
+      "factIssues": [],
+      "contentHash": "5be6a6253887ddd1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/composites.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "조합 컴포넌트별 책임과 보안(iframe `sandbox`)·편집기 동작 기준은 상세하지만, 모바일 팝오버 금지 단정과 바텀시트 여백 수치가 실제 `ui-react`·`design-system` 코드 및 `adaptive-ui` 문서와 다릅니다.",
+      "factIssues": [
+        "33행에서 '휴대폰에 팝오버를 두지 않습니다'라고 단정하지만, 실제 `ui-react`의 `ResponsivePopover`는 `mobile=\"popover\"` 옵션을 제공하며 `adaptive-ui/index.mdx`도 짧은 안내의 모바일 팝오버 유지를 허용합니다.",
+        "33행의 시트 여백 기준(손잡이 위 24px, 좌우 12px, 아래 20px)이 실제 `web/packages/design-system/src/recipes/bottom-sheet.ts`(`px-6 pt-3 pb-6`, 좌우·아래 24px) 및 `recipes/drawer.ts` 구현과 다릅니다."
+      ],
+      "contentHash": "517984bbf297c029",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/content-and-review.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "화면 문구 선별 기준, 읽기·편집 분리 계약, 단계별·뷰포트별 검증 절차가 구체적이고 연결 문서들과 일관됩니다.",
+      "factIssues": [],
+      "contentHash": "a61edad5431e86f2",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/creation-form.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "작성 양식의 표면별 크기·초점·검증·초안 보존 규칙과 확인 절차가 명확하며 관련 레퍼런스 및 다이얼로그 레시피(`45rem`)와 일관됩니다.",
+      "factIssues": [],
+      "contentHash": "46749af22c3e015a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/dialog.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "위치·여백·초점·휴대폰 바텀시트 전환과 쓰임별 대화상자 기준이 명확하지만, 상세 대화상자 폭(60rem)이 resource-patterns.mdx 및 recipes/dialog.ts(sm:max-w-180, 45rem)와 어긋나고 motion/index.mdx 링크 텍스트도 옛 제목('페이지 전환과 대기')으로 남아 있습니다.",
+      "factIssues": [],
+      "contentHash": "8406cfb7d67bf014",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/icons/index.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "아이콘 크기·정렬·접근성 기준은 구체적이나, 선택 형태 전환과 두 톤 금지 규칙이 실제 `ui-react`·`ui-angular` 아이콘 구현과 다르고 18행에 '하단 막대은' 조사 오타가 남아 있습니다.",
+      "factIssues": [
+        "14행은 선택 상태를 속성 하나로 채운 두 톤 형태로 전환하고 22행은 기본 상태에 흐린 두 톤 선을 섞지 않는다고 규정하지만, 실제 `web/packages/ui-react/src/icons.tsx`(`SystemIcon`)와 `web/packages/ui-angular/src/icon.ts`에는 선택 상태 속성이 없고 기본 `SOLAR_ICONS`에 `opacity={0.45~0.65}` 두 톤 선이 섞여 있습니다."
+      ],
+      "contentHash": "0507896707822010",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/icons/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "`/* @__PURE__ */` 트리셰이킹과 `dangerouslySetInnerHTML` 객체 고정 기법은 정확하지만, 안내하는 `solar()`·`chosen` 모듈 구조가 이 저장소 `ui-react/src/icons.tsx`의 실제 `SystemIcon` 구현과 어긋납니다.",
+      "factIssues": [
+        "문서는 `cowork` 저장소의 `solar()` 생성기·`chosen` 속성·`@/shared/ui/kit/icon` 경로를 안내하지만, 이 저장소의 실제 React 어댑터(`web/packages/ui-react/src/icons.tsx`)는 `chosen` 속성이 없는 `SystemIcon`·`IconProvider` 구조여서 패키지 구현과 다릅니다."
+      ],
+      "contentHash": "c86a826bbc5e156c",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/landing.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "서머리와 거의 같은 두 문장만으로 구성되어 스킬 빌드 시 <Demo>가 제거되면 최대 폭·섹션 간격·반응형·CTA 위계 등 구체적인 레이아웃 기준이 전혀 남지 않습니다.",
+      "factIssues": [],
+      "contentHash": "ff5246c24c5c60d3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/loading-feedback/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "150ms 지연·300ms 최소 유지, ResizeObserver와 WAAPI 기반 높이 전환, 이미지 비율·대표색 선점 규칙이 프레임워크 중립적이고 구체적으로 정리되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "278f0a8a78cc38e6",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/loading-feedback/react.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "min-h-[24rem]을 Suspense 바깥 DialogContent로 옮겨 초기 로딩 시 최소 높이 유지가 정상 동작합니다.",
+      "factIssues": [],
+      "contentHash": "5dab1d32db31b727",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/motion/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "View Transitions 선택자(page-content)·시간(200ms)과 동작 줄이기 기준을 본문·CSS·표 전체에서 일관되게 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "3c81f79a7d7c7586",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/motion/react.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "View Transitions의 `plus-lighter` 교차 페이드와 `:root` 제외 CSS는 정확하지만, 부모 문서의 `root`·160ms 예시와 어긋나고 일반 본문에 특정 프로젝트 식별자(`cowork-content`)가 노출되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "a559ece015835f9d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/new-screen-ui.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "새 화면 설계 시 참조할 레퍼런스 조합 순서와 링크 정합성은 정확하지만, 각 단계의 산출물 판단 기준이나 직접 확인 항목 없이 링크 안내 위주로만 구성되어 플레이북으로서 깊이가 얕습니다.",
+      "factIssues": [],
+      "contentHash": "9bcc4a6dc8c2fc97",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/packages.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 0,
+        "toneAndStructure": 1
+      },
+      "reason": "레지스트리 구조·테마 CSS·`goraebap-ui.json` 갱신 절차는 실제 `build-registry.mjs` 구현과 정확히 일치하지만, 현재 규약에서 사라진 `AGENTS.md`의 `goraebap-webapp` 블록을 여전히 참조하고 있습니다.",
+      "factIssues": [
+        "14행에서 '프로젝트 AGENTS.md의 `goraebap-webapp` 블록'을 참조하지만, 현재 `AGENTS.md`와 `webapp/reference/project-agent-docs/index.md` 규약에는 `goraebap-webapp` 블록이 없고 `## 구현 기준과 프로젝트 규칙` 아래 `스택:` 항목으로 관리됩니다."
+      ],
+      "contentHash": "50bac6e66dc1a484",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/page-layout.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "헤더·툴바·칸 머리·목록·표·상세·설정·작성·옆 패널의 치수, 접근성, scrollspy 경계 조건까지 구체적이고 연결 문서들과 완전히 정합합니다.",
+      "factIssues": [],
+      "contentHash": "175eb62b9dca8ad0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/pattern-catalog.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "디자인 시스템 5개 범주 구분과 화면 규칙 검사 항목은 명확하지만, Foundations 카탈로그 표에서 '모션'이 `motion/index.mdx` 대신 프론트엔드 라우팅 문서로 연결되어 있고 일부 파운데이션 문서가 누락되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "e89d8006c239f685",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/primitives/angular.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 0,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular 시그널 디렉티브 발췌는 실제 ui-angular/src/button.ts와 일치하지만, aria-disabled만으로 클릭이 막힌다는 주석 오류와 함께 상위 index.mdx(칩 버튼·조작 면·컨텍스트) 및 react.mdx 예시와의 불일치가 있습니다.",
+      "factIssues": [
+        "코드 주석에 '처리 중이면 누를 수 없게 하고'라고 적혀 있으나 실제 GbButtonDirective(web/packages/ui-angular/src/button.ts)는 [attr.aria-disabled]만 설정하고 클릭 차단·[disabled]·data-[loading] pointer-events-none 처리가 없어 로딩 중 클릭이 막히지 않습니다.",
+        "같은 슬롯을 채우는 primitives/react.mdx는 cowork의 cva·rounded-full·ButtonStyleProvider 구현을 인용하는 반면, 이 문서는 shape='default'(rounded-md)가 기본인 design-system의 buttonVariants를 인용해 상위 공통 규칙(모든 버튼 칩 형태·컨텍스트로 묶음 모양 전달) 및 React 탭과 불일치합니다."
+      ],
+      "contentHash": "63a82d4d8a3cf55e",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/primitives/index.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 0,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "조작 면 토큰 4종과 버튼·입력·아바타 쓰임 기준은 명확하지만, 레지스트리 기본 버튼·입력의 실제 레시피(rounded-md·bg-secondary) 및 surfaces.mdx(입력 칸 8px)와 스펙이 어긋납니다.",
+      "factIssues": [
+        "레지스트리로 받은 기본 컴포넌트를 그대로 쓰면서 '크기·종류와 관계없이 버튼은 칩(완전히 둥근 모양)', 'secondary도 조작 면 토큰 사용'이라고 서술했으나, 실제 ui-react·ui-angular가 쓰는 design-system/src/recipes/button.ts의 buttonVariants는 shape 기본값이 rounded-md이고 secondary도 bg-secondary를 사용합니다(완전 둥근 모양과 조작 면 토큰은 어댑터에 미연결된 compactButtonVariants에만 존재).",
+        "입력 칸 모서리를 10px로 명시했으나 surfaces.mdx는 입력 칸을 8px(셀렉트만 10px)로 정의하고, 실제 recipes/input.ts 역시 rounded-md/rounded-lg(8px)를 사용합니다."
+      ],
+      "contentHash": "943b696e583e8d45",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/primitives/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 0,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "React 19 컨텍스트 문법과 조작 면·포털 리셋 설명은 명확하나, 실제 ui-react/src/components/button.tsx 대신 cowork의 cva 기반 별개 구현을 인용해 패키지 코드 및 angular.mdx와 정합성이 어긋납니다.",
+      "factIssues": [
+        "이 저장소의 실제 React 어댑터(web/packages/ui-react/src/components/button.tsx)는 design-system의 tailwind-variants 기반 buttonVariants(shape·loading 지원)를 사용하며 ButtonStyleProvider/ButtonStyleReset이 없는데, 이 문서는 여전히 cowork 저장소의 cva 기반 구버전 예시를 인용해 실제 ui-react 코드 및 같은 슬롯의 primitives/angular.mdx 설명과 불일치합니다."
+      ],
+      "contentHash": "ab5de63b8052ce24",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/print.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "CSS `@page` 여백 상자 동작, `break-inside`/`break-after`, A4 폭에 따른 64rem 분기 트리거 등 인쇄·PDF 기술 사실이 정확하고 실무 적용 기준이 분명합니다.",
+      "factIssues": [],
+      "contentHash": "e60dda154bb89db8",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/recipes.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "스타일 레시피의 개념과 분리 이유는 실제 `design-system/src/recipes` 구조와 일치하지만, 본문이 짧고 `<Demo>`가 제거되는 스킬 빌드 환경에서 레시피 작성 규칙·슬롯·확장 경계를 판단할 텍스트 명세가 부족합니다.",
+      "factIssues": [],
+      "contentHash": "704c3c3b4ca473cd",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/resource-patterns.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "List-Detail·Drill-down·Routed Modal 세 패턴의 선택 경계, 주소 규칙, 크게 보기 아이콘 구분(`↗` vs `⤢`), 확인 절차까지 모호함 없이 정합적으로 명세되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "3d771ab384e592b1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/scrollbar.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "SSR window 분기 오류와 scroll-behavior: smooth 적용 범위 서술을 바로잡아 사실 정확성과 코드 안정성을 확보했습니다.",
+      "factIssues": [],
+      "contentHash": "42fac3813d49b073",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/search-filter.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "검색·필터·표시 세 도구의 역할, 치수(28px·40px·44px), OR/AND 연산 규칙, 300ms 디바운스 URL 소유 경계가 `spacing.mdx`·상태 문서와 어긋남 없이 명확합니다.",
+      "factIssues": [],
+      "contentHash": "8cb58a843fe5f92c",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/sidebar-content.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "핵심 골격은 담백하게 소개했으나 <Demo>가 제거되는 스킬 기준에서 사이드바·본문 최대 폭, 분기점, 모바일에서 숨긴 목록을 여는 수단 등 구체적 레이아웃 규칙이 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "723d011aaaf99f0c",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/single-column.mdx": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "서머리를 그대로 반복한 두 문장과 `<Demo>`만 있어 스킬 빌드 시 `<Demo>`가 제거되면 열 폭(`max-w-2xl`)·여백·다른 레이아웃과의 선택 기준이 전혀 남지 않아 보강이 필요합니다.",
+      "factIssues": [],
+      "contentHash": "c92f0253f21a1a36",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/spacing.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "rem·px 구분, Apple HIG·Material 3 터치 영역, iOS 16px 확대 방지, 64rem 단일 분기점, 큰 화면 자동 확대 배율까지 근거와 연결 문서 정합성이 정확합니다.",
+      "factIssues": [],
+      "contentHash": "ca95200694d7ed31",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/surfaces.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "4단계 면 위계(`--sidebar`·`--background`·`--card`·`--popover`) 기준은 명확하지만, 입력·셀렉트·카드·버튼 모서리 수치와 squircle·점 무늬 설명이 실제 `design-system` 레시피 및 `primitives/index.mdx`와 불일치합니다.",
+      "factIssues": [
+        "33행은 입력 칸 모서리를 8px, 37행은 셀렉트를 10px로 정하지만 `primitives/index.mdx`(19행)는 입력·여러 줄 입력·셀렉트 모두 10px이라 서술해 서로 충돌하며, 실제 `recipes/input.ts`·`recipes/select.ts`는 `rounded-md`(6px)·`rounded-lg`(8px)를 쓰고 `base.css`에는 10px 토큰이 없습니다.",
+        "18·35·38행은 카드 16px squircle과 모든 버튼의 완전한 둥근 모양을 규정하지만, 실제 `recipes/card.ts`는 `rounded-xl`(12px), `recipes/button.ts`의 기본 `buttonVariants`는 `rounded-md`(6px)이며 `design-system` CSS에 squircle·점 무늬 유틸리티가 구현되어 있지 않습니다."
+      ],
+      "contentHash": "e4239b83aeb7b6f0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/theme/index.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 0,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "기준 색 파생과 상태 표현·PWA 테마 원칙은 체계적이지만, 다크 모드 전환 방식(dark 클래스 vs 루트 속성)이 문서 안에서 모순되고 파생 토큰 수치와 64rem 구획 설명이 실제 design-system CSS와 맞지 않습니다.",
+      "factIssues": [
+        "17행은 레지스트리 디자인 시스템의 다크 모드를 'dark 클래스'로 정한다고 썼으나, 59행은 '문서 루트의 테마 속성 하나가 정하며 다크 변형도 이 속성을 본다'고 서술해 문서 내부에서 모순됩니다(실제 design-system/src/styles/base.css는 .dark 클래스 기준).",
+        "29~36행 토큰 기본값 표(다크 border 8%·input 16%·secondary 10%/13%·ring 72% 고정)와 57행(@media (width < 64rem) 구획)이 실제 design-system/src/styles/theme-app.css(다크 border 10%·input 18%·secondary 8%/#2a2a2f·ring 65%, 64rem 미디어 쿼리 없음)와 불일치합니다."
+      ],
+      "contentHash": "a897f58115e6210e",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/theme/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 0,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Tailwind v4 토큰 노출 구조는 이해하기 쉽게 설명했으나, 실제 design-system 패키지의 .dark·data-ds-theme·@theme inline 구성 대신 cowork의 :root[data-theme=dark] 예시를 그대로 두어 코드·상위 문서와 어긋납니다.",
+      "factIssues": [
+        "이 저장소의 실제 디자인 시스템 스타일(web/packages/design-system/src/styles/base.css·theme-app.css·app-tokens.css)과 theme/index.mdx 17행은 .dark 클래스와 data-ds-theme 속성을 쓰는데, 이 문서는 cowork 저장소의 :root[data-theme=dark]와 상이한 다크 토큰 수치(--border 8%, --input 16%)를 인용해 실제 패키지 코드와 불일치합니다.",
+        "Tailwind v4에서 다른 CSS 변수(var(--foreground))를 참조하는 --color-control 계열을 @theme inline이 아닌 @theme에 직접 선언하면 :root에서 한 번 계산되어 하위 영역별 테마(data-ds-theme)에서 재계산되지 않는 제약이 있습니다(실제 app-tokens.css는 @theme inline으로 분리)."
+      ],
+      "contentHash": "3278a7e63c8db64b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/typography.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "4단계 글자 위계, `tabular-nums`, `@font-face` 굵기 구간 분할, `overflow-wrap: anywhere` 등 타이포그래피 기술 설명은 정확하지만, 명시한 반응형 글자 크기 토큰이 실제 `design-system` 테마 CSS에 구현되어 있지 않습니다.",
+      "factIssues": [
+        "12행에서 네 단계 글자 크기와 `@media (width < 64rem)` 모바일 값을 테마 파일이 정한다고 설명하지만, 실제 `web/packages/design-system/src/styles/`의 `base.css`·`app-tokens.css`·`theme-*.css`에는 글자 크기 토큰과 64rem 미디어 쿼리가 정의되어 있지 않습니다(`theme/react.mdx`의 외부 `cowork` 발췌에만 존재)."
+      ],
+      "contentHash": "b5f62250e25e581a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/ui-review.mdx": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "점검 순서와 연결된 12개 레퍼런스 매핑은 정확하고 정합적이지만, 플레이북으로서 구체적인 검증 뷰포트 폭·실행 명령·자동/수동 검증 구분 기준이 본문에 빠져 있어 재현성이 부족합니다.",
+      "factIssues": [],
+      "contentHash": "ea1be04cca09283f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/ui-size.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "브라우저 확대와 사이트 설정의 경계, rem·px 기준, 미디어·컨테이너 쿼리의 rem 계산 차이, WCAG·W3C 명세 인용까지 사실 정확도와 설명 깊이가 모두 우수합니다.",
+      "factIssues": [],
+      "contentHash": "9d4ca62e00601098",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/ui-states/index.mdx": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "상태 분기 우선순위, 문구 절제, 420ms 등장 애니메이션과 동작 줄이기, 오류·되돌리기 토스트 자리 기준이 명확하고 `motion`·`toast` 레시피와 일관됩니다.",
+      "factIssues": [],
+      "contentHash": "fc84b5e7cf9b1a15",
+      "evaluatedAt": "2026-11-28"
+    },
+    "design-system/ui-states/react.mdx": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "TanStack Query v5 `infiniteQueryOptions`와 `keepPreviousData` 사용은 최신 권장 패턴에 맞지만, `isPending` 시 `null`을 반환해 부모 규칙과 충돌하며 패키지에 없는 컴포넌트(`PageState`·`ListMore`)를 출처 없이 사용합니다.",
+      "factIssues": [
+        "38행 예제에서 `if (list.isPending) return null;`로 빈 화면을 반환하는데, 바로 위 부모 문서 `ui-states/index.mdx`(21행)의 첫 번째 규칙('첫 대기에는 이름 있는 진행 표시를 두고 빈 화면으로 두지 않습니다')과 직접 충돌합니다.",
+        "예제에서 사용하는 `PageState`·`ListMore` 컴포넌트의 import 경로가 생략되어 있으며, 두 컴포넌트 모두 이 저장소의 `@goraebap/ui-react` 패키지에 존재하지 않습니다."
+      ],
+      "contentHash": "4305cb534bee1f00",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/articles/effects-and-derived-state.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "React와 Angular의 파생 계산·이벤트·부수 효과 경계 및 StrictMode 대응을 사실 오류 없이 명확한 사례와 겸손한 어조로 풀어냈고, 연결된 코드 스타일 레퍼런스와도 정확히 맞물립니다.",
+      "factIssues": [],
+      "contentHash": "2c2e8a345c6ee10c",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/articles/state-ownership-boundaries.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "상태 소유 경계와 실무 타협점 설명은 사실적으로 정확하고 레퍼런스와 일치하지만, 본문에 근거 없는 비율 예시('앱 상태의 80%')가 들어가고 검색 즉시 반영 문장이 다소 어색합니다.",
+      "factIssues": [],
+      "contentHash": "9855203bfd593e1b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/articles/url-and-routed-modals.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "로컬 모달과 전체 페이지 이동의 트레이드오프, 라우팅 마스크의 세 가지 실무 경계를 구체적이고 담백하게 설명하며 연결된 라우팅 레퍼런스와도 정합합니다.",
+      "factIssues": [],
+      "contentHash": "16addde8120bc480",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/articles/why-fsd-layers.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "역할별 폴더·아토믹 디자인·FSD v2.1(Pages-First·processes 폐기·@x 예외)의 개념과 트레이드오프를 사실 오류 없이 깊이 있게 비교하고 관련 레퍼런스·플레이북과 일관되게 연결합니다.",
+      "factIssues": [],
+      "contentHash": "bdeaf3508c76796d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/playbooks/new-page-and-slice/angular.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular의 routes.ts 기본 내보내기와 loadChildren 절차는 사실적으로 정확하지만, 공통 플레이북과 표준 라이브러리가 요구하는 린트 검증이 빠졌고 API 파일 명명(projects.api.ts)이 Angular 코드 스타일 레퍼런스(<name>.ts·*Api)와 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "6ae07cd33c948e79",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/playbooks/new-page-and-slice/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성과 단계·승격 기준표·체크리스트 구성은 우수하나, 본문에서 연결한 아티클 4편의 링크 제목이 변경 전 예전 제목으로 남아 실제 문서 제목과 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "88beca4f68da8613",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/playbooks/new-page-and-slice/react-tanstack.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "TanStack Router 파일 라우팅과 쿼리 프리로드 절차는 정확하나, 페이지 최상위 컴포넌트에 Page 접미사를 강제하는 코드 스타일 레퍼런스와 달리 ProjectsView 이름을 사용해 내부 정합성이 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "cc78287d1188bca0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/playbooks/project-setup/angular.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular Standalone·Tailwind CSS v4·라우터·프록시 설정과 API는 최신 기준에 맞고 정확하지만, 공통 플레이북과 Angular 표준 라이브러리 문서가 요구하는 ESLint·Prettier·Knip 의존성 및 check 스크립트 설정이 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "947ee1c065525ede",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/playbooks/project-setup/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성을 지키면서 런타임·별칭·표준 라이브러리·라우팅·프록시·품질 검사·동작 확인까지 7단계로 빠짐없이 구성했고 연결 레퍼런스와도 정확히 맞물립니다.",
+      "factIssues": [],
+      "contentHash": "5fdc00d94d62fed0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/playbooks/project-setup/react-tanstack.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "routeTree.gen.ts 생성을 위해 check 스크립트를 build → typecheck 순서로 바로잡아 초기 세팅 재현성이 완전합니다.",
+      "factIssues": [],
+      "contentHash": "032888738a29979f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/code-style/angular.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular 19·20+ 스타일 가이드와 Signal 규칙을 정확히 따르지만, ThemeSync 예시가 DI 컨텍스트용 데코레이터를 생략했고 본문에서 강조한 onCleanup·takeUntilDestroyed 대신 destroyRef.onDestroy만 보여 줍니다.",
+      "factIssues": [],
+      "contentHash": "1c8f7b7eeb0fe612",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/code-style/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "파생값·명령·부수 효과 경계와 TypeScript 위생 기준이 명확하나, 프레임워크 중립 공통 문서에 TanStack Router 전용 파일명(routeTree.gen.ts)과 React식 식별자(initializedRef)가 섞여 있습니다.",
+      "factIssues": [],
+      "contentHash": "e3b44ecfe95649d8",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/code-style/react-tanstack.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "React·TanStack 파일 명명, 렌더 중 파생 계산, useEffect 외부 동기화 경계와 StrictMode 대응 기준이 오류 없이 명확하고 일관되게 작성되어 있습니다.",
+      "factIssues": [],
+      "contentHash": "2eebb08cb499d968",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/components-and-flow/angular.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "draftName을 signal()로 통일하고 Api.get 시그니처를 인접 레퍼런스와 일치시켜 zoneless 환경 정합성을 확보했습니다.",
+      "factIssues": [],
+      "contentHash": "daf3226ab9d866d3",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/components-and-flow/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "다섯 실행 구성 요소의 책임과 금지 경계가 명확하게 명세되어 있으나 공통 문서 본문에 커스텀 훅·Injectable 서비스 같은 스택 고유 용어가 예시로 섞여 있고 상태 소유 경계 표가 state-and-data-flow 문서와 링크 없이 중복됩니다.",
+      "factIssues": [],
+      "contentHash": "58d347aa9e9e891f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/components-and-flow/react-tanstack.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "ItemsView에서 getRouteApi()를 사용해 page.tsx와의 순환 참조를 제거하고 코드 분할 권장 패턴을 지켰습니다.",
+      "factIssues": [],
+      "contentHash": "1f02f693771ef5a7",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/directory-structure/angular.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "routes.ts 기본 내보내기(satisfies Routes)와 loadChildren 지연 로딩 구성은 정확하지만, 트리 예시의 items.api.ts 파일명이 code-style/angular.md 등 다른 Angular 레퍼런스의 items.ts 규칙과 충돌합니다.",
+      "factIssues": [],
+      "contentHash": "82530f604f6f83b8",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/directory-structure/index.md": {
+      "score": 3,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 0
+      },
+      "reason": "FSD v2.1의 Pages-First·processes 폐기·@x 크로스 임포트 명세는 정확하나, 서머리에 금지된 메타 동사(정리합니다)를 썼고 하단 /design-system/overview 링크가 실제 사이트 경로(/webapp/design-system/overview)와 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "73efef860c31c3f1",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/directory-structure/react-tanstack.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "@tanstack/router-plugin/vite의 tanstackRouter·indexToken: \"page\"·routeFileIgnorePattern 설정과 FSD 레이어 경계가 실제 저장소 구성 및 최신 API와 정확히 일치합니다.",
+      "factIssues": [],
+      "contentHash": "46c1ac2fe609ddae",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/rendering/angular.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular Router의 loadComponent·resolve 실행 순서와 Angular 19+ ServerRoute(RenderMode.Prerender)·outputMode static 기준을 정확히 반영했습니다.",
+      "factIssues": [],
+      "contentHash": "d260d098acf82a11",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/rendering/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "CSR·SSG·SSR 선택 기준과 웹폰트·스플래시 타이밍 명세가 구체적이고 정확하나, 3절의 preload() 대기 경계 우회 래퍼와 라우터 자체 캐시 수명 분리 규칙은 React·TanStack 전용 구현을 공통 문서에 일반화해 Angular 문서와 대응되지 않습니다.",
+      "factIssues": [],
+      "contentHash": "7343ab30116688fa",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/rendering/react-tanstack.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "AppBootGate가 스플래시를 페이드아웃 완료까지 유지하도록 바로잡고 ensureQueryData 예시도 일관되게 맞췄습니다.",
+      "factIssues": [],
+      "contentHash": "1fa2fffdaa3e5548",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/routing/angular.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "currentUrl Signal과 ItemPanelService의 location.subscribe·location.back() 처리를 보완해 뒤로가기·히스토리 정합성을 확보했습니다.",
+      "factIssues": [],
+      "contentHash": "586bb1d7f8ec819d",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/routing/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "리소스 주소 계약·intent prefetch·대기 표시·CLS 기준이 구체적이지만, /design-system/* 및 /backend/* 링크 4건에 /webapp 접두가 빠져 사이트 라우트와 어긋나고 ?panel= 쿼리 규칙이 Angular 스택 구현과 일치하지 않습니다.",
+      "factIssues": [],
+      "contentHash": "91e2f6ab88262719",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/routing/react-tanstack.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "createRouter 옵션(unmaskOnReload·defaultPendingMs: Infinity 등)과 RouteStage·useOpenPanel 구현이 최신 TanStack Router v1 동작과 일치하지만, useIntentPreload가 쿼리를 포함할 수 있는 href를 preloadRoute({ to: href as never })로 넘기고 as never 단언을 반복합니다.",
+      "factIssues": [],
+      "contentHash": "07d43335ee892e7a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/standard-libraries/angular.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular 템플릿 검사를 ngc(@angular/compiler-cli) 기준으로 바로잡아 도구 매핑과 적용 기준이 정확하고 명료합니다.",
+      "factIssues": [],
+      "contentHash": "19df31e966e22643",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/standard-libraries/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성과 영역 구분·문체는 깔끔하나 선택 도구 도입 기준('실제 복잡도가 생겼을 때')이나 표준 교체·예외 승인 경계가 추상적이어서 레퍼런스 기준으로는 판단 근거가 다소 얇습니다.",
+      "factIssues": [],
+      "contentHash": "8777c127cd507a94",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/standard-libraries/react-tanstack.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "React 19·Vite·TanStack Router/Query·Tailwind CSS v4·Base UI(@base-ui/react) 등 최신 패키지명과 적용 기준이 정확하나, 공통 문서(index.md)에 정의된 '선택 | 폼 · 스키마 검증' 영역이 표에서 누락되었습니다.",
+      "factIssues": [],
+      "contentHash": "8ada3039fef91e1b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/state-and-data-flow/angular.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "ServerState.invalidate의 활성 구독 기준 재조회와 ItemSearchBar.submitNow()의 디바운스·AbortController 취소를 정확히 보완했습니다.",
+      "factIssues": [],
+      "contentHash": "9815938c2f72db6a",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/state-and-data-flow/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "상태 소유 경계, 초안 분리·판본 비교, 디바운스·요청 취소 규칙이 명확하고 프레임워크 중립적이지만, 84행의 /design-system/ui-states 링크에 /webapp 접두가 빠져 실제 사이트 라우트와 불일치합니다.",
+      "factIssues": [],
+      "contentHash": "a90949774b257102",
+      "evaluatedAt": "2026-11-28"
+    },
+    "frontend/reference/state-and-data-flow/react-tanstack.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "TanStack Query v5 ensureQueryData 기본 동작 설명과 상위 접두 키 무효화를 정확히 정리했습니다.",
+      "factIssues": [],
+      "contentHash": "9d0a34a7f6d4dc20",
+      "evaluatedAt": "2026-11-28"
+    },
+    "webapp/playbooks/fullstack-feature/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "도메인 스킬 위임 순서와 통합 검증 체크리스트가 명확하나, 프레임워크 중립 공통 문서(index.md)에 React 편향 용어인 '변경 훅'이 섞여 있습니다.",
+      "factIssues": [],
+      "contentHash": "0fe415ddbd43fbed",
+      "evaluatedAt": "2026-11-28"
+    },
+    "webapp/playbooks/monorepo-setup/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "단독 저장소와의 적용 전제, 단계별 도메인 플레이북 위임, 동작 확인 체크리스트가 프레임워크 중립성과 내부 링크 정합성을 지키며 간결하게 구성되었습니다.",
+      "factIssues": [],
+      "contentHash": "ec0fe39453940077",
+      "evaluatedAt": "2026-11-28"
+    },
+    "webapp/playbooks/project-agent-docs/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "단계 순서와 진입 파일 규약은 정확하고 중립적이나, 바로 복사해 쓸 수 있는 AGENTS.md 최소 골격과 '프로젝트 규칙 표' 형식이 없어 즉시 재현하기 어렵습니다.",
+      "factIssues": [],
+      "contentHash": "9b4ee9e837a95b5f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "webapp/reference/monorepo-structure/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "루트 디렉토리 트리, 영역별 책임 표, import·빌드 격리 경계 규칙이 프레임워크 중립적이고 건조한 레퍼런스 문체로 모호함 없이 명세되었습니다.",
+      "factIssues": [],
+      "contentHash": "3734f050a2cc133b",
+      "evaluatedAt": "2026-11-28"
+    },
+    "webapp/reference/project-agent-docs/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "규약과 우선순위·선택 기준 표가 명확하나, 범용 레퍼런스 예시에 이 저장소 고유 경로(web/apps/blog/, diataxis.md)가 그대로 들어가 있고 플레이북에서 검증하는 100줄·예외 표 규격이 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "c79c3c07b8fd6138",
+      "evaluatedAt": "2026-11-28"
+    },
+    "webapp/tutorials/getting-started.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "feedback 스킬을 포함한 실제 5개 스킬 구성과 설치·호출 절차가 현재 플러그인 구조와 정확히 일치합니다.",
+      "factIssues": [],
+      "contentHash": "a4bd72b71d72bbe7",
+      "evaluatedAt": "2026-11-28"
+    }
+  }
 }

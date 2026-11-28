@@ -33,7 +33,7 @@ export const appConfig: ApplicationConfig = {
 - 부트가 완료되어 루트 컴포넌트가 렌더링되면 `index.html`에 삽입해 둔 스플래시 오버레이에 페이드아웃 클래스를 부여해 최소 `0.3s` 이후 제거합니다.
 - 초기 요청이 실패하더라도 `provideAppInitializer`가 영구 보류되거나 미처리 예외로 앱 전체가 멈추지 않게 처리하고, 오류 폴백이나 로그인 화면으로 넘깁니다.
 
-## 2. 라우트 지연 로딩과 리졸버 병렬 준비
+## 2. 라우트 지연 로딩과 리졸버 사전 준비
 
 라우트 분할은 `routes.ts`의 `loadChildren`과 `loadComponent`를 기본으로 합니다.
 
@@ -55,7 +55,7 @@ export const routes: Routes = [
 ];
 ```
 
-- 라우트 활성화 단계에서 Angular Router가 `loadComponent` 청크 다운로드와 `resolve` 데이터 조회를 함께 마무리한 뒤 View Transition으로 화면을 교체합니다.
+- 라우트 활성화 파이프라인에서 Angular Router가 `loadComponent` 청크 로드와 `resolve` 데이터 조회(단일 `resolve` 객체 내 여러 리졸버는 병렬 실행)를 모두 마친 뒤 View Transition으로 화면을 교체합니다.
 
 ## 3. `@defer` 블록 사용 경계
 
@@ -76,4 +76,4 @@ Angular의 `@defer`는 화면 하단 보조 영역이나 탭 내부의 무거운
 
 ## 4. 공개 페이지 정적 생성 (SSG)
 
-검색 노출이 필요한 공개 페이지는 `@angular/ssr`의 `prerender` 옵션으로 빌드 타임에 정적 HTML을 생성하고 정적 파일 호스팅으로 배포합니다. 로그인 뒤 업무 앱은 CSR 빌드를 유지합니다.
+검색 노출이 필요한 공개 페이지는 `@angular/ssr`의 `ServerRoute`(`RenderMode.Prerender`)와 `angular.json`의 `outputMode: "static"` 조합으로 빌드 타임에 정적 HTML을 생성하고 정적 파일 호스팅으로 배포합니다. 로그인 뒤 업무 앱은 CSR 빌드를 유지합니다.

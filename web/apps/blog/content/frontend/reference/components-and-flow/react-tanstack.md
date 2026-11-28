@@ -108,12 +108,14 @@ export const Route = createFileRoute("/_app/items/")({
 ```tsx
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Route } from "../page";
+import { getRouteApi } from "@tanstack/react-router";
 import { itemsOptions, useCreateItem } from "../api/items";
 import { normalizeItemName } from "../model/item";
 
+const routeApi = getRouteApi("/_app/items/");
+
 export function ItemsView() {
-  const { q } = Route.useSearch();
+  const { q } = routeApi.useSearch();
   const { data = [] } = useQuery(itemsOptions(q));
   const createItem = useCreateItem();
   // 저장 전 입력 초안만 로컬 UI 상태로 관리

@@ -5,16 +5,24 @@
 준비된 화면끼리는 콘텐츠 영역만 200ms 교차 페이드합니다. 화면 전환은 View Transitions로 하고, 문서 전체의 기본 스냅숏을 빼고 전환 이름을 콘텐츠 영역 하나에만 붙입니다. 앞뒤 화면에서 같은 부분(사이드바 등)은 같은 픽셀끼리 겹쳐 그대로 있는 듯 보이므로 화면별 예외를 두지 않습니다. 전환은 라우터가 다음 화면의 데이터 준비를 마친 뒤 시작해, 준비하는 동안 진행 표시가 멈추지 않게 합니다.
 
 ```css
-/* View Transitions API 공통 전환 시간 */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 160ms;
+/* 루트 기본 스냅숏을 끄고 콘텐츠 영역에만 200ms 교차 페이드 적용 */
+:root {
+  view-transition-name: none;
+}
+
+.page-content {
+  view-transition-name: page-content;
+}
+
+::view-transition-old(page-content),
+::view-transition-new(page-content) {
+  animation-duration: 200ms;
   animation-timing-function: ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
     animation-duration: 0ms;
   }
 }
@@ -34,8 +42,8 @@
 
 | 쓰임 | 시간 |
 | - | - |
-| 꺾쇠 회전·작은 상태 전환 | 빠름 토큰(100ms) |
-| 메뉴·시트 등장 | 중간 토큰(250ms) 또는 컴포넌트 기본값 |
+| 꺾쇠 회전·작은 상태 전환 | 100ms (빠름 기준) |
+| 메뉴·시트 등장 | 250ms (중간 기준) 또는 컴포넌트 기본값 |
 | 상태 화면 문구가 자리 잡기 | 420ms, `cubic-bezier(0.2, 0, 0, 1)` |
 | 상태 그림이 도착해 나타나기 | 600ms, 한 번만 |
 | 화면 전환(캐시가 있을 때) | 200ms 교차 페이드 |

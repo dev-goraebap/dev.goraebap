@@ -9,7 +9,7 @@ icon: rocket
 
 ## 1. 플러그인 구성 이해
 
-`fullstack` 플러그인은 전역 진입점 1개와 도메인 스킬 3개로 구성됩니다.
+`fullstack` 플러그인은 전역 진입점 1개, 도메인 스킬 3개, 피드백 유틸리티 1개(총 5개 스킬)로 구성됩니다.
 
 | 스킬 | 역할 | 상세 문서 |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ icon: rocket
 | `frontend-engineering` | 프론트엔드 구조·상태·라우팅·렌더링·코드 스타일 | [프론트엔드 기준](../../frontend/playbooks/project-setup/index.md) |
 | `frontend-uiux` | 디자인 시스템·레이아웃·화면 패턴·컴포넌트·UI 검증 | [디자인 시스템 기준](../../design-system/packages.mdx) |
 | `backend-engineering` | 백엔드 컨텍스트·계층·API·오류 처리·데이터 접근 | [백엔드 기준](../../backend/playbooks/project-setup/index.md) |
+| `feedback` | 작업 중 발견한 지침 오류·빈틈·디자인 불만 이슈 등록 및 프로젝트 규칙 수확(`harvest`) | 플러그인 전용 유틸리티 |
 
 ## 2. 에이전트별 설치
 

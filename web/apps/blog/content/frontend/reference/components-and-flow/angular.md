@@ -55,16 +55,11 @@ export class ItemsApi {
 
   readonly list = queryOptions<Item[]>({
     key: [...ITEMS_KEY, "list"],
-    fetch: () => this.api.get<Item[]>("/api/v1/items", "목록을 불러오지 못했습니다."),
+    fetch: (signal) => this.api.get<Item[]>("/api/v1/items", { signal }),
   });
 
   async create(input: CreateItemInput) {
-    const created = await this.api.send<Item>(
-      "POST",
-      "/api/v1/items",
-      input,
-      "항목을 만들지 못했습니다.",
-    );
+    const created = await this.api.send<Item>("POST", "/api/v1/items", input);
     await this.state.invalidate(ITEMS_KEY);
     return created;
   }
@@ -97,18 +92,18 @@ export class ItemsPage {
   protected readonly items = inject(ServerState).watch(this.api.list);
 
   // 저장 전 입력 초안과 진행 상태만 로컬 UI 상태로 관리
-  protected draftName = "";
+  protected readonly draftName = signal("");
   protected readonly saving = signal(false);
   protected readonly error = signal<string | null>(null);
 
   protected async create() {
-    const name = normalizeItemName(this.draftName);
+    const name = normalizeItemName(this.draftName());
     if (!name || this.saving()) return;
     this.error.set(null);
     this.saving.set(true);
     try {
       await this.api.create({ name });
-      this.draftName = "";
+      this.draftName.set("");
     } catch (error) {
       this.error.set((error as Error).message);
     } finally {

@@ -18,18 +18,20 @@ import { BootErrorFallback, BootSplashScreen } from "@/shared/ui/boot-splash";
 export function AppBootGate({ children }: { children: ReactNode }) {
   const { isPending, isError, refetch } = useQuery(sessionOptions());
 
-  if (isPending) {
-    return <BootSplashScreen />;
-  }
   if (isError) {
     return <BootErrorFallback onRetry={() => void refetch()} />;
   }
-  return <>{children}</>;
+  return (
+    <>
+      {!isPending && children}
+      <BootSplashScreen ready={!isPending} />
+    </>
+  );
 }
 ```
 
 - 인증 만료(`401`)처럼 정상적으로 비로그인 상태가 확정된 경우는 오류가 아니라 로그인 라우트로 넘깁니다. 네트워크 오류나 `5xx`처럼 초기 상태를 판단할 수 없을 때만 `BootErrorFallback`을 표시합니다.
-- 스플래시 최소 표시 시간(`300ms`)과 페이드아웃(`700ms`)은 `BootSplashScreen` 내부 타이머로 통일합니다.
+- `BootSplashScreen`은 `ready`가 `true`가 되어도 즉시 언마운트하지 않고 최소 표시 시간(`300ms`)을 채운 뒤 완성된 첫 화면 위에서 `700ms` 페이드아웃하고 스스로 언마운트합니다.
 
 ## 2. `preloadable` 지연 로딩 래퍼
 
@@ -70,10 +72,7 @@ export const RichEditor = preloadable(() =>
 export const Route = createFileRoute("/_app/items/$id/")({
   loader: ({ context, params }) =>
     Promise.all([
-      context.queryClient.ensureQueryData({
-        ...itemDetailOptions(params.id),
-        staleTime: Infinity,
-      }),
+      context.queryClient.ensureQueryData(itemDetailOptions(params.id)),
       RichEditor.preload(),
     ]),
   component: ItemDetailPage,

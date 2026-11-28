@@ -6,7 +6,7 @@
 - jOOQ 코드 생성은 `DDLDatabase`를 사용해 실행 중인 DB 없이 마이그레이션 SQL에서 직접 생성합니다.
 - 생성 산출물은 `build/generated-sources/jooq/`에만 두고 Git에 커밋하지 않습니다.
 - `build.gradle`의 `ext['jooq.version']`과 `jooq-codegen-gradle` 플러그인 버전은 항상 동일하게 맞춥니다.
-- 데이터 마이그레이션 DML처럼 H2 DDL 파서가 해석하지 못하는 구간은 `-- [jooq ignore start]` / `-- [jooq ignore stop]` 주석으로 감쌉니다.
+- 데이터 마이그레이션 DML처럼 jOOQ `DDLDatabase`의 SQL 파서가 해석하지 못하는 구간은 `-- [jooq ignore start]` / `-- [jooq ignore stop]` 주석으로 감쌉니다.
 
 ## Repository와 Query 구현 (`infrastructure/`)
 
@@ -57,7 +57,7 @@ public NotificationViews.NotificationSlice mine(CurrentUser user, NotificationRe
 
 단일 파일 DB로 SQLite를 채택한 프로젝트에서는 아래 설정을 기본으로 둡니다.
 
-- **저널·동시성 설정 (`application.properties`)**: `journal_mode=WAL`, `synchronous=NORMAL`, `busy_timeout=5000`, `foreign_keys=true`, `transaction_mode=IMMEDIATE`
+- **저널·동시성 설정 (`spring.datasource.url` JDBC 쿼리 파라미터 또는 `SQLiteConfig`)**: `journal_mode=WAL`, `synchronous=NORMAL`, `busy_timeout=5000`, `foreign_keys=true`, `transaction_mode=IMMEDIATE`
 - **읽기 전용 트랜잭션 분리 (`ReadOnlyDeferredDataSource`)**: 쓰기 트랜잭션은 시작 시점부터 쓰기 락을 잡는 `IMMEDIATE`로 열고, `@Transactional(readOnly = true)`는 `DEFERRED` + `PRAGMA query_only = ON`으로 열어 병렬 읽기가 쓰기 락을 기다리지 않게 합니다.
 - **시각 텍스트 바인딩 (`InstantTextBinding`)**: SQLite는 별도 타임스탬프 타입이 없으므로, `timestamptz` 컬럼을 고정 폭 UTC 문자열(`2026-10-02T03:04:05.678901Z`)로 저장해 문자열 비교와 시간 정렬이 일치하게 합니다.
-- **예외 변환 (`SqliteExceptionTranslator`)**: SQLite 드라이버 오류 코드를 Spring의 `DuplicateKeyException` · `DataIntegrityViolationException` · `CannotAcquireLockException`으로 변환해 jOOQ `ExceptionTranslatorExecuteListener`에 등록합니다.
+- **예외 변환 (`SqliteExceptionTranslator`)**: SQLite 드라이버 오류 코드를 Spring의 `DuplicateKeyException` · `DataIntegrityViolationException` · `CannotAcquireLockException`으로 변환해 Spring Boot(`org.springframework.boot.jooq.autoconfigure`)의 `ExceptionTranslatorExecuteListener`에 연결합니다.

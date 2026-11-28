@@ -4,8 +4,16 @@
 
 ## usage
 
-```html
-<brn-avatar [class]="avatarVariants()">
-  <span brnAvatarFallback [class]="avatarFallbackVariants()">고래</span>
-</brn-avatar>
+```ts
+import { Component } from "@angular/core";
+import { GbAvatarComponent } from "@goraebap/ui-angular";
+
+@Component({
+  imports: [GbAvatarComponent],
+  template: `
+    <gb-avatar src="/avatars/whale.png" name="고래밥" size="default" />
+    <gb-avatar name="고래밥" size="lg" shape="pill" />
+  `,
+})
+export class ProfileHeaderComponent {}
 ```

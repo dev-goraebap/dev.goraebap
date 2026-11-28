@@ -66,6 +66,7 @@ export class RouteTransitionState {
 
   readonly moving = signal(false);
   readonly progressVisible = signal(false);
+  readonly currentUrl = signal(this.router.url);
   readonly pendingUrl = signal<string | null>(null);
 
   private showTimer: number | null = null;
@@ -93,6 +94,9 @@ export class RouteTransitionState {
         this.clearTimers();
         this.moving.set(false);
         this.pendingUrl.set(null);
+        if (event instanceof NavigationEnd) {
+          this.currentUrl.set(event.urlAfterRedirects);
+        }
         const remaining = Math.max(0, KEEP_AT_LEAST_MS - (Date.now() - this.shownAt));
         this.hideTimer = window.setTimeout(() => this.progressVisible.set(false), remaining);
       }
@@ -109,7 +113,7 @@ export class RouteTransitionState {
 ```
 
 - 앱 셸 본문 래퍼에는 `[attr.aria-busy]="transition.moving()"`을 바인딩하고, 최상단 `2px` 진행 막대와 `role="status"` 라이브 영역을 배치합니다.
-- 사이드바 활성 경로는 `transition.pendingUrl() ?? router.url`을 기준으로 계산합니다.
+- 사이드바 활성 경로는 Signal인 `transition.pendingUrl() ?? transition.currentUrl()`을 기준으로 계산해 `OnPush`·zoneless 환경에서도 반응성을 유지합니다.
 
 ## 3. List-Detail과 Routed Modal 패턴
 
@@ -143,16 +147,28 @@ Angular Router에는 내장 주소 마스킹 옵션이 없으므로, 데스크�
 
 ```ts
 import { Location } from "@angular/common";
-import { Injectable, inject, signal } from "@angular/core";
+import { DestroyRef, Injectable, inject, signal } from "@angular/core";
 import { Router } from "@angular/router";
 
 @Injectable({ providedIn: "root" })
 export class ItemPanelService {
   private readonly router = inject(Router);
   private readonly location = inject(Location);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly activeHref = signal<string | null>(null);
-  private returnUrl: string | null = null;
+  private pushedHistory = false;
+
+  constructor() {
+    // 브라우저 뒤로가기(popstate) 시 열려 있는 대화상자 상태를 동기화해 닫음
+    const sub = this.location.subscribe(() => {
+      if (this.activeHref() !== null) {
+        this.activeHref.set(null);
+        this.pushedHistory = false;
+      }
+    });
+    this.destroyRef.onDestroy(() => sub.unsubscribe());
+  }
 
   open(href: string, isMobile: boolean) {
     if (isMobile) {
@@ -161,8 +177,8 @@ export class ItemPanelService {
     }
     const alreadyOpen = this.activeHref() !== null;
     if (!alreadyOpen) {
-      this.returnUrl = this.router.url;
       this.location.go(href);
+      this.pushedHistory = true;
     } else {
       // 대화상자 내부 이동은 히스토리를 쌓지 않고 교체
       this.location.replaceState(href);
@@ -171,16 +187,23 @@ export class ItemPanelService {
   }
 
   close(fallbackUrl: string) {
+    if (this.activeHref() === null) return;
+    const shouldGoBack = this.pushedHistory;
     this.activeHref.set(null);
-    this.location.replaceState(this.returnUrl ?? fallbackUrl);
-    this.returnUrl = null;
+    this.pushedHistory = false;
+    if (shouldGoBack) {
+      // open()에서 쌓은 히스토리 1건을 되돌려 목록 히스토리 중복을 방지
+      this.location.back();
+    } else {
+      this.location.replaceState(fallbackUrl);
+    }
   }
 
   expand() {
     const href = this.activeHref();
     if (!href) return;
     this.activeHref.set(null);
-    this.returnUrl = null;
+    this.pushedHistory = false;
     void this.router.navigateByUrl(href, { replaceUrl: true });
   }
 }
