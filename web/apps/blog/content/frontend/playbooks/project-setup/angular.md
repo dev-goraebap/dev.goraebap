@@ -7,7 +7,7 @@ summary: 공통 프로젝트 구성 절차를 Angular Standalone · Angular Rout
 
 ## 1. TypeScript · Angular Strict · 경로 별칭 설정
 
-`tsconfig.json`에 TypeScript `strict` 옵션, Angular 템플릿 엄격 검사, `@/*` 별칭을 함께 켭니다.
+`tsconfig.json`에 TypeScript `strict` 옵션, Angular 템플릿 엄격 검사, `@/*` 별칭을 함께 켭니다. TypeScript 6.0+에서는 `baseUrl` 옵션이 deprecated(`TS5101`)되므로 `baseUrl` 없이 `paths: { "@/*": ["./src/*"] }`만 지정합니다.
 
 ```json
 {
@@ -35,7 +35,7 @@ summary: 공통 프로젝트 구성 절차를 Angular Standalone · Angular Rout
 
 ## 2. 표준 의존성과 Tailwind CSS 연결
 
-1. [표준 라이브러리](../../reference/standard-libraries/angular.md)에 따라 `@angular/core`, `@angular/router`, `@angular/common`, `@angular/cdk`, `@angular/aria`, Tailwind CSS v4(`tailwindcss`, `@tailwindcss/postcss`), 디자인 시스템 패키지를 설치합니다.
+1. [표준 라이브러리](../../reference/standard-libraries/angular.md)에 따라 `@angular/core`, `@angular/router`, `@angular/common`, `@angular/cdk`, `@angular/aria`, `tslib`(pnpm strict 환경에서 데코레이터 헬퍼를 위해 직접 의존성으로 설치), Tailwind CSS v4(`tailwindcss`, `@tailwindcss/postcss`), 디자인 시스템 패키지를 설치합니다.
 2. `.postcssrc.json`에 `@tailwindcss/postcss` 플러그인을 등록하고 `src/styles.css`에서 Tailwind CSS와 디자인 토큰을 불러옵니다.
 
 ```json
@@ -95,14 +95,14 @@ export const routes: Routes = [
 
 ## 5. 품질 검사 스크립트 등록
 
-`package.json`에 개발 서버, 프로덕션 빌드, 타입 체크 스크립트를 등록합니다.
+`package.json`에 개발 서버, 프로덕션 빌드, 타입 체크 스크립트를 등록합니다. Angular 템플릿 엄격 검사(`strictTemplates`)와 타입 오류를 사전 검출할 수 있도록 `ngc`를 씁니다.
 
 ```json
 {
   "scripts": {
     "dev": "ng serve --port 5174 --proxy-config proxy.conf.json",
     "build": "ng build",
-    "typecheck": "tsc -p tsconfig.app.json --noEmit"
+    "typecheck": "ngc -p tsconfig.app.json --noEmit"
   }
 }
 ```
