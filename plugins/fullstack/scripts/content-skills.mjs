@@ -63,20 +63,16 @@ const DIATAXIS_SKILL_META = {
   },
 };
 
-const MATURITY_LABELS = {
-  stable: '안정',
-  refining: '다듬는 중',
-};
-
-const MATURITY_GUIDE = [
-  '## 성숙도(`maturity`)에 따른 적용 강도',
+const QUALITY_GUIDE = [
+  '## 품질 점수(`myScore`)에 따른 적용 강도',
   '',
-  '문서 상단에 성숙도가 적혀 있으면 단계에 맞춰 기준을 적용합니다. 성숙도가 생략된 문서는 기본 권장 기준으로 다룹니다.',
+  '문서 상단에 작성자 품질 점수(`1~5`)가 적혀 있으면 점수에 맞춰 기준을 적용합니다. 점수가 생략된 문서는 기본 권장 기준으로 다룹니다.',
   '',
-  '| `maturity` | 단계 | 적용 강도 |',
-  '| --- | --- | --- |',
-  '| `stable` | 안정 | 기본 기준 — 프로젝트 규칙에 예외가 없으면 그대로 따름 |',
-  '| `refining` | 다듬는 중 | 참고 기준 — 적용을 검토하되 현재 작업 맥락에 맞게 유연하게 판단·확인 |',
+  '| `myScore` | 적용 강도 |',
+  '| --- | --- |',
+  '| `4~5` | 기본 기준 — 프로젝트 규칙에 예외가 없으면 그대로 따름 |',
+  '| `2~3` | 참고 기준 — 적용을 검토하되 현재 작업 맥락에 맞게 유연하게 판단·확인 |',
+  '| `1` | 적용 보류 — 방향을 재검토 중인 기준이므로 참고만 하되 그대로 따르지 않음 |',
 ].join('\n');
 
 const FRICTION_FEEDBACK_GUIDE = [
@@ -181,12 +177,18 @@ function stackSort(a, b) {
   return a.localeCompare(b);
 }
 
-function maturityCallout(meta) {
-  if (!meta?.maturity || !MATURITY_LABELS[meta.maturity]) return '';
-  const label = MATURITY_LABELS[meta.maturity];
-  const note = meta.maturityNote ? ` — ${meta.maturityNote}` : '';
-  const reviewed = meta.reviewedAt ? ` (검토 ${meta.reviewedAt})` : '';
-  return `> 성숙도: ${label} (${meta.maturity})${note}${reviewed}\n\n`;
+function parseQualityScore(meta) {
+  const num = Number(meta?.myScore);
+  return Number.isInteger(num) && num >= 1 && num <= 5 ? num : null;
+}
+
+function qualityCallout(meta) {
+  const score = parseQualityScore(meta);
+  if (score === null) return '';
+  const policy = score >= 4 ? '기본 기준' : score >= 2 ? '참고 기준' : '적용 보류';
+  const note = meta.myNote ? ` — ${meta.myNote}` : '';
+  const reviewed = meta.myReviewedAt ? ` (검토 ${meta.myReviewedAt})` : '';
+  return `> 품질 점수: ${score}/5 (${policy})${note}${reviewed}\n\n`;
 }
 
 function plainTextOf(node) {
@@ -392,7 +394,7 @@ export async function buildContentSkills() {
       if (!slots.has(name)) throw new Error(`공통 글에 없는 자리를 채웁니다(<Slot name="${name}">이 없음): ${doc}`);
     }
     rewrite(tree, relink(doc, to));
-    out.set(to, `# ${meta.title}\n\n` + maturityCallout(meta) + stringifyMdx(tree));
+    out.set(to, `# ${meta.title}\n\n` + qualityCallout(meta) + stringifyMdx(tree));
   }
 
   // 4) MDX 스킬 SKILL.md 빌드 (frontend-uiux/SKILL.md)
@@ -403,7 +405,7 @@ export async function buildContentSkills() {
     tree.children = tree.children.filter(node => node.type !== 'yaml');
     rewrite(tree, relink(file, to));
     const frontmatter = `---\nname: ${skill}\ndescription: ${yamlScalar(meta.description)}\n---\n\n`;
-    out.set(to, `${frontmatter}${stringifyMdx(tree).trim()}\n\n${MATURITY_GUIDE}\n\n${FRICTION_FEEDBACK_GUIDE}\n`);
+    out.set(to, `${frontmatter}${stringifyMdx(tree).trim()}\n\n${QUALITY_GUIDE}\n\n${FRICTION_FEEDBACK_GUIDE}\n`);
   }
 
   // 5) Diátaxis 문서 빌드 (goraebap-mode, frontend-engineering, backend-engineering)
@@ -441,7 +443,7 @@ export async function buildContentSkills() {
       !insertedStackLinks && stackFiles.length
         ? `\n스택별 구현: ${stackFiles.map(({ stack }) => `[${stack}.md](${stack}.md)`).join(' · ')}\n`
         : '';
-    out.set(to, `# ${meta.title}\n\n` + maturityCallout(meta) + stringifyMd(tree) + stackFooter);
+    out.set(to, `# ${meta.title}\n\n` + qualityCallout(meta) + stringifyMd(tree) + stackFooter);
 
     for (const { stack, file } of stackFiles) {
       const stackOut = target.get(file);
@@ -449,7 +451,7 @@ export async function buildContentSkills() {
       rewrite(parsed.tree, node => (node.type === 'yaml' ? [] : undefined));
       rewrite(parsed.tree, relink(file, stackOut));
       const heading = parsed.meta.title ?? `${meta.title} (${stack})`;
-      out.set(stackOut, `# ${heading}\n\n` + maturityCallout(parsed.meta) + stringifyMd(parsed.tree));
+      out.set(stackOut, `# ${heading}\n\n` + qualityCallout(parsed.meta) + stringifyMd(parsed.tree));
     }
   }
 
@@ -465,8 +467,10 @@ export async function buildContentSkills() {
       spacePlans
         .filter(plan => plan.section === section)
         .sort((a, b) => (a.meta.order ?? 99) - (b.meta.order ?? 99) || a.slug.localeCompare(b.slug));
-    const maturityTag = doc =>
-      doc.meta.maturity && MATURITY_LABELS[doc.meta.maturity] ? ` [${MATURITY_LABELS[doc.meta.maturity]}]` : '';
+    const qualityTag = doc => {
+      const score = parseQualityScore(doc.meta);
+      return score !== null ? ` [${score}/5]` : '';
+    };
 
     let body = `---\nname: ${skill}\ndescription: ${yamlScalar(info.description)}\n---\n\n`;
     body += `# ${info.title}\n\n`;
@@ -492,7 +496,7 @@ export async function buildContentSkills() {
       body += `| --- | --- |\n`;
       for (const doc of playbooks) {
         const trigger = (doc.meta.summary ?? doc.meta.title ?? doc.slug).replace(/\|/g, '\\|');
-        body += `| ${trigger} | [${doc.meta.title ?? doc.slug}](${relOf(doc)})${maturityTag(doc)} |\n`;
+        body += `| ${trigger} | [${doc.meta.title ?? doc.slug}](${relOf(doc)})${qualityTag(doc)} |\n`;
       }
       body += isOrchestrator
         ? `\n단일 영역 작업이거나 전역 플레이북이 도메인 작업을 위임하면 아래 도메인 스킬 라우터를 이어서 실행합니다.\n\n`
@@ -515,7 +519,7 @@ export async function buildContentSkills() {
       body += isOrchestrator ? `## 공통 레퍼런스 (직접 참조)\n\n` : `## 레퍼런스 (직접 참조)\n\n`;
       for (const doc of references) {
         const summary = doc.meta.summary ? `: ${doc.meta.summary}` : '';
-        body += `- [${doc.meta.title ?? doc.slug}](${relOf(doc)})${maturityTag(doc)}${summary}\n`;
+        body += `- [${doc.meta.title ?? doc.slug}](${relOf(doc)})${qualityTag(doc)}${summary}\n`;
       }
       body += '\n';
     }
@@ -526,12 +530,12 @@ export async function buildContentSkills() {
       body += `기본 구현에서는 열지 않고, 경계 판단이나 트레이드오프가 애매하거나 설계 근거를 설명해야 할 때만 참고합니다.\n\n`;
       for (const doc of articles) {
         const summary = doc.meta.summary ? `: ${doc.meta.summary}` : '';
-        body += `- [${doc.meta.title ?? doc.slug}](${relOf(doc)})${maturityTag(doc)}${summary}\n`;
+        body += `- [${doc.meta.title ?? doc.slug}](${relOf(doc)})${qualityTag(doc)}${summary}\n`;
       }
       body += '\n';
     }
 
-    body += `${MATURITY_GUIDE}\n\n${FRICTION_FEEDBACK_GUIDE}\n`;
+    body += `${QUALITY_GUIDE}\n\n${FRICTION_FEEDBACK_GUIDE}\n`;
     out.set(to, body);
   }
 

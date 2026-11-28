@@ -12,7 +12,6 @@ export { GlossaryTerm } from "./GlossaryTerm";
 export { Glossed, GlossaryText, useGlossaryText } from "./GlossaryText";
 export { LayersDiagram } from "./LayersDiagram";
 export { LineFieldCanvas } from "./LineFieldCanvas";
-export { MaturityMeta } from "./MaturityMeta";
 export { MermaidDiagram } from "./MermaidDiagram";
 export { MobileDocBar } from "./MobileDocBar";
 export { PageState } from "./page-state/PageState";

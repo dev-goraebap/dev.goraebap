@@ -5,7 +5,7 @@
  * 점검 항목:
  * 1. plugins/fullstack 빌드 정합성 · 중립성 · 로컬 링크 · 앵커 (npm run check)
  * 2. 예시 코드의 GitHub 40자리 고정 커밋 링크 유효성 (npm run check:links)
- * 3. 문서 성숙도(maturity) 경고 및 180일 초과 재검토 대상 (scripts/maturity-audit.mjs)
+ * 3. 문서 품질 점수 · 사실 검증 실패 · 경고 점검 (scripts/quality-audit.mjs)
  * 4. web/ 의존성 보안 취약점 (pnpm audit --audit-level=moderate --json)
  *
  * 사용법:
@@ -80,31 +80,38 @@ if (!skipLinks) {
   }
 }
 
-// 3) 문서 성숙도 · 노후 검토 대상 (180일 초과 또는 메타 누락)
-const maturityRun = run("node", ["scripts/maturity-audit.mjs", "--json", "--stale=180"]);
-if (maturityRun.ok && maturityRun.stdout) {
-  const report = JSON.parse(maturityRun.stdout);
-  if (report.flagged?.length > 0) {
+// 3) 문서 품질 점수 · 사실 검증 실패 · 메타 경고 점검
+const qualityRun = run("node", ["scripts/quality-audit.mjs", "--json", "--stale=180"]);
+if (qualityRun.ok && qualityRun.stdout) {
+  const report = JSON.parse(qualityRun.stdout);
+  const issues = [];
+  for (const doc of report.flagged ?? []) {
+    issues.push(`${doc.contentPath}: ${doc.warnings.join(", ")}`);
+  }
+  for (const orphan of report.orphanAiEntries ?? []) {
+    issues.push(`${orphan}: orphan-ai-score`);
+  }
+  if (issues.length > 0) {
     findings.push({
-      kind: "maturity-stale",
-      title: `문서 성숙도 보완·재검토 필요 (${report.flagged.length}편)`,
-      items: report.flagged.map((doc) => `${doc.contentPath}: ${doc.warnings.join(", ")}`),
+      kind: "quality-audit",
+      title: `문서 품질·사실 검증 보완 필요 (${issues.length}건)`,
+      items: issues,
     });
-    const list = report.flagged
+    const list = issues
       .slice(0, 20)
-      .map((doc) => `- \`${doc.contentPath}\`: ${doc.warnings.join(", ")}`)
+      .map((item) => `- \`${item}\``)
       .join("\n");
-    sections.push(`### 3. 문서 성숙도 · 재검토 — 보완 필요 (${report.flagged.length}편)\n${list}`);
+    sections.push(`### 3. 문서 품질 · 사실 검증 — 보완 필요 (${issues.length}건)\n${list}`);
   } else {
     sections.push(
-      `### 3. 문서 성숙도 · 재검토 — 정상\n- 전체 ${report.summary.total}편 중 분류 ${report.summary.evaluated}편, 경고 0편`,
+      `### 3. 문서 품질 · 사실 검증 — 정상\n- 전체 ${report.summary.total}편 중 내 평가 ${report.summary.myScored}편 · AI 평가 ${report.summary.aiScored}편, 경고 0건`,
     );
   }
 } else {
   findings.push({
-    kind: "maturity-error",
-    title: "maturity-audit 실행 오류",
-    detail: (maturityRun.stderr || maturityRun.stdout).slice(0, 800),
+    kind: "quality-error",
+    title: "quality-audit 실행 오류",
+    detail: (qualityRun.stderr || qualityRun.stdout).slice(0, 800),
   });
 }
 

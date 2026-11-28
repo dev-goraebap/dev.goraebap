@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
 import type { SystemIconName } from "@goraebap/ui-react/icons";
-import type { MaturityStatus } from "@/shared/lib/maturity";
 import type { DocsNavGroup } from "@/shared/ui";
 
 export type DiataxisSpace = "backend" | "frontend" | "webapp";
@@ -51,9 +50,9 @@ export interface DiataxisDocMeta {
   date?: string;
   thumbnail?: string;
   thumbnailColor?: string;
-  maturity?: MaturityStatus;
-  maturityNote?: string;
-  reviewedAt?: string | Date;
+  myScore?: number;
+  myNote?: string;
+  myReviewedAt?: string | Date;
 }
 
 export interface DiataxisContentModule {

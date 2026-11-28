@@ -19,7 +19,7 @@
 | 대상 경로 · 작업 | 먼저 읽을 문서 |
 | --- | --- |
 | `web/apps/blog/content/` 지침 작성 · `plugins/fullstack/` 빌드·검사 | `docs/guides/guidelines.md` |
-| Diátaxis 분면(튜토리얼·플레이북·아티클·레퍼런스·용어집·성숙도) 문서 작성 | `docs/guides/diataxis.md` |
+| Diátaxis 분면(튜토리얼·플레이북·아티클·레퍼런스·용어집·품질 점수) 문서 작성 | `docs/guides/diataxis.md` |
 | `web/apps/blog/` 화면·메뉴·검색·프리렌더·빌드·배포 | `docs/guides/blog.md` |
 | 이슈 생성·조회 (`gh`) | `docs/agents/issue-tracker.md` |
 | 이슈 Triage 라벨 | `docs/agents/triage-labels.md` |

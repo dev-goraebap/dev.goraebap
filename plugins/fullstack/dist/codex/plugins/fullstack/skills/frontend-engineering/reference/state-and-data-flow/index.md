@@ -3,7 +3,7 @@
 실행 구성 요소 간의 큰 흐름은 [구성 요소와 실행 흐름](../components-and-flow/index.md)에서 다룹니다. 이 문서는 상태를 어떤 소유자에게 맡길지, 서버 데이터를 어떻게 조회·갱신·무효화할지, 검색 입력과 비동기 요청을 어떻게 통제할지를 명세합니다.
 
 - 스택별 구현: [react-tanstack.md](react-tanstack.md) · [angular.md](angular.md)
-- 설계 배경: [상태를 한곳에 모으지 않고 소유자별로 나누는 이유](../../articles/state-ownership-boundaries.md)
+- 설계 배경: [전역 스토어 하나 대신 URL·서버 캐시·로컬로 상태 나누기](../../articles/state-ownership-boundaries.md)
 
 ## 1. 상태 소유자 구분
 
