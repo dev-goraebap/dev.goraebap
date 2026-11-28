@@ -8,7 +8,7 @@ icon: route
 라우트 폴더 배치와 `pages` 계층 규칙은 [디렉토리 구조](../directory-structure/index.md)에서 다룹니다. 이 문서는 리소스별 주소 계약, 화면 전환과 대기 표시, 목록 위 대화상자 마스킹 기준을 명세합니다.
 
 - 프레임워크별 구현 규칙: 스택 전환(`React · TanStack` · `Angular`)
-- 설계 배경: [실용적인 페이지 전환: 스켈레톤 대신 준비된 화면으로](/blog/page-transition), [목록 맥락을 지키면서 주소를 잃지 않는 라우팅 마스크](../../articles/url-and-routed-modals.md)
+- 설계 배경: [실용적인 페이지 전환: 스켈레톤 대신 준비된 화면으로](/blog/page-transition), [목록 위 모달에 주소 달기: 새로고침해도 맥락을 지키는 법](../../articles/url-and-routed-modals.md)
 
 ## 1. 리소스 주소 계약과 화면 패턴
 

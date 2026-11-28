@@ -9,7 +9,7 @@ icon: layouts
 
 - 프레임워크별 라우팅·폴더 적용: 스택 전환(`React · TanStack` · `Angular`)
 - 코드 구성 요소별 실행 책임: [구성 요소와 실행 흐름](../components-and-flow/index.md)
-- 설계 배경: [프론트엔드 폴더 구조를 FSD로 정착시키기까지](../../articles/why-fsd-layers.md)
+- 설계 배경: [프론트엔드 폴더 구조, 왜 FSD를 골랐는가](../../articles/why-fsd-layers.md)
 - 적용 절차: [화면·슬라이스 추가](../../playbooks/new-page-and-slice/index.md)
 
 ## 1. 레이어 구성과 선택적 도입

@@ -167,6 +167,9 @@ export const Route = createRootRoute({
         replace: true,
       });
     }
+    if (/^\/blog\/project-structure\/?$/.test(location.pathname)) {
+      throw redirect({ href: "/blog", replace: true });
+    }
     // 공간 분리 이전 주소(/frontend/*, /backend/*, /design-system/*)는 /webapp/*로 보낸다.
     if (/^\/(frontend|backend|design-system)(\/|$)/.test(location.pathname)) {
       throw redirect({

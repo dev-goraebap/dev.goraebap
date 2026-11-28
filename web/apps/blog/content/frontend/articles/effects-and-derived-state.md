@@ -1,10 +1,10 @@
 ---
-title: 부수 효과를 줄이고 파생 계산으로 사고를 옮기기까지
-summary: 상태 동기화용 effect와 습관적 메모이제이션이 코드를 어렵게 만들었던 경험에서 출발해, 파생 계산과 이벤트 중심 설계로 기준을 다듬은 기록입니다.
+title: "상태 동기화 effect 줄이기: 저장 대신 파생 계산으로 풀기"
+summary: 파생 값을 상태로 복사해 두고 effect로 맞추다 보면 렌더링 순서가 꼬이고 버그가 숨어듭니다. 계산할 수 있는 값은 그대로 계산하고 이벤트 중심으로 흐름을 바꿨습니다.
 order: 4
 icon: code
 thumbnail: /thumbnails/effects-and-derived-state.jpg
-thumbnailColor: "#D9DDD6"
+thumbnailColor: "#E8D5C8"
 ---
 
 프론트엔드 코드를 리뷰하거나 몇 달 전에 내가 짠 컴포넌트를 다시 열어 볼 때, 흐름을 따라가기 가장 버거운 부분은 대개 **부수 효과(`useEffect`, `effect`)가 길게 이어진 구간**이었습니다.

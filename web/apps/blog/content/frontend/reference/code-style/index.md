@@ -8,7 +8,7 @@ icon: code
 폴더 계층과 공개 API 배치 규칙은 [디렉토리 구조](../directory-structure/index.md)를 따릅니다. 이 문서는 파일·식별자 명명, 파생값·명령·부수 효과의 경계, 메모이제이션과 코드 품질 기준을 명세합니다.
 
 - 프레임워크별 구현 규칙: 스택 전환(`React · TanStack` · `Angular`)
-- 설계 배경: [부수 효과를 줄이고 파생 계산으로 사고를 옮기기까지](../../articles/effects-and-derived-state.md)
+- 설계 배경: [상태 동기화 effect 줄이기: 저장 대신 파생 계산으로 풀기](../../articles/effects-and-derived-state.md)
 
 ## 1. 파일과 네이밍 규칙
 
