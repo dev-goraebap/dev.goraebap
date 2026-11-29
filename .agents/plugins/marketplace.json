@@ -5,40 +5,16 @@
   },
   "plugins": [
     {
-      "name": "workflow",
+      "name": "kit",
       "source": {
         "source": "local",
-        "path": "./plugins/workflow"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
-      "name": "fullstack",
-      "source": {
-        "source": "local",
-        "path": "./plugins/fullstack"
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
       "category": "Development"
-    },
-    {
-      "name": "common",
-      "source": {
-        "source": "local",
-        "path": "./plugins/common"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
     }
   ]
 }

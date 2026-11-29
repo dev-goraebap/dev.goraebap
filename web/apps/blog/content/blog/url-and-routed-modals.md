@@ -48,4 +48,4 @@ thumbnailColor: "#DFD2E3"
 
 모든 리소스를 Routed Modal로 열 필요는 없습니다. 목록과 상세를 나란히 보며 빠르게 오가는 화면은 List-Detail 중첩 라우트가 더 잘 어울리고, 흐름이 길고 독립적인 화면은 처음부터 Drill-down 페이지 이동이 더 자연스럽습니다.
 
-다만 목록 위 대화상자를 쓰기로 선택한 화면이라면, 로컬 상태만으로 모달을 띄우기보다 **실제 페이지 주소를 원본으로 두고 데스크톱에서만 목록 위에 마스킹해 얹는 방식**이 지금까지 써 본 가운데 가장 덜 불편했습니다. 세부적인 리소스 패턴별 주소 규칙과 React·Angular 구현 방식은 [라우팅과 화면 전환](/marketplace/fullstack/frontend-engineering/reference/routing)에 정리해 두었습니다.
+다만 목록 위 대화상자를 쓰기로 선택한 화면이라면, 로컬 상태만으로 모달을 띄우기보다 **실제 페이지 주소를 원본으로 두고 데스크톱에서만 목록 위에 마스킹해 얹는 방식**이 지금까지 써 본 가운데 가장 덜 불편했습니다. 세부적인 리소스 패턴별 주소 규칙과 React·Angular 구현 방식은 [라우팅과 화면 전환](/marketplace/frontend-engineering/references/routing)에 정리해 두었습니다.

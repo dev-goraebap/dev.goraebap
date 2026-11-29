@@ -1,9 +1,0 @@
-{
-  "name": "workflow",
-  "version": "0.1.0",
-  "description": "전역 오케스트레이터(고래밥 모드)와 CLI 없는 경량 SDLC(docs/specs · docs/adr · 커밋 루프 · AGENTS.md 온보딩)",
-  "author": {
-    "name": "dev-goraebap"
-  },
-  "skills": "./skills/"
-}

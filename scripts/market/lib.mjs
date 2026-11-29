@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const PLUGINS_DIR = path.join(REPO_ROOT, 'plugins');
+export const SKILLS_DIR = path.join(REPO_ROOT, 'skills');
 export const MARKET_FILE = path.join(REPO_ROOT, 'market.json');
 
 export const ANTIGRAVITY_ALLOWED_FIELDS = new Set([
@@ -37,62 +37,26 @@ export async function readMarket(repoRoot = REPO_ROOT) {
   return JSON.parse(raw);
 }
 
-/**
- * 플러그인 목록을 plugins/<name>/plugin.json 기준으로 수집한다.
- */
-export async function discoverPlugins(repoRoot = REPO_ROOT) {
-  const pluginsDir = path.join(repoRoot, 'plugins');
-  const entries = await fs.readdir(pluginsDir, { withFileTypes: true }).catch(() => []);
-  const market = await readMarket(repoRoot);
-  const out = [];
-
-  for (const entry of entries) {
-    if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name.startsWith('_')) continue;
-    const dir = path.join(pluginsDir, entry.name);
-    const manifestPath = path.join(dir, 'plugin.json');
-    if (!(await exists(manifestPath))) continue;
-    const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
-    const marketMeta = market.plugins?.[entry.name] ?? {
-      tier: 'experimental',
-      channel: 'canary',
-      category: 'Productivity',
-      invocation: 'explicit',
-      listed: true,
-    };
-    const skillsDir = path.join(dir, 'skills');
-    const skillEntries = await fs.readdir(skillsDir, { withFileTypes: true }).catch(() => []);
-    const skills = [];
-    for (const sk of skillEntries) {
-      if (!sk.isDirectory()) continue;
-      const skillFile = path.join(skillsDir, sk.name, 'SKILL.md');
-      if (await exists(skillFile)) skills.push(sk.name);
+function parseScalar(raw) {
+  const val = raw.trim();
+  if (val === 'true') return true;
+  if (val === 'false') return false;
+  if (/^-?\d+$/.test(val)) return Number(val);
+  if (val.startsWith('"') && val.endsWith('"')) {
+    try {
+      return JSON.parse(val);
+    } catch {
+      return val.slice(1, -1);
     }
-    skills.sort();
-    out.push({
-      id: entry.name,
-      dir,
-      manifestPath,
-      manifest,
-      marketMeta,
-      skills,
-    });
   }
-
-  // market.json에 선언된 순서를 우선하고 나머지는 알파벳 정렬
-  const declaredOrder = Object.keys(market.plugins ?? {});
-  out.sort((a, b) => {
-    const ia = declaredOrder.indexOf(a.id);
-    const ib = declaredOrder.indexOf(b.id);
-    if (ia !== -1 && ib !== -1) return ia - ib;
-    if (ia !== -1) return -1;
-    if (ib !== -1) return 1;
-    return a.id.localeCompare(b.id);
-  });
-  return out;
+  if (val.startsWith("'") && val.endsWith("'")) {
+    return val.slice(1, -1).replace(/''/g, "'");
+  }
+  return val;
 }
 
 /**
- * 단순 평면 YAML frontmatter 파서 (외부 npm 의존성 없이 Node 내장만으로 동작).
+ * 1단계 중첩 객체(예: `metadata:\n  internal: true`)까지 지원하는 경량 YAML frontmatter 파서.
  */
 export function parseFrontmatter(raw) {
   const normalized = raw.replace(/\r\n/g, '\n');
@@ -106,7 +70,7 @@ export function parseFrontmatter(raw) {
     const kv = /^([a-zA-Z0-9_-]+):\s*(.*)$/.exec(line);
     if (!kv) continue;
     const key = kv[1];
-    let val = kv[2].trim();
+    const val = kv[2].trim();
     if (val === '|' || val === '>') {
       const block = [];
       while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1] === '')) {
@@ -116,22 +80,69 @@ export function parseFrontmatter(raw) {
       meta[key] = (val === '>' ? block.join(' ') : block.join('\n')).trim();
       continue;
     }
-    if (val === 'true') meta[key] = true;
-    else if (val === 'false') meta[key] = false;
-    else if (/^-?\d+$/.test(val)) meta[key] = Number(val);
-    else if (val.startsWith('"') && val.endsWith('"')) {
-      try {
-        meta[key] = JSON.parse(val);
-      } catch {
-        meta[key] = val.slice(1, -1);
+    if (val === '') {
+      const nested = {};
+      while (i + 1 < lines.length && /^\s+[a-zA-Z0-9_-]+:\s*/.test(lines[i + 1])) {
+        i++;
+        const nkv = /^\s+([a-zA-Z0-9_-]+):\s*(.*)$/.exec(lines[i]);
+        if (nkv) nested[nkv[1]] = parseScalar(nkv[2]);
       }
-    } else if (val.startsWith("'") && val.endsWith("'")) {
-      meta[key] = val.slice(1, -1).replace(/''/g, "'");
-    } else {
-      meta[key] = val;
+      meta[key] = Object.keys(nested).length > 0 ? nested : '';
+      continue;
     }
+    meta[key] = parseScalar(val);
   }
   return { hasFrontmatter: true, meta, body: match[2] };
+}
+
+/**
+ * 루트 `skills/<name>/SKILL.md` 기준으로 모든 스킬을 수집한다.
+ */
+export async function discoverSkills(repoRoot = REPO_ROOT) {
+  const skillsDir = path.join(repoRoot, 'skills');
+  const entries = await fs.readdir(skillsDir, { withFileTypes: true }).catch(() => []);
+  const market = await readMarket(repoRoot);
+  const declared = market.skills ?? {};
+  const out = [];
+
+  for (const entry of entries) {
+    if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name.startsWith('_')) continue;
+    const dir = path.join(skillsDir, entry.name);
+    const skillFile = path.join(dir, 'SKILL.md');
+    if (!(await exists(skillFile))) continue;
+    const raw = (await fs.readFile(skillFile, 'utf8')).replace(/\r\n/g, '\n');
+    const { hasFrontmatter, meta, body } = parseFrontmatter(raw);
+    const marketMeta = declared[entry.name] ?? {
+      category: '유틸리티',
+      role: '',
+      invocation: meta['disable-model-invocation'] === true ? 'explicit' : 'conditional',
+      internal: false,
+    };
+    const isInternal = Boolean(marketMeta.internal) || Boolean(meta.metadata?.internal === true);
+    out.push({
+      name: entry.name,
+      dir,
+      skillFile,
+      raw,
+      hasFrontmatter,
+      meta,
+      body,
+      marketMeta,
+      internal: isInternal,
+      invocation: marketMeta.invocation ?? (meta['disable-model-invocation'] === true ? 'explicit' : 'conditional'),
+    });
+  }
+
+  const declaredOrder = Object.keys(declared);
+  out.sort((a, b) => {
+    const ia = declaredOrder.indexOf(a.name);
+    const ib = declaredOrder.indexOf(b.name);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.name.localeCompare(b.name);
+  });
+  return out;
 }
 
 export async function walkFiles(dir, base = dir, out = []) {
@@ -159,7 +170,6 @@ export async function writeIfChanged(filePath, content) {
 }
 
 export function estimateTokens(text) {
-  // 한글/영문 혼합 마크다운 근사치 (공백·한글 음절 비중 반영)
   const chars = text.length;
   const korean = (text.match(/[가-힣]/g) ?? []).length;
   const other = chars - korean;

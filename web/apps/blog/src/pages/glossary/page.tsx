@@ -12,14 +12,14 @@ import {
   TableRow,
 } from "@goraebap/ui-react/components/table";
 import { SystemIcon } from "@goraebap/ui-react/icons";
-import { findPlugin } from "@/entities/plugin-catalog";
+import { findSkill } from "@/entities/plugin-catalog";
 import { GLOSSARY_DOMAINS, GLOSSARY_ENTRIES, type GlossaryEntry } from "@/shared/lib/glossary";
 
-const uiuxSkill = findPlugin("fullstack")?.skills.find((s) => s.name === "frontend-uiux");
+const uiuxSkill = findSkill("frontend-uiux");
 const COMPONENT_TITLES = new Map(
   (uiuxSkill?.references ?? [])
-    .filter((doc) => doc.docSlug.startsWith("reference/components/"))
-    .map((doc) => [doc.docSlug.slice("reference/components/".length), doc.title]),
+    .filter((doc) => doc.docSlug.startsWith("references/components/"))
+    .map((doc) => [doc.docSlug.slice("references/components/".length), doc.title]),
 );
 
 const VALID_DOMAINS = new Set(GLOSSARY_DOMAINS.map((domain) => domain.id));
@@ -336,10 +336,10 @@ function GlossaryPage() {
                               {entry.components.map((slug) => (
                                 <Link
                                   key={slug}
-                                  to="/marketplace/$plugin/$"
+                                  to="/marketplace/$skill/$"
                                   params={{
-                                    plugin: "fullstack",
-                                    _splat: `frontend-uiux/reference/components/${slug}`,
+                                    skill: "frontend-uiux",
+                                    _splat: `references/components/${slug}`,
                                   }}
                                   className="border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground rounded-full border px-2 py-0.5 text-[0.6875rem] font-medium transition-colors"
                                 >

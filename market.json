@@ -9,35 +9,65 @@
   "repository": "https://github.com/dev-goraebap/dev.goraebap",
   "visibility": "public",
   "feedbackRepo": "dev-goraebap/dev.goraebap",
-  "plugins": {
-    "workflow": {
-      "tier": "core",
-      "channel": "stable",
-      "category": "Productivity",
+  "plugin": {
+    "name": "kit",
+    "displayName": "Kit",
+    "version": "1.0.0",
+    "license": "MIT",
+    "logo": "assets/logo.svg",
+    "category": "Development",
+    "description": "고래밥 모드(모든 플레이북) · 경량 SDLC · 프로젝트 에이전트 문서 · 풀스택(UI/UX · FE · BE) 기준 · 피드백을 담은 데브 고래밥 단일 스킬 키트",
+    "suggestedPrompts": [
+      "goraebap-mode로 이 프로젝트에 경량 SDLC(docs/specs · docs/adr) 온보딩을 진행해 줘",
+      "goraebap-mode로 새 풀스택 기능의 명세를 정리하고 백엔드·프론트엔드·UI까지 구현해 줘",
+      "frontend-engineering 기준으로 새 페이지와 상태 흐름을 점검해 줘"
+    ]
+  },
+  "skills": {
+    "goraebap-mode": {
+      "category": "워크플로",
+      "role": "최상위 오케스트레이터 · 모든 플레이북",
       "invocation": "conditional",
-      "listed": true
-    },
-    "fullstack": {
-      "tier": "core",
-      "channel": "stable",
-      "category": "Development",
-      "invocation": "conditional",
-      "listed": true,
       "enforcePurity": true
     },
-    "common": {
-      "tier": "core",
-      "channel": "stable",
-      "category": "Productivity",
-      "invocation": "explicit",
-      "listed": true
+    "lean-sdlc": {
+      "category": "워크플로",
+      "role": "Use-Case 3.0 명세 · ADR · 커밋 규약",
+      "invocation": "conditional"
     },
-    "market-dev": {
-      "tier": "experimental",
-      "channel": "canary",
-      "category": "Development",
+    "project-agent-docs": {
+      "category": "워크플로",
+      "role": "얇은 AGENTS.md · docs/ · 모노레포 규약",
+      "invocation": "conditional"
+    },
+    "frontend-uiux": {
+      "category": "프론트엔드",
+      "role": "UI/UX · 디자인 시스템 기준 · 용어집",
+      "invocation": "conditional",
+      "enforcePurity": true
+    },
+    "frontend-engineering": {
+      "category": "프론트엔드",
+      "role": "FSD v2.1 · 상태 · 라우팅 기준 · 용어집",
+      "invocation": "conditional",
+      "enforcePurity": true
+    },
+    "backend-engineering": {
+      "category": "백엔드",
+      "role": "모듈러 모놀리스 · 경량 CQRS 기준 · 용어집",
+      "invocation": "conditional",
+      "enforcePurity": true
+    },
+    "feedback": {
+      "category": "유틸리티",
+      "role": "지침 피드백 제보 · 규칙 수확",
+      "invocation": "explicit"
+    },
+    "skill-hotfix": {
+      "category": "유틸리티",
+      "role": "로컬 worktree 핫픽스 (비공개)",
       "invocation": "explicit",
-      "listed": false
+      "internal": true
     }
   }
 }

@@ -1,9 +1,0 @@
-{
-  "name": "fullstack",
-  "version": "0.4.0",
-  "description": "웹 앱 풀스택 구현 기준(풀스택 진입 · 프론트엔드 UI/UX · 프론트엔드 엔지니어링 · 백엔드 엔지니어링)과 스택별 기준",
-  "author": {
-    "name": "dev-goraebap"
-  },
-  "skills": "./skills/"
-}

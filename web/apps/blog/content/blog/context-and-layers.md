@@ -8,7 +8,7 @@ thumbnail: /thumbnails/context-and-layers.jpg
 thumbnailColor: "#EFDECE"
 ---
 
-아키텍처 구조에는 프로젝트 규모와 팀 상황에 따라 맞는 답이 달라집니다. 이 글은 백엔드 코드를 컨텍스트 패키지와 3개 내부 계층(`application`, `domain`, `infrastructure`)으로 나누기까지 어떤 선택지들을 비교하고 어디에서 타협했는지 정리한 배경입니다. 구체적인 규칙은 [디렉토리·패키지 구조](/marketplace/fullstack/backend-engineering/reference/directory-structure)와 [구성 요소와 실행 흐름](/marketplace/fullstack/backend-engineering/reference/components-and-flow)에 있습니다.
+아키텍처 구조에는 프로젝트 규모와 팀 상황에 따라 맞는 답이 달라집니다. 이 글은 백엔드 코드를 컨텍스트 패키지와 3개 내부 계층(`application`, `domain`, `infrastructure`)으로 나누기까지 어떤 선택지들을 비교하고 어디에서 타협했는지 정리한 배경입니다. 구체적인 규칙은 [디렉토리·패키지 구조](/marketplace/backend-engineering/references/directory-structure)와 [구성 요소와 실행 흐름](/marketplace/backend-engineering/references/components-and-flow)에 있습니다.
 
 ## 패키지로 컨텍스트를 나누는 선택
 

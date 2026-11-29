@@ -215,7 +215,7 @@ function renderMarkdownModule(
   const element = (
     mod.default as unknown as (props: { components: object }) => ReactElement<NodeProps>
   )({ components });
-  const domain = doc.relPath.endsWith("glossary.md") ? null : glossaryDomainFor(doc.skillName);
+  const domain = doc.section === "glossary" ? null : glossaryDomainFor(doc.skillName);
   if (!domain) return element;
   return createElement(
     "div",
@@ -253,10 +253,10 @@ export function SkillArticle({
   const headings = useMemo(() => extractHeadingsFromMarkdown(activeSource), [activeSource]);
   useRegisterMobileToc(headings);
 
-  const invokeCommand = `/${doc.pluginId}:${doc.skillName}`;
+  const invokeCommand = `/${doc.pluginName}:${doc.skillName}`;
   const githubFileUrl = `${MARKET.repository}/blob/main/${doc.repoPath}`;
   const issuePrefillUrl = `${MARKET.repository}/issues/new?title=${encodeURIComponent(
-    `[inbox:gap][${doc.pluginId}/${doc.skillName}] `,
+    `[inbox:gap][${doc.skillName}] `,
   )}&body=${encodeURIComponent(`## 대상 문서\n- 경로: \`${doc.repoPath}\`\n\n## 발견한 문제 / 제안\n`)}`;
 
   async function copyText(value: string, setter: (v: boolean) => void) {

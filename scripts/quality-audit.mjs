@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_ROOTS = [
   path.join(REPO_ROOT, "web", "apps", "blog", "content"),
-  path.join(REPO_ROOT, "plugins"),
+  path.join(REPO_ROOT, "skills"),
 ];
 const AI_SCORES_PATH = path.join(REPO_ROOT, "docs", "quality-scores.json");
 
@@ -93,7 +93,7 @@ function detectQuadrant(contentRel) {
   if (contentRel.includes("/playbooks/")) return "playbooks";
   if (contentRel.includes("/articles/")) return "articles";
   if (contentRel.includes("/frontend-uiux/")) return "design-system";
-  if (contentRel.includes("/reference/")) return "reference";
+  if (contentRel.includes("/references/") || contentRel.includes("/reference/")) return "reference";
   return "other";
 }
 

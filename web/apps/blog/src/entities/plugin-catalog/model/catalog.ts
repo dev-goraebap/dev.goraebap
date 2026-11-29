@@ -1,28 +1,17 @@
 import type { ComponentType } from "react";
 import type { SystemIconName } from "@goraebap/ui-react/icons";
 import marketJson from "@repo/market.json";
+import logoUrl from "@repo/assets/logo.svg";
 import type { DocsNavGroup } from "@/shared/ui";
-
-interface PluginManifest {
-  name: string;
-  displayName?: string;
-  version: string;
-  logo?: string;
-  description: string;
-  author?: { name: string; url?: string } | string;
-  homepage?: string;
-  repository?: { type?: string; url: string } | string;
-  suggestedPrompts?: string[];
-}
 
 export type InvocationMode = "explicit" | "conditional" | "auto";
 
-interface PluginMarketMeta {
-  tier: "core" | "experimental";
-  channel: "stable" | "canary";
-  category: string;
-  invocation: InvocationMode;
-  listed: boolean;
+interface SkillMarketMeta {
+  category?: string;
+  role?: string;
+  invocation?: InvocationMode;
+  internal?: boolean;
+  enforcePurity?: boolean;
 }
 
 interface SkillDocMeta {
@@ -31,6 +20,7 @@ interface SkillDocMeta {
   name?: string;
   description?: string;
   "disable-model-invocation"?: boolean;
+  metadata?: { internal?: boolean };
   group?: string;
   order?: number;
   icon?: SystemIconName;
@@ -54,12 +44,12 @@ interface SkillStackVariant {
 }
 
 export interface SkillDoc {
-  pluginId: string;
+  pluginName: string;
   skillName: string;
-  section: "entry" | "playbooks" | "reference";
-  /** 스킬 폴더 기준 URL 경로 (entry면 "", 나머지는 "playbooks/project-setup" 등) */
+  section: "entry" | "playbooks" | "references" | "glossary";
+  /** 스킬 폴더 기준 URL 경로 (entry면 "", 나머지는 "playbooks/onboarding", "references/routing", "glossary" 등) */
   docSlug: string;
-  /** 스킬 폴더 기준 파일 상대경로 (예: "SKILL.md", "reference/routing/index.md") */
+  /** 스킬 폴더 기준 파일 상대경로 (예: "SKILL.md", "references/routing/index.md", "glossary/index.md") */
   relPath: string;
   /** 저장소 루트 기준 파일 경로 */
   repoPath: string;
@@ -78,30 +68,33 @@ export interface SkillDoc {
 }
 
 export interface SkillEntry {
-  pluginId: string;
+  pluginName: string;
   name: string;
   title: string;
   description: string;
+  category: string;
+  role: string;
   invocation: InvocationMode;
   href: string;
   entryDoc: SkillDoc;
   playbooks: SkillDoc[];
   references: SkillDoc[];
+  glossaryDocs: SkillDoc[];
   allDocs: SkillDoc[];
+  docCount: number;
   lineCount: number;
   tokenEstimate: number;
 }
 
-export interface PluginEntry {
-  id: string;
-  manifest: PluginManifest;
-  marketMeta: PluginMarketMeta;
-  logoUrl?: string;
-  href: string;
-  readmeModule?: SkillMarkdownModule;
-  readmeSource: string;
-  skills: SkillEntry[];
-  docCount: number;
+export interface PluginInfo {
+  name: string;
+  displayName: string;
+  version: string;
+  description: string;
+  category: string;
+  logoUrl: string;
+  suggestedPrompts: string[];
+  totalDocs: number;
   totalSkillTokens: number;
 }
 
@@ -130,32 +123,16 @@ function estimateTokens(text: string): number {
   return Math.ceil(korean * 0.7 + other * 0.28);
 }
 
-function normalizePluginKey(rawKey: string): { pluginId: string; rest: string } | null {
-  const match = /(?:^|\/)plugins\/([^/]+)\/(.+)$/.exec(rawKey.replace(/\\/g, "/"));
+function normalizeSkillKey(rawKey: string): { skillName: string; relPath: string } | null {
+  const match = /(?:^|\/)skills\/([^/]+)\/(.+)$/.exec(rawKey.replace(/\\/g, "/"));
   if (!match) return null;
-  return { pluginId: match[1], rest: match[2] };
+  return { skillName: match[1], relPath: match[2] };
 }
 
-const MANIFEST_FILES = import.meta.glob<PluginManifest>("@plugins/*/plugin.json", {
-  eager: true,
-  import: "default",
-});
-const LOGO_FILES = import.meta.glob<string>("@plugins/*/assets/logo.{svg,png,webp,jpg,jpeg}", {
-  eager: true,
-  import: "default",
-});
-const README_MODULES = import.meta.glob<SkillMarkdownModule>("@plugins/*/README.md", {
+const SKILL_MODULES = import.meta.glob<SkillMarkdownModule>("@skills/**/*.md", {
   eager: true,
 });
-const README_SOURCES = import.meta.glob<string>("@plugins/*/README.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
-const SKILL_MODULES = import.meta.glob<SkillMarkdownModule>("@plugins/*/skills/**/*.md", {
-  eager: true,
-});
-const SKILL_SOURCES = import.meta.glob<string>("@plugins/*/skills/**/*.md", {
+const SKILL_SOURCES = import.meta.glob<string>("@skills/**/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -174,7 +151,7 @@ function cleanDescription(desc: string): string {
   return desc
     .replace(/^사용자가 명시적으로 호출했을 때만 사용합니다\.\s*/, "")
     .replace(
-      /^프로젝트 AGENTS\.md에 [^\s]+ 기준 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다\.\s*/,
+      /^프로젝트 AGENTS\.md에 .+? 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다\.\s*/,
       "",
     )
     .trim();
@@ -186,341 +163,289 @@ function extractHeadingTitle(raw: string, fallback: string): string {
   return h1 ? h1[1].trim() : fallback;
 }
 
-function buildPlugins(): PluginEntry[] {
-  const manifests = new Map<string, PluginManifest>();
-  for (const [key, value] of Object.entries(MANIFEST_FILES)) {
-    const norm = normalizePluginKey(key);
-    if (norm && norm.rest === "plugin.json") manifests.set(norm.pluginId, value);
-  }
+function buildSkills(): SkillEntry[] {
+  const pluginName = marketJson.plugin.name;
+  const declared = marketJson.skills as Record<string, SkillMarketMeta>;
+  const declaredOrder = Object.keys(declared);
 
-  const logos = new Map<string, string>();
-  for (const [key, url] of Object.entries(LOGO_FILES)) {
-    const norm = normalizePluginKey(key);
-    if (norm) logos.set(norm.pluginId, url);
-  }
-
-  const readmes = new Map<string, { mod: SkillMarkdownModule; raw: string }>();
-  for (const [key, mod] of Object.entries(README_MODULES)) {
-    const norm = normalizePluginKey(key);
-    if (norm && norm.rest === "README.md") {
-      readmes.set(norm.pluginId, { mod, raw: README_SOURCES[key] ?? "" });
-    }
-  }
-
-  // Group all skill markdown files by pluginId -> skillName
-  const skillFileBuckets = new Map<
-    string,
-    Map<string, { relPath: string; mod: SkillMarkdownModule; raw: string }[]>
-  >();
-
+  const buckets = new Map<string, { relPath: string; mod: SkillMarkdownModule; raw: string }[]>();
   for (const [key, mod] of Object.entries(SKILL_MODULES)) {
-    const norm = normalizePluginKey(key);
-    if (!norm || !norm.rest.startsWith("skills/")) continue;
-    const afterSkills = norm.rest.slice("skills/".length);
-    const slashIdx = afterSkills.indexOf("/");
-    if (slashIdx === -1) continue;
-    const skillName = afterSkills.slice(0, slashIdx);
-    const relPath = afterSkills.slice(slashIdx + 1);
+    const norm = normalizeSkillKey(key);
+    if (!norm) continue;
     const raw = SKILL_SOURCES[key] ?? "";
-
-    let bySkill = skillFileBuckets.get(norm.pluginId);
-    if (!bySkill) {
-      bySkill = new Map();
-      skillFileBuckets.set(norm.pluginId, bySkill);
-    }
-    let list = bySkill.get(skillName);
-    if (!list) {
-      list = [];
-      bySkill.set(skillName, list);
-    }
-    list.push({ relPath, mod, raw });
+    const list = buckets.get(norm.skillName) ?? [];
+    list.push({ relPath: norm.relPath, mod, raw });
+    buckets.set(norm.skillName, list);
   }
 
-  const declaredMeta = marketJson.plugins as Record<string, Partial<PluginMarketMeta>>;
-  const declaredOrder = Object.keys(declaredMeta);
-  const plugins: PluginEntry[] = [];
+  const skills: SkillEntry[] = [];
 
-  for (const [pluginId, manifest] of manifests) {
-    const rawMeta = declaredMeta[pluginId] ?? {};
+  for (const [skillName, files] of buckets) {
+    const entryFile = files.find((f) => f.relPath === "SKILL.md");
+    if (!entryFile) continue;
+
+    const entryMeta = entryFile.mod.frontmatter ?? {};
+    const marketMeta = declared[skillName] ?? {};
+    const isInternal = Boolean(marketMeta.internal) || Boolean(entryMeta.metadata?.internal);
+    if (isInternal) continue;
+
+    const entryRaw = entryFile.raw;
+    const entryTitle = entryMeta.title ?? extractHeadingTitle(entryRaw, skillName);
+    const entryDesc = cleanDescription(entryMeta.description ?? entryMeta.summary ?? "");
     const invocation: InvocationMode =
-      rawMeta.invocation === "conditional" || rawMeta.invocation === "auto"
-        ? rawMeta.invocation
-        : "explicit";
-    const marketMeta: PluginMarketMeta = {
-      tier: rawMeta.tier === "core" ? "core" : "experimental",
-      channel: rawMeta.channel === "stable" ? "stable" : "canary",
-      category: rawMeta.category ?? "Productivity",
-      invocation,
-      listed: rawMeta.listed !== false,
+      entryMeta["disable-model-invocation"] === true || marketMeta.invocation === "explicit"
+        ? "explicit"
+        : (marketMeta.invocation ?? "conditional");
+
+    const entryDoc: SkillDoc = {
+      pluginName,
+      skillName,
+      section: "entry",
+      docSlug: "",
+      relPath: "SKILL.md",
+      repoPath: `skills/${skillName}/SKILL.md`,
+      href: `/marketplace/${skillName}`,
+      title: entryTitle,
+      summary: entryDesc,
+      order: 0,
+      icon: "compass",
+      meta: entryMeta,
+      module: entryFile.mod,
+      source: entryRaw,
+      lineCount: entryRaw.replace(/\r\n/g, "\n").split("\n").length,
+      tokenEstimate: estimateTokens(entryRaw),
+      stacks: [],
     };
-    if (!marketMeta.listed) continue;
 
-    const bySkill = skillFileBuckets.get(pluginId) ?? new Map();
-    const skills: SkillEntry[] = [];
+    const stacksByDir = new Map<string, SkillStackVariant[]>();
+    const primaryFiles: { relPath: string; mod: SkillMarkdownModule; raw: string }[] = [];
 
-    for (const [skillName, files] of bySkill) {
-      const entryFile = files.find(
-        (f: { relPath: string; mod: SkillMarkdownModule; raw: string }) => f.relPath === "SKILL.md",
-      );
-      if (!entryFile) continue;
-
-      const entryMeta = entryFile.mod.frontmatter ?? {};
-      const entryRaw = entryFile.raw;
-      const entryTitle = entryMeta.title ?? extractHeadingTitle(entryRaw, skillName);
-      const entryDesc = cleanDescription(entryMeta.description ?? entryMeta.summary ?? "");
-
-      const entryDoc: SkillDoc = {
-        pluginId,
-        skillName,
-        section: "entry",
-        docSlug: "",
-        relPath: "SKILL.md",
-        repoPath: `plugins/${pluginId}/skills/${skillName}/SKILL.md`,
-        href: `/marketplace/${pluginId}/${skillName}`,
-        title: entryTitle,
-        summary: entryDesc,
-        order: 0,
-        icon: "compass",
-        meta: entryMeta,
-        module: entryFile.mod,
-        source: entryRaw,
-        lineCount: entryRaw.replace(/\r\n/g, "\n").split("\n").length,
-        tokenEstimate: estimateTokens(entryRaw),
-        stacks: [],
-      };
-
-      // Group stack files by parent directory
-      const stacksByDir = new Map<string, SkillStackVariant[]>();
-      const primaryFiles: { relPath: string; mod: SkillMarkdownModule; raw: string }[] = [];
-
-      for (const f of files) {
-        if (f.relPath === "SKILL.md") continue;
-        const baseName = f.relPath.split("/").pop()?.replace(/\.md$/, "") ?? "";
-        const parentDir = f.relPath.includes("/")
-          ? f.relPath.slice(0, f.relPath.lastIndexOf("/"))
-          : "";
-        if (parentDir && STACK_SET.has(baseName)) {
-          const arr = stacksByDir.get(parentDir) ?? [];
-          arr.push({
-            id: baseName,
-            label: STACK_LABELS[baseName] ?? baseName,
-            relPath: f.relPath,
-            meta: f.mod.frontmatter ?? {},
-            module: f.mod,
-            source: f.raw,
-          });
-          stacksByDir.set(parentDir, arr);
-        } else {
-          primaryFiles.push(f);
-        }
-      }
-
-      const playbooks: SkillDoc[] = [];
-      const references: SkillDoc[] = [];
-
-      for (const f of primaryFiles) {
-        const section: "playbooks" | "reference" = f.relPath.startsWith("playbooks/")
-          ? "playbooks"
-          : "reference";
-        const isIndex = f.relPath.endsWith("/index.md");
-        const docSlug = isIndex
-          ? f.relPath.slice(0, -"/index.md".length)
-          : f.relPath.replace(/\.md$/, "");
-        const parentDir = isIndex ? docSlug : "";
-        const stacks = (parentDir ? (stacksByDir.get(parentDir) ?? []) : []).sort((a, b) =>
-          stackSort(a.id, b.id),
-        );
-        const meta = f.mod.frontmatter ?? {};
-        const fallbackTitle = docSlug.split("/").pop() ?? docSlug;
-
-        const doc: SkillDoc = {
-          pluginId,
-          skillName,
-          section,
-          docSlug,
+    for (const f of files) {
+      if (f.relPath === "SKILL.md") continue;
+      const baseName = f.relPath.split("/").pop()?.replace(/\.md$/, "") ?? "";
+      const parentDir = f.relPath.includes("/")
+        ? f.relPath.slice(0, f.relPath.lastIndexOf("/"))
+        : "";
+      if (parentDir && STACK_SET.has(baseName)) {
+        const arr = stacksByDir.get(parentDir) ?? [];
+        arr.push({
+          id: baseName,
+          label: STACK_LABELS[baseName] ?? baseName,
           relPath: f.relPath,
-          repoPath: `plugins/${pluginId}/skills/${skillName}/${f.relPath}`,
-          href: `/marketplace/${pluginId}/${skillName}/${docSlug}`,
-          title: meta.title ?? extractHeadingTitle(f.raw, fallbackTitle),
-          summary: meta.summary ?? "",
-          order: typeof meta.order === "number" ? meta.order : 99,
-          group: meta.group,
-          icon: meta.icon,
-          meta,
+          meta: f.mod.frontmatter ?? {},
           module: f.mod,
           source: f.raw,
-          lineCount: f.raw.replace(/\r\n/g, "\n").split("\n").length,
-          tokenEstimate: estimateTokens(f.raw),
-          stacks,
-        };
-
-        if (section === "playbooks") playbooks.push(doc);
-        else references.push(doc);
+        });
+        stacksByDir.set(parentDir, arr);
+      } else {
+        primaryFiles.push(f);
       }
-
-      const sortDocs = (a: SkillDoc, b: SkillDoc) =>
-        a.order - b.order || a.docSlug.localeCompare(b.docSlug);
-      playbooks.sort(sortDocs);
-      references.sort(sortDocs);
-
-      skills.push({
-        pluginId,
-        name: skillName,
-        title: entryTitle,
-        description: entryDesc,
-        invocation: entryMeta["disable-model-invocation"] ? "explicit" : marketMeta.invocation,
-        href: entryDoc.href,
-        entryDoc,
-        playbooks,
-        references,
-        allDocs: [entryDoc, ...playbooks, ...references],
-        lineCount: entryDoc.lineCount,
-        tokenEstimate: entryDoc.tokenEstimate,
-      });
     }
 
-    // Put orchestrator (`goraebap-mode`) or plugin-entry skill (`pluginId`) first if present, then alphabetical
-    skills.sort((a, b) => {
-      const aPrimary = a.name === "goraebap-mode" || a.name === pluginId;
-      const bPrimary = b.name === "goraebap-mode" || b.name === pluginId;
-      if (aPrimary && !bPrimary) return -1;
-      if (!aPrimary && bPrimary) return 1;
-      return a.name.localeCompare(b.name);
-    });
+    const playbooks: SkillDoc[] = [];
+    const references: SkillDoc[] = [];
+    const glossaryDocs: SkillDoc[] = [];
 
-    const readme = readmes.get(pluginId);
-    const docCount = skills.reduce((sum, s) => sum + s.allDocs.length, 0);
-    const totalSkillTokens = skills.reduce((sum, s) => sum + s.tokenEstimate, 0);
+    for (const f of primaryFiles) {
+      const section: "playbooks" | "references" | "glossary" = f.relPath.startsWith("playbooks/")
+        ? "playbooks"
+        : f.relPath.startsWith("glossary/")
+          ? "glossary"
+          : "references";
+      const isIndex = f.relPath.endsWith("/index.md");
+      const docSlug = isIndex
+        ? f.relPath.slice(0, -"/index.md".length)
+        : f.relPath.replace(/\.md$/, "");
+      const parentDir = isIndex ? docSlug : "";
+      const stacks = (parentDir ? (stacksByDir.get(parentDir) ?? []) : []).sort((a, b) =>
+        stackSort(a.id, b.id),
+      );
+      const meta = f.mod.frontmatter ?? {};
+      const fallbackTitle = docSlug.split("/").pop() ?? docSlug;
 
-    plugins.push({
-      id: pluginId,
-      manifest,
-      marketMeta,
-      logoUrl: logos.get(pluginId),
-      href: `/marketplace/${pluginId}`,
-      readmeModule: readme?.mod,
-      readmeSource: readme?.raw ?? "",
-      skills,
-      docCount,
-      totalSkillTokens,
+      const doc: SkillDoc = {
+        pluginName,
+        skillName,
+        section,
+        docSlug,
+        relPath: f.relPath,
+        repoPath: `skills/${skillName}/${f.relPath}`,
+        href: `/marketplace/${skillName}/${docSlug}`,
+        title: meta.title ?? extractHeadingTitle(f.raw, fallbackTitle),
+        summary: meta.summary ?? "",
+        order: typeof meta.order === "number" ? meta.order : 99,
+        group: meta.group,
+        icon: meta.icon ?? (section === "glossary" ? "book" : undefined),
+        meta,
+        module: f.mod,
+        source: f.raw,
+        lineCount: f.raw.replace(/\r\n/g, "\n").split("\n").length,
+        tokenEstimate: estimateTokens(f.raw),
+        stacks,
+      };
+
+      if (section === "playbooks") playbooks.push(doc);
+      else if (section === "glossary") glossaryDocs.push(doc);
+      else references.push(doc);
+    }
+
+    const sortDocs = (a: SkillDoc, b: SkillDoc) =>
+      a.order - b.order || a.docSlug.localeCompare(b.docSlug);
+    playbooks.sort(sortDocs);
+    references.sort(sortDocs);
+    glossaryDocs.sort(sortDocs);
+
+    const allDocs = [entryDoc, ...playbooks, ...references, ...glossaryDocs];
+
+    skills.push({
+      pluginName,
+      name: skillName,
+      title: entryTitle,
+      description: entryDesc,
+      category: marketMeta.category ?? "유틸리티",
+      role: marketMeta.role ?? entryTitle,
+      invocation,
+      href: entryDoc.href,
+      entryDoc,
+      playbooks,
+      references,
+      glossaryDocs,
+      allDocs,
+      docCount: allDocs.length,
+      lineCount: entryDoc.lineCount,
+      tokenEstimate: entryDoc.tokenEstimate,
     });
   }
 
-  plugins.sort((a, b) => {
-    const ia = declaredOrder.indexOf(a.id);
-    const ib = declaredOrder.indexOf(b.id);
+  skills.sort((a, b) => {
+    const ia = declaredOrder.indexOf(a.name);
+    const ib = declaredOrder.indexOf(b.name);
     if (ia !== -1 && ib !== -1) return ia - ib;
     if (ia !== -1) return -1;
     if (ib !== -1) return 1;
-    return a.id.localeCompare(b.id);
+    return a.name.localeCompare(b.name);
   });
 
-  return plugins;
+  return skills;
 }
 
-export const PLUGINS: PluginEntry[] = buildPlugins();
+export const SKILLS: SkillEntry[] = buildSkills();
 
-export function findPlugin(pluginId: string): PluginEntry | undefined {
-  return PLUGINS.find((p) => p.id === pluginId);
+export const SKILL_CATEGORIES: string[] = Array.from(new Set(SKILLS.map((s) => s.category)));
+
+export const PLUGIN: PluginInfo = {
+  name: marketJson.plugin.name,
+  displayName: marketJson.plugin.displayName ?? marketJson.plugin.name,
+  version: marketJson.plugin.version,
+  description: marketJson.plugin.description,
+  category: marketJson.plugin.category ?? "Development",
+  logoUrl,
+  suggestedPrompts: marketJson.plugin.suggestedPrompts ?? [],
+  totalDocs: SKILLS.reduce((sum, s) => sum + s.docCount, 0),
+  totalSkillTokens: SKILLS.reduce((sum, s) => sum + s.tokenEstimate, 0),
+};
+
+export function findSkill(skillName: string): SkillEntry | undefined {
+  return SKILLS.find((s) => s.name === skillName);
 }
 
 export function findSkillDoc(
-  pluginId: string,
+  skillName: string,
   splat: string,
-): { plugin: PluginEntry; skill: SkillEntry; doc: SkillDoc } | undefined {
-  const plugin = findPlugin(pluginId);
-  if (!plugin) return undefined;
-  const clean = splat.replace(/^\/+|\/+$/g, "");
-  if (!clean) return undefined;
-  const parts = clean.split("/");
-  const skillName = parts[0];
-  const docSlug = parts.slice(1).join("/");
-  const skill = plugin.skills.find((s) => s.name === skillName);
+): { skill: SkillEntry; doc: SkillDoc } | undefined {
+  const skill = findSkill(skillName);
   if (!skill) return undefined;
-  const doc = skill.allDocs.find((d) => d.docSlug === docSlug);
+  const clean = splat.replace(/^\/+|\/+$/g, "");
+  const doc = skill.allDocs.find((d) => d.docSlug === clean);
   if (!doc) return undefined;
-  return { plugin, skill, doc };
+  return { skill, doc };
 }
 
-export function pluginSidebarGroups(plugin: PluginEntry): DocsNavGroup[] {
-  const groups: DocsNavGroup[] = [
+export function skillSidebarGroups(activeSkill: SkillEntry): DocsNavGroup[] {
+  const activeItems: DocsNavGroup["items"] = [
     {
-      items: [
-        {
-          label: "개요 · 설치",
-          href: plugin.href,
-          icon: "rocket",
-        },
-      ],
+      label: "SKILL.md",
+      href: activeSkill.href,
+      icon: "compass",
+      badge: "진입",
     },
   ];
 
-  for (const skill of plugin.skills) {
-    const items: DocsNavGroup["items"] = [
-      {
-        label: "SKILL.md",
-        href: skill.href,
-        icon: "compass",
-        badge: "진입",
-      },
-    ];
+  if (activeSkill.playbooks.length > 0) {
+    activeItems.push({
+      label: "플레이북",
+      icon: "rocket",
+      children: activeSkill.playbooks.map((doc) => ({
+        label: doc.title,
+        href: doc.href,
+        icon: doc.icon,
+      })),
+    });
+  }
 
-    if (skill.playbooks.length > 0) {
-      items.push({
-        label: "플레이북",
-        icon: "rocket",
-        children: skill.playbooks.map((doc) => ({
+  if (activeSkill.references.length > 0) {
+    const topRefs: SkillDoc[] = [];
+    const componentRefs: SkillDoc[] = [];
+    for (const doc of activeSkill.references) {
+      if (doc.docSlug.startsWith("references/components/")) componentRefs.push(doc);
+      else topRefs.push(doc);
+    }
+    if (topRefs.length > 0) {
+      activeItems.push({
+        label: "레퍼런스",
+        icon: "book",
+        children: topRefs.map((doc) => ({
           label: doc.title,
           href: doc.href,
           icon: doc.icon,
         })),
       });
     }
-
-    if (skill.references.length > 0) {
-      // Group nested reference folders (e.g. reference/components/*) cleanly
-      const topRefs: SkillDoc[] = [];
-      const componentRefs: SkillDoc[] = [];
-      for (const doc of skill.references) {
-        if (doc.docSlug.startsWith("reference/components/")) componentRefs.push(doc);
-        else topRefs.push(doc);
-      }
-      if (topRefs.length > 0) {
-        items.push({
-          label: "레퍼런스",
-          icon: "book",
-          children: topRefs.map((doc) => ({
-            label: doc.title,
-            href: doc.href,
-            icon: doc.icon,
-          })),
-        });
-      }
-      if (componentRefs.length > 0) {
-        items.push({
-          label: "컴포넌트 기준",
-          icon: "components",
-          children: componentRefs.map((doc) => ({
-            label: doc.title,
-            href: doc.href,
-            icon: doc.icon,
-          })),
-        });
-      }
+    if (componentRefs.length > 0) {
+      activeItems.push({
+        label: "컴포넌트 기준",
+        icon: "components",
+        children: componentRefs.map((doc) => ({
+          label: doc.title,
+          href: doc.href,
+          icon: doc.icon,
+        })),
+      });
     }
-
-    groups.push({
-      title: skill.name,
-      items,
-    });
   }
 
-  return groups;
+  if (activeSkill.glossaryDocs.length > 0) {
+    for (const doc of activeSkill.glossaryDocs) {
+      activeItems.push({
+        label: doc.title,
+        href: doc.href,
+        icon: "book",
+        badge: "용어",
+      });
+    }
+  }
+
+  const otherSkills = SKILLS.filter((s) => s.name !== activeSkill.name);
+
+  return [
+    {
+      title: activeSkill.name,
+      items: activeItems,
+    },
+    {
+      title: "다른 스킬",
+      items: otherSkills.map((s) => ({
+        label: s.name,
+        href: s.href,
+        icon: s.playbooks.length > 0 ? "rocket" : s.invocation === "explicit" ? "code" : "book",
+      })),
+    },
+  ];
 }
 
 /**
- * 스킬 마크다운 내부의 상대 경로 링크(예: `../routing/index.md`, `react.md#구조`, `../frontend-uiux/SKILL.md`)를
- * 블로그 SPA 경로(`/marketplace/<plugin>/<skill>/...`)로 변환한다.
+ * 스킬 마크다운 내부의 상대 경로 링크(예: `../routing/index.md`, `react.md#구조`, `../../../backend-engineering/references/api-design/index.md`)를
+ * 블로그 SPA 경로(`/marketplace/<skill>/...`)로 변환한다.
  */
 export function resolveSkillHref(doc: SkillDoc, rawHref: string): string {
   if (!rawHref || /^(https?:|mailto:|#)/.test(rawHref)) return rawHref;
@@ -529,7 +454,6 @@ export function resolveSkillHref(doc: SkillDoc, rawHref: string): string {
   const [filePart, hash] = rawHref.split("#");
   const suffix = hash ? `#${hash}` : "";
 
-  // Resolve relative to `skills/<skillName>/<relPath>`
   const baseSegments = [doc.skillName, ...doc.relPath.split("/").slice(0, -1)];
   for (const seg of decodeURI(filePart).split("/")) {
     if (!seg || seg === ".") continue;
@@ -541,29 +465,25 @@ export function resolveSkillHref(doc: SkillDoc, rawHref: string): string {
   const targetSkill = baseSegments[0];
   const rest = baseSegments.slice(1).join("/");
   if (!rest || rest === "SKILL.md") {
-    return `/marketplace/${doc.pluginId}/${targetSkill}${suffix}`;
+    return `/marketplace/${targetSkill}${suffix}`;
   }
 
-  // Stack file sibling (e.g. `react.md` inside a folder -> same page with ?stack=react)
   const fileName = baseSegments[baseSegments.length - 1];
   const stem = fileName.replace(/\.md$/, "");
   if (STACK_SET.has(stem) && baseSegments.length >= 3) {
     const parentSlug = baseSegments.slice(1, -1).join("/");
-    return `/marketplace/${doc.pluginId}/${targetSkill}/${parentSlug}?stack=${stem}${suffix}`;
+    return `/marketplace/${targetSkill}/${parentSlug}?stack=${stem}${suffix}`;
   }
 
   const cleanSlug = rest.replace(/\/index\.md$/, "").replace(/\.md$/, "");
-  return `/marketplace/${doc.pluginId}/${targetSkill}/${cleanSlug}${suffix}`;
+  return `/marketplace/${targetSkill}/${cleanSlug}${suffix}`;
 }
 
 export function allSkillPrerenderRoutes(): string[] {
   const routes: string[] = ["/marketplace"];
-  for (const plugin of PLUGINS) {
-    routes.push(plugin.href);
-    for (const skill of plugin.skills) {
-      for (const doc of skill.allDocs) {
-        routes.push(doc.href);
-      }
+  for (const skill of SKILLS) {
+    for (const doc of skill.allDocs) {
+      routes.push(doc.href);
     }
   }
   return routes;

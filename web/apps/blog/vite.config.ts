@@ -14,7 +14,7 @@ import { renderBrandMarkSvg } from "./src/shared/ui/brand-mark-geometry";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../../..");
-const PLUGINS_ROOT = path.resolve(REPO_ROOT, "plugins");
+const SKILLS_ROOT = path.resolve(REPO_ROOT, "skills");
 const BLOG_RESOLVE_ANCHOR = path.resolve(__dirname, "src/app/entry.tsx");
 const BRAND_DRAW_CSS_PATH = path.resolve(__dirname, "src/shared/ui/brand-draw.css");
 
@@ -29,13 +29,13 @@ const brandSplashPlugin: PluginOption = {
   },
 };
 
-// web/ 밖의 plugins/ 마크다운이 컴파일될 때 react/jsx-runtime을 blog 앱 기준으로 해석하게 한다(SSR 단일 React 보장).
-const pluginsJsxResolvePlugin: PluginOption = {
-  name: "plugins-jsx-resolve",
+// web/ 밖의 skills/ 마크다운이 컴파일될 때 react/jsx-runtime을 blog 앱 기준으로 해석하게 한다(SSR 단일 React 보장).
+const skillsJsxResolvePlugin: PluginOption = {
+  name: "skills-jsx-resolve",
   async resolveId(source, importer, options) {
     if (
       importer &&
-      path.resolve(importer).startsWith(PLUGINS_ROOT) &&
+      path.resolve(importer).startsWith(SKILLS_ROOT) &&
       (source === "react" || source.startsWith("react/"))
     ) {
       return this.resolve(source, BLOG_RESOLVE_ANCHOR, { ...options, skipSelf: true });
@@ -66,8 +66,8 @@ const pwaServiceWorkerPlugin: PluginOption = {
 
 const mdxPlugin = mdx({
   mdExtensions: [".md"],
-  // content/ 및 plugins/ 안의 마크다운만 컴파일하고, ?raw로 읽는 파일은 글자 그대로 둔다.
-  include: /[\\/](?:content|plugins)[\\/].*\.mdx?$/,
+  // content/ 및 skills/ 안의 마크다운만 컴파일하고, ?raw로 읽는 파일은 글자 그대로 둔다.
+  include: /[\\/](?:content|skills)[\\/].*\.mdx?$/,
   remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],
 });
 
@@ -85,7 +85,7 @@ const contentMdxPlugin = {
 export default defineConfig({
   plugins: [
     brandSplashPlugin,
-    pluginsJsxResolvePlugin,
+    skillsJsxResolvePlugin,
     pwaServiceWorkerPlugin,
     contentMdxPlugin,
     tanstackRouter({
@@ -102,7 +102,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
-      "@plugins": PLUGINS_ROOT,
+      "@skills": SKILLS_ROOT,
       "@repo": REPO_ROOT,
     },
   },

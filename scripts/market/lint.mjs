@@ -1,26 +1,28 @@
 #!/usr/bin/env node
 /**
- * 제로-빌드 유니버설 마켓플레이스 정적 린터.
+ * 단일 플러그인 · 루트 skills/ 마켓플레이스 정적 린터.
  *
  * 검사 항목:
  * 1. 매니페스트 정합성 (sync-manifests.mjs --check)
- * 2. Antigravity plugin.json 허용 필드 · README.md 최소 길이
- * 3. 모든 SKILL.md frontmatter · 500줄 상한 · 컨텍스트 예산 · 3종 명시 호출 잠금
- * 4. 로컬 마크다운 링크·앵커 무결성, 고아 문서 탐지, 40자리 고정 커밋 링크 검사
- * 5. fullstack 공통 지침 순수성 검사 (스택 이름·예시 프로젝트 미포함)
- * 6. 공개 마켓 기밀/로컬 경로 유출 차단
- * 7. 로컬에 claude CLI가 있으면 `claude plugin validate` 자동 실행 (--skip-cli로 생략 가능)
+ * 2. 루트 plugin.json 허용 필드 · 로고 · README.md
+ * 3. 모든 SKILL.md frontmatter · 500줄 상한 · 컨텍스트 예산 · 스킬별 호출 잠금 · internal 정합성
+ * 4. 3계층 단방향 아키텍처 강제:
+ *    - playbooks/는 goraebap-mode에만 허용
+ *    - references/에서 playbooks/ 역참조 금지
+ *    - glossary/는 최하위 레이어 (어떠한 로컬 링크도 금지)
+ * 5. 로컬 마크다운 링크·앵커 무결성, 40자리 고정 커밋 링크, 공통 지침 순수성, 기밀·로컬 경로 차단
+ * 6. 로컬에 claude CLI가 있으면 `claude plugin validate` 자동 실행 (--skip-cli로 생략 가능)
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import {
   ANTIGRAVITY_ALLOWED_FIELDS,
   ANTIGRAVITY_EXPLICIT_PREFIX,
   REPO_ROOT,
-  discoverPlugins,
+  SKILLS_DIR,
+  discoverSkills,
   estimateTokens,
   exists,
   parseFrontmatter,
@@ -56,8 +58,8 @@ const args = new Set(process.argv.slice(2));
 const skipCli = args.has('--skip-cli');
 
 const market = await readMarket();
-const plugins = await discoverPlugins();
-assert(plugins.length > 0, 'plugins/ 디렉토리에 유효한 플러그인이 없습니다.');
+const skills = await discoverSkills();
+assert(skills.length > 0, 'skills/ 디렉토리에 유효한 스킬이 없습니다.');
 
 // 1) 매니페스트 최신성 확인
 const manifestRes = await syncManifests({ checkOnly: true });
@@ -67,182 +69,199 @@ assert.equal(
   `매니페스트가 최신이 아닙니다. \`node scripts/market/sync-manifests.mjs\`를 먼저 실행하세요: ${manifestRes.stale.join(', ')}`,
 );
 
-let totalSkills = 0;
+// 2) 루트 plugin.json & README.md 검증
+const rootManifest = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'plugin.json'), 'utf8'));
+assert.equal(rootManifest.name, market.plugin.name, 'plugin.json의 name이 market.json과 다릅니다.');
+assert(typeof rootManifest.version === 'string' && /^\d+\.\d+\.\d+/.test(rootManifest.version), 'SemVer version이 필요합니다.');
+for (const key of Object.keys(rootManifest)) {
+  assert(ANTIGRAVITY_ALLOWED_FIELDS.has(key), `plugin.json에 허용되지 않은 필드: ${key}`);
+}
+if (rootManifest.logo) {
+  assert(
+    /\.(svg|png|jpe?g|webp)$/i.test(rootManifest.logo) && !/^(https?:|\/)/.test(rootManifest.logo),
+    `plugin.json의 logo 경로가 올바르지 않습니다: ${rootManifest.logo}`,
+  );
+  assert(await exists(path.join(REPO_ROOT, rootManifest.logo)), `로고 파일이 없습니다: ${rootManifest.logo}`);
+}
+assert(await exists(path.join(REPO_ROOT, 'README.md')), '루트 README.md가 없습니다.');
+
 let totalLinks = 0;
 let totalAnchors = 0;
 let totalPinned = 0;
 let totalPure = 0;
+let totalGlossary = 0;
 const warnings = [];
 
-for (const plugin of plugins) {
-  const { id, dir, manifest, marketMeta, skills } = plugin;
+// 3) 스킬별 검증
+for (const skill of skills) {
+  const { name: skillName, dir: skillDir, skillFile, raw, hasFrontmatter, meta, marketMeta, internal, invocation } =
+    skill;
 
-  // 2) plugin.json 검증
-  assert.equal(manifest.name, id, `plugin.json의 name(${manifest.name})이 폴더명(${id})과 다릅니다.`);
-  assert(typeof manifest.version === 'string' && /^\d+\.\d+\.\d+/.test(manifest.version), `SemVer version이 필요합니다: ${id}`);
-  assert(typeof manifest.description === 'string' && manifest.description.length > 0, `description이 비었습니다: ${id}`);
-  for (const key of Object.keys(manifest)) {
-    assert(ANTIGRAVITY_ALLOWED_FIELDS.has(key), `plugins/${id}/plugin.json에 허용되지 않은 필드: ${key}`);
+  assert(hasFrontmatter, `SKILL.md frontmatter가 잘못됐습니다: ${skillFile}`);
+  assert.equal(meta.name, skillName, `스킬 name이 폴더명과 다릅니다: ${skillFile}`);
+  assert(typeof meta.description === 'string' && meta.description.length > 0, `description이 비었습니다: ${skillFile}`);
+  assert(meta.name.length <= 64, `스킬 name이 64자를 넘습니다: ${skillFile}`);
+
+  const lineCount = raw.split('\n').length;
+  assert(lineCount < 500, `SKILL.md가 500줄 이상입니다(${lineCount}줄): ${skillFile}`);
+  const descTokens = estimateTokens(meta.description);
+  if (descTokens > 160) {
+    warnings.push(`${skillName} description이 깁니다(~${descTokens}토큰, 150토큰 이내 권장).`);
   }
-  if (manifest.logo) {
-    assert(
-      /\.(svg|png|jpe?g|webp)$/i.test(manifest.logo) && !/^(https?:|\/)/.test(manifest.logo),
-      `plugins/${id}/plugin.json의 logo 경로가 올바르지 않습니다: ${manifest.logo}`,
+
+  // internal 정합성: market.json과 SKILL.md frontmatter.metadata.internal이 일치해야 함
+  const fmInternal = meta.metadata?.internal === true;
+  assert.equal(
+    fmInternal,
+    Boolean(marketMeta.internal),
+    `internal 설정 불일치(${skillName}): market.json(${Boolean(marketMeta.internal)}) vs SKILL.md metadata.internal(${fmInternal})`,
+  );
+
+  // 호출 정책 검증 (스킬 단위)
+  const openaiYamlPath = path.join(skillDir, 'agents', 'openai.yaml');
+  if (invocation === 'explicit') {
+    assert.equal(
+      meta['disable-model-invocation'],
+      true,
+      `Claude 명시 호출 잠금(disable-model-invocation: true)이 없습니다: ${skillFile}`,
     );
-    assert(await exists(path.join(dir, manifest.logo)), `plugins/${id} 로고 파일이 없습니다: ${manifest.logo}`);
+    assert(
+      meta.description.startsWith(ANTIGRAVITY_EXPLICIT_PREFIX) || meta.description.includes('명시적으로 호출'),
+      `Antigravity 명시 호출 안내가 description에 없습니다: ${skillFile}`,
+    );
+    assert(await exists(openaiYamlPath), `Codex 명시 호출 잠금이 없습니다: ${openaiYamlPath}`);
+    const openaiYaml = await fs.readFile(openaiYamlPath, 'utf8');
+    assert(openaiYaml.includes('allow_implicit_invocation: false'), `Codex 정책이 잘못됐습니다: ${openaiYamlPath}`);
+  } else if (invocation === 'conditional') {
+    assert.notEqual(
+      meta['disable-model-invocation'],
+      true,
+      `conditional 스킬에는 disable-model-invocation: true를 두지 않습니다: ${skillFile}`,
+    );
+    assert(
+      meta.description.includes('AGENTS.md') && meta.description.includes('명시적으로 호출'),
+      `conditional 스킬 description에는 AGENTS.md 조건과 명시 호출 안내가 함께 있어야 합니다: ${skillFile}`,
+    );
+    assert(
+      !(await exists(openaiYamlPath)),
+      `conditional 스킬에는 Codex 명시 호출 잠금(agents/openai.yaml)을 두지 않습니다: ${openaiYamlPath}`,
+    );
   }
 
-  // README.md 검증 (claude plugin validate 요구: 최소 40단어 이상 권장)
-  const readmePath = path.join(dir, 'README.md');
-  assert(await exists(readmePath), `plugins/${id}/README.md가 없습니다.`);
-  const readmeText = await fs.readFile(readmePath, 'utf8');
-  if (readmeText.trim().split(/\s+/).length < 25) {
-    warnings.push(`plugins/${id}/README.md가 너무 짧습니다(디렉토리 제출 기준 40단어 권장).`);
+  // 4) 3계층 폴더 규약: playbooks/는 goraebap-mode에만 허용, reference/(단수) 금지
+  if (skillName !== 'goraebap-mode') {
+    assert(
+      !(await exists(path.join(skillDir, 'playbooks'))),
+      `playbooks/는 goraebap-mode에만 둡니다: ${skillDir}`,
+    );
   }
+  assert(
+    !(await exists(path.join(skillDir, 'reference'))),
+    `단수 reference/ 대신 복수 references/를 사용합니다: ${skillDir}`,
+  );
 
-  assert(skills.length > 0, `plugins/${id}/skills/에 스킬이 없습니다.`);
-  const skillsRoot = path.join(dir, 'skills');
+  // 5) 스킬 내부 모든 .md 파일 순회 검사
+  const files = await walkFiles(skillDir, skillDir);
+  const mdFiles = files.filter(f => f.rel.endsWith('.md'));
 
-  // 3) 스킬별 SKILL.md + 명시 호출 잠금 + 마크다운 링크/순수성 검사
-  for (const skillName of skills) {
-    const skillDir = path.join(skillsRoot, skillName);
-    const skillFile = path.join(skillDir, 'SKILL.md');
-    const raw = (await fs.readFile(skillFile, 'utf8')).replace(/\r\n/g, '\n');
-    const { hasFrontmatter, meta } = parseFrontmatter(raw);
-    assert(hasFrontmatter, `SKILL.md frontmatter가 잘못됐습니다: ${skillFile}`);
-    assert.equal(meta.name, skillName, `스킬 name이 폴더명과 다릅니다: ${skillFile}`);
-    assert(typeof meta.description === 'string' && meta.description.length > 0, `description이 비었습니다: ${skillFile}`);
-    assert(meta.name.length <= 64, `스킬 name이 64자를 넘습니다: ${skillFile}`);
+  for (const { abs, rel } of mdFiles) {
+    const content = (await fs.readFile(abs, 'utf8')).replace(/\r\n/g, '\n');
+    const { body } = parseFrontmatter(content);
+    const baseName = path.basename(abs, '.md');
+    const isStackFile = STACK_FILE_NAMES.has(baseName);
+    const isGlossary = rel.startsWith('glossary/');
+    const isReferences = rel.startsWith('references/');
+    const isSkillEntry = rel === 'SKILL.md';
 
-    const lineCount = raw.split('\n').length;
-    assert(lineCount < 500, `SKILL.md가 500줄 이상입니다(${lineCount}줄): ${skillFile}`);
-    const descTokens = estimateTokens(meta.description);
-    if (descTokens > 160) {
-      warnings.push(`${id}/${skillName} description이 깁니다(~${descTokens}토큰, 150토큰 이내 권장).`);
-    }
+    if (isGlossary) totalGlossary++;
 
-    const openaiYamlPath = path.join(skillDir, 'agents', 'openai.yaml');
-    if (marketMeta.invocation === 'explicit') {
-      assert.equal(
-        meta['disable-model-invocation'],
-        true,
-        `Claude 명시 호출 잠금(disable-model-invocation: true)이 없습니다: ${skillFile}`,
-      );
-      assert(
-        meta.description.startsWith(ANTIGRAVITY_EXPLICIT_PREFIX) || meta.description.includes('명시적으로 호출'),
-        `Antigravity 명시 호출 안내가 description에 없습니다: ${skillFile}`,
-      );
-      assert(await exists(openaiYamlPath), `Codex 명시 호출 잠금이 없습니다: ${openaiYamlPath}`);
-      const openaiYaml = await fs.readFile(openaiYamlPath, 'utf8');
-      assert(openaiYaml.includes('allow_implicit_invocation: false'), `Codex 정책이 잘못됐습니다: ${openaiYamlPath}`);
-    } else if (marketMeta.invocation === 'conditional') {
-      assert.notEqual(
-        meta['disable-model-invocation'],
-        true,
-        `conditional 플러그인에는 disable-model-invocation: true를 두지 않습니다: ${skillFile}`,
-      );
-      assert(
-        meta.description.includes('AGENTS.md') && meta.description.includes('명시적으로 호출'),
-        `conditional 스킬 description에는 AGENTS.md 조건과 명시 호출 안내가 함께 있어야 합니다: ${skillFile}`,
-      );
-      assert(
-        !(await exists(openaiYamlPath)),
-        `conditional 플러그인에는 Codex 명시 호출 잠금(agents/openai.yaml)을 두지 않습니다: ${openaiYamlPath}`,
-      );
-    }
-
-    // 4) 스킬 내부 모든 .md 파일 순회 검사
-    const files = await walkFiles(skillDir, skillDir);
-    const mdFiles = files.filter(f => f.rel.endsWith('.md'));
-
-    for (const { abs, rel } of mdFiles) {
-      const content = (await fs.readFile(abs, 'utf8')).replace(/\r\n/g, '\n');
-      const { body } = parseFrontmatter(content);
-      const baseName = path.basename(abs, '.md');
-      const isStackFile = STACK_FILE_NAMES.has(baseName);
-      const isGlossary = baseName === 'glossary';
-      const isSkillEntry = rel === 'SKILL.md';
-
-      // 공개 마켓 기밀·로컬 경로 차단
-      if (market.visibility === 'public') {
-        assert(!content.includes('.local/'), `로컬 참고 자료 경로(.local/)가 공개 스킬에 포함됐습니다: ${abs}`);
-        for (const pattern of SECRET_PATTERNS) {
-          assert(!pattern.test(content), `공개 스킬에 민감/로컬 경로 패턴(${pattern})이 감지됐습니다: ${abs}`);
-        }
+    // 공개 마켓 기밀·로컬 경로 차단
+    if (market.visibility === 'public') {
+      assert(!content.includes('.local/'), `로컬 참고 자료 경로(.local/)가 공개 스킬에 포함됐습니다: ${abs}`);
+      for (const pattern of SECRET_PATTERNS) {
+        assert(!pattern.test(content), `공개 스킬에 민감/로컬 경로 패턴(${pattern})이 감지됐습니다: ${abs}`);
       }
+    }
 
-      // fullstack 공통 지침 순수성 검사 (스택 파일·용어집·SKILL.md 제외)
-      if (marketMeta.enforcePurity && !isStackFile && !isGlossary && !isSkillEntry) {
-        const lines = body.split('\n');
-        const badIdx = lines.findIndex(line => {
-          const trimmed = line.trim();
-          if (GENERATED_STACK_NAV.test(trimmed)) return false;
-          return (
-            STACK_LEAK_RE.test(line) ||
-            EXAMPLE_PROJECT_RE.test(line) ||
-            line.includes('github.com/dev-goraebap/cowork')
-          );
-        });
-        assert(
-          badIdx < 0,
-          `공통 지침에 스택 이름·예시 프로젝트 참조가 있습니다(스택 파일로 이동): ${abs}:${badIdx + 1} ${lines[badIdx]?.trim().slice(0, 80)}`,
+    // 공통 지침 순수성 검사 (스택 파일·용어집·SKILL.md 제외)
+    if (marketMeta.enforcePurity && !isStackFile && !isGlossary && !isSkillEntry) {
+      const lines = body.split('\n');
+      const badIdx = lines.findIndex(line => {
+        const trimmed = line.trim();
+        if (GENERATED_STACK_NAV.test(trimmed)) return false;
+        return (
+          STACK_LEAK_RE.test(line) ||
+          EXAMPLE_PROJECT_RE.test(line) ||
+          line.includes('github.com/dev-goraebap/cowork')
         );
-        totalPure++;
-      } else if (marketMeta.enforcePurity && isStackFile) {
-        assert(/^## .+$/m.test(body), `스택 파일에 ## 절이 없습니다: ${abs}`);
-      }
-
-      // 링크·앵커·고정 커밋 링크 검사
-      const withoutCode = body.replace(/```[\s\S]*?```/g, '');
-      for (const [, href] of withoutCode.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
-        if (marketMeta.enforcePurity && isStackFile) {
-          if (GITHUB_PINNED_LINK.test(href)) {
-            totalPinned++;
-            continue;
-          }
-          assert(
-            !GITHUB_UNPINNED_BLOB.test(href),
-            `예시 GitHub 링크는 40자리 고정 커밋 주소여야 합니다: ${abs} (${href})`,
-          );
-        }
-        if (marketMeta.enforcePurity && !isStackFile) {
-          assert(
-            !href.includes('github.com/dev-goraebap/dev.goraebap/'),
-            `예시 원본 코드는 원본 저장소의 고정 커밋으로 겁니다: ${abs} (${href})`,
-          );
-        }
-        if (/^(https?:|mailto:|#)/.test(href)) continue;
-        const [relHref, anchor] = href.split('#');
-        const target = path.resolve(path.dirname(abs), decodeURI(relHref));
-        assert(!path.relative(skillsRoot, target).startsWith('..'), `플러그인 스킬 외부 로컬 링크: ${abs} (${href})`);
-        assert(await exists(target), `없는 파일을 가리킵니다: ${abs} (${href})`);
-        if (anchor && target.endsWith('.md')) {
-          const targetText = (await fs.readFile(target, 'utf8')).replace(/\r\n/g, '\n');
-          const headings = [...targetText.matchAll(/^#+ (.+)$/gm)].map(([, h]) => toAnchor(h));
-          assert(headings.includes(decodeURIComponent(anchor)), `없는 제목을 가리키는 앵커입니다: ${abs} (${href})`);
-          totalAnchors++;
-        }
-        totalLinks++;
-      }
+      });
+      assert(
+        badIdx < 0,
+        `공통 지침에 스택 이름·예시 프로젝트 참조가 있습니다(스택 파일로 이동): ${abs}:${badIdx + 1} ${lines[badIdx]?.trim().slice(0, 80)}`,
+      );
+      totalPure++;
+    } else if (marketMeta.enforcePurity && isStackFile) {
+      assert(/^## .+$/m.test(body), `스택 파일에 ## 절이 없습니다: ${abs}`);
     }
 
-    totalSkills++;
+    // 링크·앵커·고정 커밋 링크·3계층 단방향 검사
+    const withoutCode = body.replace(/```[\s\S]*?```/g, '');
+    for (const [, href] of withoutCode.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
+      if (marketMeta.enforcePurity && isStackFile) {
+        if (GITHUB_PINNED_LINK.test(href)) {
+          totalPinned++;
+          continue;
+        }
+        assert(
+          !GITHUB_UNPINNED_BLOB.test(href),
+          `예시 GitHub 링크는 40자리 고정 커밋 주소여야 합니다: ${abs} (${href})`,
+        );
+      }
+      if (marketMeta.enforcePurity && !isStackFile) {
+        assert(
+          !href.includes('github.com/dev-goraebap/dev.goraebap/'),
+          `예시 원본 코드는 원본 저장소의 고정 커밋으로 겁니다: ${abs} (${href})`,
+        );
+      }
+      if (/^(https?:|mailto:|#)/.test(href)) continue;
+
+      // 최하위 glossary/ 단방향 강제: 어떠한 로컬 링크도 금지
+      assert(
+        !isGlossary,
+        `최하위 glossary/는 다른 문서를 참조할 수 없습니다(단방향 위반): ${abs} (${href})`,
+      );
+
+      // 중간 references/ 단방향 강제: playbooks/ 역참조 금지
+      if (isReferences) {
+        assert(
+          !href.includes('playbooks/'),
+          `references/는 playbooks/를 역참조할 수 없습니다(단방향 위반): ${abs} (${href})`,
+        );
+      }
+
+      const [relHref, anchor] = href.split('#');
+      const target = path.resolve(path.dirname(abs), decodeURI(relHref));
+      assert(!path.relative(SKILLS_DIR, target).startsWith('..'), `skills/ 외부 로컬 링크: ${abs} (${href})`);
+      assert(await exists(target), `없는 파일을 가리킵니다: ${abs} (${href})`);
+      if (anchor && target.endsWith('.md')) {
+        const targetText = (await fs.readFile(target, 'utf8')).replace(/\r\n/g, '\n');
+        const headings = [...targetText.matchAll(/^#+ (.+)$/gm)].map(([, h]) => toAnchor(h));
+        assert(headings.includes(decodeURIComponent(anchor)), `없는 제목을 가리키는 앵커입니다: ${abs} (${href})`);
+        totalAnchors++;
+      }
+      totalLinks++;
+    }
   }
 }
 
-// 5) 로컬 claude CLI가 있으면 공식 validate 추가 실행
+// 6) 로컬 claude CLI가 있으면 공식 validate 추가 실행
 let cliValidated = 0;
 if (!skipCli) {
   const hasClaude = spawnSync(isWin ? 'where.exe' : 'which', ['claude'], { encoding: 'utf8' }).status === 0;
   if (hasClaude) {
-    const mkt = spawnSync('claude', ['plugin', 'validate', REPO_ROOT], { encoding: 'utf8' });
-    assert.equal(mkt.status, 0, `claude plugin validate (marketplace) 실패:\n${mkt.stdout}\n${mkt.stderr}`);
+    const res = spawnSync('claude', ['plugin', 'validate', REPO_ROOT], { encoding: 'utf8' });
+    assert.equal(res.status, 0, `claude plugin validate 실패:\n${res.stdout}\n${res.stderr}`);
     cliValidated++;
-    for (const plugin of plugins) {
-      const res = spawnSync('claude', ['plugin', 'validate', plugin.dir], { encoding: 'utf8' });
-      assert.equal(res.status, 0, `claude plugin validate (${plugin.id}) 실패:\n${res.stdout}\n${res.stderr}`);
-      cliValidated++;
-    }
   }
 }
 
@@ -250,6 +269,7 @@ if (warnings.length > 0) {
   console.warn(`경고 ${warnings.length}건:\n- ${warnings.join('\n- ')}`);
 }
 
+const publicCount = skills.filter(s => !s.internal).length;
 console.log(
-  `마켓 린트 통과: 플러그인 ${plugins.length}개, 스킬 ${totalSkills}개, 로컬 링크 ${totalLinks}개, 앵커 ${totalAnchors}개, 고정 커밋 ${totalPinned}개, 공통 순수성 ${totalPure}개${cliValidated ? `, claude validate ${cliValidated}건` : ''}`,
+  `마켓 린트 통과: 플러그인 ${market.plugin.name}, 스킬 ${skills.length}개(공개 ${publicCount} · 비공개 ${skills.length - publicCount}), 로컬 링크 ${totalLinks}개, 앵커 ${totalAnchors}개, 고정 커밋 ${totalPinned}개, 공통 순수성 ${totalPure}개, 용어집 ${totalGlossary}개${cliValidated ? `, claude validate ${cliValidated}건` : ''}`,
 );

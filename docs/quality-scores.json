@@ -2,52 +2,7 @@
   "schemaVersion": 1,
   "scale": "1-5",
   "scores": {
-    "plugins/fullstack/skills/backend-engineering/playbooks/new-feature-and-api/index.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 0,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "프레임워크 중립성과 레퍼런스 연결은 깔끔하지만 5단계 체크리스트에서 단위·통합 테스트 통과를 점검하면서도 앞 단계에 컨트롤러·서비스 구현, 테스트 작성, OpenAPI 명세 갱신 절차가 빠져 있습니다.",
-      "factIssues": [],
-      "contentHash": "61a37e0c887ca4bb",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/backend-engineering/playbooks/project-setup/index.md": {
-      "score": 5,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "프레임워크 중립성을 유지하면서 초기화부터 경계 테스트·동작 확인까지 7단계를 빠짐없이 정리했고 Spring Boot 스택 문서 및 레퍼런스와도 정합합니다.",
-      "factIssues": [],
-      "contentHash": "ed24c28158dce923",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/backend-engineering/playbooks/project-setup/springboot.md": {
-      "score": 5,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "Gradle 9 호환 integrationTest 설정, jooq-meta-extensions, springdoc OpenAPI 경로 설정까지 보완해 재현성이 정확합니다.",
-      "factIssues": [],
-      "contentHash": "fc6e033411a59ee5",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/backend-engineering/reference/api-design/index.md": {
+    "skills/backend-engineering/references/api-design/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -62,7 +17,7 @@
       "contentHash": "6521c9d3e090eefa",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/api-design/springboot.md": {
+    "skills/backend-engineering/references/api-design/springboot.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -77,7 +32,7 @@
       "contentHash": "1f41cc88687ff7d1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/code-style/index.md": {
+    "skills/backend-engineering/references/code-style/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -92,7 +47,7 @@
       "contentHash": "4904c1dc36e96d90",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/code-style/springboot.md": {
+    "skills/backend-engineering/references/code-style/springboot.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -107,7 +62,7 @@
       "contentHash": "f2df43c7ef49e1e2",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/components-and-flow/index.md": {
+    "skills/backend-engineering/references/components-and-flow/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -122,7 +77,7 @@
       "contentHash": "db6ec0f526d1afbd",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/components-and-flow/springboot.md": {
+    "skills/backend-engineering/references/components-and-flow/springboot.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -137,7 +92,7 @@
       "contentHash": "2fdbd09f873add60",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/data-access/index.md": {
+    "skills/backend-engineering/references/data-access/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -152,7 +107,7 @@
       "contentHash": "9dad248546fd626c",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/data-access/springboot.md": {
+    "skills/backend-engineering/references/data-access/springboot.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -167,7 +122,7 @@
       "contentHash": "27934150d4ec766e",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/directory-structure/index.md": {
+    "skills/backend-engineering/references/directory-structure/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -182,7 +137,7 @@
       "contentHash": "23312d6695868ff3",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/directory-structure/springboot.md": {
+    "skills/backend-engineering/references/directory-structure/springboot.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -197,7 +152,7 @@
       "contentHash": "76e13c0e57f7ea33",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/error-handling/index.md": {
+    "skills/backend-engineering/references/error-handling/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -212,7 +167,7 @@
       "contentHash": "6c194d8b3816c9b7",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/error-handling/springboot.md": {
+    "skills/backend-engineering/references/error-handling/springboot.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -227,7 +182,7 @@
       "contentHash": "92494043130a9cfe",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/standard-libraries/index.md": {
+    "skills/backend-engineering/references/standard-libraries/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -242,7 +197,7 @@
       "contentHash": "07e3b7acdd65f3a3",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/backend-engineering/reference/standard-libraries/springboot.md": {
+    "skills/backend-engineering/references/standard-libraries/springboot.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -257,97 +212,7 @@
       "contentHash": "054b41acc3e5c9a5",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/playbooks/new-page-and-slice/angular.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 0,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "Angular의 routes.ts 기본 내보내기와 loadChildren 절차는 사실적으로 정확하지만, 공통 플레이북과 표준 라이브러리가 요구하는 린트 검증이 빠졌고 API 파일 명명(projects.api.ts)이 Angular 코드 스타일 레퍼런스(<name>.ts·*Api)와 어긋납니다.",
-      "factIssues": [],
-      "contentHash": "6ae07cd33c948e79",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-engineering/playbooks/new-page-and-slice/index.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 0,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "프레임워크 중립성과 단계·승격 기준표·체크리스트 구성은 우수하나, 본문에서 연결한 아티클 4편의 링크 제목이 변경 전 예전 제목으로 남아 실제 문서 제목과 어긋납니다.",
-      "factIssues": [],
-      "contentHash": "88beca4f68da8613",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-engineering/playbooks/new-page-and-slice/react-tanstack.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 0,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "TanStack Router 파일 라우팅과 쿼리 프리로드 절차는 정확하나, 페이지 최상위 컴포넌트에 Page 접미사를 강제하는 코드 스타일 레퍼런스와 달리 ProjectsView 이름을 사용해 내부 정합성이 어긋납니다.",
-      "factIssues": [],
-      "contentHash": "cc78287d1188bca0",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-engineering/playbooks/project-setup/angular.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 0,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "Angular Standalone·Tailwind CSS v4·라우터·프록시 설정과 API는 최신 기준에 맞고 정확하지만, 공통 플레이북과 Angular 표준 라이브러리 문서가 요구하는 ESLint·Prettier·Knip 의존성 및 check 스크립트 설정이 빠져 있습니다.",
-      "factIssues": [],
-      "contentHash": "947ee1c065525ede",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-engineering/playbooks/project-setup/index.md": {
-      "score": 5,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "프레임워크 중립성을 지키면서 런타임·별칭·표준 라이브러리·라우팅·프록시·품질 검사·동작 확인까지 7단계로 빠짐없이 구성했고 연결 레퍼런스와도 정확히 맞물립니다.",
-      "factIssues": [],
-      "contentHash": "5fdc00d94d62fed0",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-engineering/playbooks/project-setup/react-tanstack.md": {
-      "score": 5,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "routeTree.gen.ts 생성을 위해 check 스크립트를 build → typecheck 순서로 바로잡아 초기 세팅 재현성이 완전합니다.",
-      "factIssues": [],
-      "contentHash": "032888738a29979f",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-engineering/reference/code-style/angular.md": {
+    "skills/frontend-engineering/references/code-style/angular.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -362,7 +227,7 @@
       "contentHash": "1c8f7b7eeb0fe612",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/code-style/index.md": {
+    "skills/frontend-engineering/references/code-style/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -377,7 +242,7 @@
       "contentHash": "e3b44ecfe95649d8",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/code-style/react-tanstack.md": {
+    "skills/frontend-engineering/references/code-style/react-tanstack.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -392,7 +257,7 @@
       "contentHash": "2eebb08cb499d968",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/components-and-flow/angular.md": {
+    "skills/frontend-engineering/references/components-and-flow/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -407,7 +272,7 @@
       "contentHash": "daf3226ab9d866d3",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/components-and-flow/index.md": {
+    "skills/frontend-engineering/references/components-and-flow/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -422,7 +287,7 @@
       "contentHash": "58d347aa9e9e891f",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/components-and-flow/react-tanstack.md": {
+    "skills/frontend-engineering/references/components-and-flow/react-tanstack.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -437,7 +302,7 @@
       "contentHash": "1f02f693771ef5a7",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/directory-structure/angular.md": {
+    "skills/frontend-engineering/references/directory-structure/angular.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -452,7 +317,7 @@
       "contentHash": "82530f604f6f83b8",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/directory-structure/index.md": {
+    "skills/frontend-engineering/references/directory-structure/index.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -467,7 +332,7 @@
       "contentHash": "73efef860c31c3f1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/directory-structure/react-tanstack.md": {
+    "skills/frontend-engineering/references/directory-structure/react-tanstack.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -482,7 +347,7 @@
       "contentHash": "46c1ac2fe609ddae",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/rendering/angular.md": {
+    "skills/frontend-engineering/references/rendering/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -497,7 +362,7 @@
       "contentHash": "d260d098acf82a11",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/rendering/index.md": {
+    "skills/frontend-engineering/references/rendering/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -512,7 +377,7 @@
       "contentHash": "7343ab30116688fa",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/rendering/react-tanstack.md": {
+    "skills/frontend-engineering/references/rendering/react-tanstack.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -527,7 +392,7 @@
       "contentHash": "1fa2fffdaa3e5548",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/routing/angular.md": {
+    "skills/frontend-engineering/references/routing/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -542,7 +407,7 @@
       "contentHash": "586bb1d7f8ec819d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/routing/index.md": {
+    "skills/frontend-engineering/references/routing/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -557,7 +422,7 @@
       "contentHash": "91e2f6ab88262719",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/routing/react-tanstack.md": {
+    "skills/frontend-engineering/references/routing/react-tanstack.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -572,7 +437,7 @@
       "contentHash": "07d43335ee892e7a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/standard-libraries/angular.md": {
+    "skills/frontend-engineering/references/standard-libraries/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -587,7 +452,7 @@
       "contentHash": "19df31e966e22643",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/standard-libraries/index.md": {
+    "skills/frontend-engineering/references/standard-libraries/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -602,7 +467,7 @@
       "contentHash": "8777c127cd507a94",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/standard-libraries/react-tanstack.md": {
+    "skills/frontend-engineering/references/standard-libraries/react-tanstack.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -617,7 +482,7 @@
       "contentHash": "8ada3039fef91e1b",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/state-and-data-flow/angular.md": {
+    "skills/frontend-engineering/references/state-and-data-flow/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -632,7 +497,7 @@
       "contentHash": "9815938c2f72db6a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/state-and-data-flow/index.md": {
+    "skills/frontend-engineering/references/state-and-data-flow/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -647,7 +512,7 @@
       "contentHash": "a90949774b257102",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-engineering/reference/state-and-data-flow/react-tanstack.md": {
+    "skills/frontend-engineering/references/state-and-data-flow/react-tanstack.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -662,54 +527,7 @@
       "contentHash": "9d0a34a7f6d4dc20",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/playbooks/new-screen-ui/index.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 0,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "새 화면 설계 시 참조할 레퍼런스 조합 순서와 링크 정합성은 정확하지만, 각 단계의 산출물 판단 기준이나 직접 확인 항목 없이 링크 안내 위주로만 구성되어 플레이북으로서 깊이가 얕습니다.",
-      "factIssues": [],
-      "contentHash": "9bcc4a6dc8c2fc97",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-uiux/playbooks/packages/index.md": {
-      "score": 3,
-      "factCheck": "warn",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 1,
-        "consistency": 0,
-        "freshness": 0,
-        "toneAndStructure": 1
-      },
-      "reason": "레지스트리 구조·테마 CSS·`goraebap-ui.json` 갱신 절차는 실제 `build-registry.mjs` 구현과 정확히 일치하지만, 현재 규약에서 사라진 `AGENTS.md`의 `goraebap-webapp` 블록을 여전히 참조하고 있습니다.",
-      "factIssues": [
-        "14행에서 '프로젝트 AGENTS.md의 `goraebap-webapp` 블록'을 참조하지만, 현재 `AGENTS.md`와 `webapp/reference/project-agent-docs/index.md` 규약에는 `goraebap-webapp` 블록이 없고 `## 구현 기준과 프로젝트 규칙` 아래 `스택:` 항목으로 관리됩니다."
-      ],
-      "contentHash": "50bac6e66dc1a484",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-uiux/playbooks/ui-review/index.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 0,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "점검 순서와 연결된 12개 레퍼런스 매핑은 정확하고 정합적이지만, 플레이북으로서 구체적인 검증 뷰포트 폭·실행 명령·자동/수동 검증 구분 기준이 본문에 빠져 있어 재현성이 부족합니다.",
-      "factIssues": [],
-      "contentHash": "ea1be04cca09283f",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/frontend-uiux/reference/adaptive-ui/index.md": {
+    "skills/frontend-uiux/references/adaptive-ui/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -724,7 +542,7 @@
       "contentHash": "904da0d394213471",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/adaptive-ui/react.md": {
+    "skills/frontend-uiux/references/adaptive-ui/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -742,7 +560,7 @@
       "contentHash": "56b6b22617e14a15",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/app-shell/index.md": {
+    "skills/frontend-uiux/references/app-shell/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -757,7 +575,7 @@
       "contentHash": "033e26ff45db5246",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/component-list/index.md": {
+    "skills/frontend-uiux/references/component-list/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -774,7 +592,7 @@
       "contentHash": "bf75d7a2e8bd782d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/accordion/angular.md": {
+    "skills/frontend-uiux/references/components/accordion/angular.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -789,7 +607,7 @@
       "contentHash": "4f4530c845cfc652",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/accordion/index.md": {
+    "skills/frontend-uiux/references/components/accordion/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -804,7 +622,7 @@
       "contentHash": "b854510575a367c5",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/accordion/react.md": {
+    "skills/frontend-uiux/references/components/accordion/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -819,7 +637,7 @@
       "contentHash": "544cfce9c3dad964",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/alert-dialog/angular.md": {
+    "skills/frontend-uiux/references/components/alert-dialog/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -837,7 +655,7 @@
       "contentHash": "f73fc176b5a2aa33",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/alert-dialog/index.md": {
+    "skills/frontend-uiux/references/components/alert-dialog/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -852,7 +670,7 @@
       "contentHash": "32bf6715c99bca60",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/alert-dialog/react.md": {
+    "skills/frontend-uiux/references/components/alert-dialog/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -867,7 +685,7 @@
       "contentHash": "63920d7e7118e8be",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/alert/angular.md": {
+    "skills/frontend-uiux/references/components/alert/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -884,7 +702,7 @@
       "contentHash": "8ffd9350136fdd8d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/alert/index.md": {
+    "skills/frontend-uiux/references/components/alert/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -899,7 +717,7 @@
       "contentHash": "8d8eda1ce0eea893",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/alert/react.md": {
+    "skills/frontend-uiux/references/components/alert/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -914,7 +732,7 @@
       "contentHash": "c2f0914453f3c6b1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/autocomplete/angular.md": {
+    "skills/frontend-uiux/references/components/autocomplete/angular.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -929,7 +747,7 @@
       "contentHash": "20f4bfe3f952fe52",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/autocomplete/index.md": {
+    "skills/frontend-uiux/references/components/autocomplete/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -944,7 +762,7 @@
       "contentHash": "92c75f48a538aab7",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/autocomplete/react.md": {
+    "skills/frontend-uiux/references/components/autocomplete/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -959,7 +777,7 @@
       "contentHash": "e5c30ba08eb5a15a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/avatar/angular.md": {
+    "skills/frontend-uiux/references/components/avatar/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -974,7 +792,7 @@
       "contentHash": "1afcfe96868b2300",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/avatar/index.md": {
+    "skills/frontend-uiux/references/components/avatar/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -989,7 +807,7 @@
       "contentHash": "aad29f51122f2529",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/avatar/react.md": {
+    "skills/frontend-uiux/references/components/avatar/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1004,7 +822,7 @@
       "contentHash": "8bd4599b336610ad",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/badge/angular.md": {
+    "skills/frontend-uiux/references/components/badge/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1022,7 +840,7 @@
       "contentHash": "8f642d351c6e650d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/badge/index.md": {
+    "skills/frontend-uiux/references/components/badge/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1037,7 +855,7 @@
       "contentHash": "b3beaf5f6bf32c1a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/badge/react.md": {
+    "skills/frontend-uiux/references/components/badge/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1052,7 +870,7 @@
       "contentHash": "cb829de3c7160a45",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/bottom-sheet/angular.md": {
+    "skills/frontend-uiux/references/components/bottom-sheet/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1069,7 +887,7 @@
       "contentHash": "db4f6701d42834b3",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/bottom-sheet/index.md": {
+    "skills/frontend-uiux/references/components/bottom-sheet/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1084,7 +902,7 @@
       "contentHash": "7fc1cf8cb56a2885",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/bottom-sheet/react.md": {
+    "skills/frontend-uiux/references/components/bottom-sheet/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1099,7 +917,7 @@
       "contentHash": "d7d394856904dd90",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/button/angular.md": {
+    "skills/frontend-uiux/references/components/button/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1116,7 +934,7 @@
       "contentHash": "25afc057bb485280",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/button/index.md": {
+    "skills/frontend-uiux/references/components/button/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1131,7 +949,7 @@
       "contentHash": "904bf06d6485ebe2",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/button/react.md": {
+    "skills/frontend-uiux/references/components/button/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1146,7 +964,7 @@
       "contentHash": "f170f544eff773e7",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/card/angular.md": {
+    "skills/frontend-uiux/references/components/card/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1164,7 +982,7 @@
       "contentHash": "f6f7a29713dd3fe6",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/card/index.md": {
+    "skills/frontend-uiux/references/components/card/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1179,7 +997,7 @@
       "contentHash": "efeb0c3b18d2ac11",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/card/react.md": {
+    "skills/frontend-uiux/references/components/card/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1194,7 +1012,7 @@
       "contentHash": "edffad99006f1103",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/checkbox/angular.md": {
+    "skills/frontend-uiux/references/components/checkbox/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1211,7 +1029,7 @@
       "contentHash": "edfd1a24cba39804",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/checkbox/index.md": {
+    "skills/frontend-uiux/references/components/checkbox/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1228,7 +1046,7 @@
       "contentHash": "2d5a02296d68f85b",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/checkbox/react.md": {
+    "skills/frontend-uiux/references/components/checkbox/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1243,7 +1061,7 @@
       "contentHash": "51d2e06284ea5723",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/collapsible/angular.md": {
+    "skills/frontend-uiux/references/components/collapsible/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1260,7 +1078,7 @@
       "contentHash": "e1f39b15a136fe5d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/collapsible/index.md": {
+    "skills/frontend-uiux/references/components/collapsible/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1275,7 +1093,7 @@
       "contentHash": "3bfb7ca35b89efc1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/collapsible/react.md": {
+    "skills/frontend-uiux/references/components/collapsible/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1290,7 +1108,7 @@
       "contentHash": "02b48ea0a5828948",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/combobox/angular.md": {
+    "skills/frontend-uiux/references/components/combobox/angular.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1305,7 +1123,7 @@
       "contentHash": "063bdfd6199ec009",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/combobox/index.md": {
+    "skills/frontend-uiux/references/components/combobox/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1320,7 +1138,7 @@
       "contentHash": "21de28cd46f2917f",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/combobox/react.md": {
+    "skills/frontend-uiux/references/components/combobox/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1335,7 +1153,7 @@
       "contentHash": "13e5a0995de21b0e",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/context-menu/angular.md": {
+    "skills/frontend-uiux/references/components/context-menu/angular.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1350,7 +1168,7 @@
       "contentHash": "9bf4b59195c198cf",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/context-menu/index.md": {
+    "skills/frontend-uiux/references/components/context-menu/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1365,7 +1183,7 @@
       "contentHash": "f22ae6d73e75429b",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/context-menu/react.md": {
+    "skills/frontend-uiux/references/components/context-menu/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1380,7 +1198,7 @@
       "contentHash": "71154bf214885133",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/dialog/angular.md": {
+    "skills/frontend-uiux/references/components/dialog/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1395,7 +1213,7 @@
       "contentHash": "7c606d0f975517a9",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/dialog/index.md": {
+    "skills/frontend-uiux/references/components/dialog/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1410,7 +1228,7 @@
       "contentHash": "7389a4ce778484e3",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/dialog/react.md": {
+    "skills/frontend-uiux/references/components/dialog/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1425,7 +1243,7 @@
       "contentHash": "e86e5b21870d5676",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/drawer/angular.md": {
+    "skills/frontend-uiux/references/components/drawer/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1443,7 +1261,7 @@
       "contentHash": "6d5d534caa8f7a8a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/drawer/index.md": {
+    "skills/frontend-uiux/references/components/drawer/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1458,7 +1276,7 @@
       "contentHash": "4c5674334e1cf0ae",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/drawer/react.md": {
+    "skills/frontend-uiux/references/components/drawer/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1476,7 +1294,7 @@
       "contentHash": "c802206df2dd507a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/input/angular.md": {
+    "skills/frontend-uiux/references/components/input/angular.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1491,7 +1309,7 @@
       "contentHash": "9894817c8ff09a4d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/input/index.md": {
+    "skills/frontend-uiux/references/components/input/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1506,7 +1324,7 @@
       "contentHash": "e40dd4cac4591079",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/input/react.md": {
+    "skills/frontend-uiux/references/components/input/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1521,7 +1339,7 @@
       "contentHash": "1e68b399ee7080c1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/menu/angular.md": {
+    "skills/frontend-uiux/references/components/menu/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1536,7 +1354,7 @@
       "contentHash": "5fe385e69a5f9583",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/menu/index.md": {
+    "skills/frontend-uiux/references/components/menu/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1551,7 +1369,7 @@
       "contentHash": "54e94171aa1adf82",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/menu/react.md": {
+    "skills/frontend-uiux/references/components/menu/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1566,7 +1384,7 @@
       "contentHash": "dd930bf64f42bacc",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/menubar/angular.md": {
+    "skills/frontend-uiux/references/components/menubar/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1583,7 +1401,7 @@
       "contentHash": "5cea26fc250094be",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/menubar/index.md": {
+    "skills/frontend-uiux/references/components/menubar/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1598,7 +1416,7 @@
       "contentHash": "8cf15c83d7d9a4f3",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/menubar/react.md": {
+    "skills/frontend-uiux/references/components/menubar/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1613,7 +1431,7 @@
       "contentHash": "50e6bab5252b7fe1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/navigation-menu/angular.md": {
+    "skills/frontend-uiux/references/components/navigation-menu/angular.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1628,7 +1446,7 @@
       "contentHash": "9e100aa55ac508cb",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/navigation-menu/index.md": {
+    "skills/frontend-uiux/references/components/navigation-menu/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1643,7 +1461,7 @@
       "contentHash": "d2fa762142567992",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/navigation-menu/react.md": {
+    "skills/frontend-uiux/references/components/navigation-menu/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1658,7 +1476,7 @@
       "contentHash": "9b075f6ebf5abb59",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/otp-field/angular.md": {
+    "skills/frontend-uiux/references/components/otp-field/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1673,7 +1491,7 @@
       "contentHash": "fb7a592711b244ea",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/otp-field/index.md": {
+    "skills/frontend-uiux/references/components/otp-field/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1688,7 +1506,7 @@
       "contentHash": "dbfccf55410640a0",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/otp-field/react.md": {
+    "skills/frontend-uiux/references/components/otp-field/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1703,7 +1521,7 @@
       "contentHash": "9532938fc1b90f26",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/popover/angular.md": {
+    "skills/frontend-uiux/references/components/popover/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1718,7 +1536,7 @@
       "contentHash": "06dd62fa8dd4ea45",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/popover/index.md": {
+    "skills/frontend-uiux/references/components/popover/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1733,7 +1551,7 @@
       "contentHash": "074bfa45ac2fe25a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/popover/react.md": {
+    "skills/frontend-uiux/references/components/popover/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1748,7 +1566,7 @@
       "contentHash": "2ccb7369e9878c35",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/preview-card/angular.md": {
+    "skills/frontend-uiux/references/components/preview-card/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1763,7 +1581,7 @@
       "contentHash": "dae3858ad994684f",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/preview-card/index.md": {
+    "skills/frontend-uiux/references/components/preview-card/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1780,7 +1598,7 @@
       "contentHash": "ad812f89e6305551",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/preview-card/react.md": {
+    "skills/frontend-uiux/references/components/preview-card/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1795,7 +1613,7 @@
       "contentHash": "6074c8c888a54adf",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/progress/angular.md": {
+    "skills/frontend-uiux/references/components/progress/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1812,7 +1630,7 @@
       "contentHash": "ca34e959310ce2a0",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/progress/index.md": {
+    "skills/frontend-uiux/references/components/progress/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1827,7 +1645,7 @@
       "contentHash": "ddf8d899c2e33353",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/progress/react.md": {
+    "skills/frontend-uiux/references/components/progress/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1842,7 +1660,7 @@
       "contentHash": "11812dadfd110028",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/radio-group/angular.md": {
+    "skills/frontend-uiux/references/components/radio-group/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1857,7 +1675,7 @@
       "contentHash": "369ac87ec881bcef",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/radio-group/index.md": {
+    "skills/frontend-uiux/references/components/radio-group/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1872,7 +1690,7 @@
       "contentHash": "ab1738c7511d3c95",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/radio-group/react.md": {
+    "skills/frontend-uiux/references/components/radio-group/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1887,7 +1705,7 @@
       "contentHash": "ddd57f4adcb51377",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/scroll-area/angular.md": {
+    "skills/frontend-uiux/references/components/scroll-area/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1904,7 +1722,7 @@
       "contentHash": "c2d28365a69f6cd9",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/scroll-area/index.md": {
+    "skills/frontend-uiux/references/components/scroll-area/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1919,7 +1737,7 @@
       "contentHash": "3b277917c1766897",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/scroll-area/react.md": {
+    "skills/frontend-uiux/references/components/scroll-area/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -1934,7 +1752,7 @@
       "contentHash": "8ae2514d45462392",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/select/angular.md": {
+    "skills/frontend-uiux/references/components/select/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -1949,7 +1767,7 @@
       "contentHash": "8988a795fdaa528a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/select/index.md": {
+    "skills/frontend-uiux/references/components/select/index.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -1964,7 +1782,7 @@
       "contentHash": "9992c92701e3a355",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/select/react.md": {
+    "skills/frontend-uiux/references/components/select/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1981,7 +1799,7 @@
       "contentHash": "a3e61dcbd6a0b3ce",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/separator/angular.md": {
+    "skills/frontend-uiux/references/components/separator/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -1999,7 +1817,7 @@
       "contentHash": "0be748fa58d98f65",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/separator/index.md": {
+    "skills/frontend-uiux/references/components/separator/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2014,7 +1832,7 @@
       "contentHash": "b5442fd1386aa6e6",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/separator/react.md": {
+    "skills/frontend-uiux/references/components/separator/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2029,7 +1847,7 @@
       "contentHash": "45db03d53db4d89b",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/skeleton/angular.md": {
+    "skills/frontend-uiux/references/components/skeleton/angular.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -2044,7 +1862,7 @@
       "contentHash": "2818acb4d7388190",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/skeleton/index.md": {
+    "skills/frontend-uiux/references/components/skeleton/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2059,7 +1877,7 @@
       "contentHash": "62fd7ffd166d6431",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/skeleton/react.md": {
+    "skills/frontend-uiux/references/components/skeleton/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2074,7 +1892,7 @@
       "contentHash": "feec4f93bcb14d9b",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/slider/angular.md": {
+    "skills/frontend-uiux/references/components/slider/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2089,7 +1907,7 @@
       "contentHash": "94c848eba491f88d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/slider/index.md": {
+    "skills/frontend-uiux/references/components/slider/index.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -2104,7 +1922,7 @@
       "contentHash": "a5ab065b08259a70",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/slider/react.md": {
+    "skills/frontend-uiux/references/components/slider/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2119,7 +1937,7 @@
       "contentHash": "7d658a3027e03f25",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/switch/angular.md": {
+    "skills/frontend-uiux/references/components/switch/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2134,7 +1952,7 @@
       "contentHash": "5e3953d7bc3a99fa",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/switch/index.md": {
+    "skills/frontend-uiux/references/components/switch/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2149,7 +1967,7 @@
       "contentHash": "a614d02f5ce999aa",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/switch/react.md": {
+    "skills/frontend-uiux/references/components/switch/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2164,7 +1982,7 @@
       "contentHash": "86ebe70b1a2227cc",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/table/angular.md": {
+    "skills/frontend-uiux/references/components/table/angular.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -2179,7 +1997,7 @@
       "contentHash": "a2730268f0c2cf40",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/table/index.md": {
+    "skills/frontend-uiux/references/components/table/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2194,7 +2012,7 @@
       "contentHash": "4ff02ceadcbcd45c",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/table/react.md": {
+    "skills/frontend-uiux/references/components/table/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2209,7 +2027,7 @@
       "contentHash": "2de7c06d14397861",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/tabs/angular.md": {
+    "skills/frontend-uiux/references/components/tabs/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2224,7 +2042,7 @@
       "contentHash": "746af51adf673ff3",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/tabs/index.md": {
+    "skills/frontend-uiux/references/components/tabs/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2239,7 +2057,7 @@
       "contentHash": "3c885a7c48340e4f",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/tabs/react.md": {
+    "skills/frontend-uiux/references/components/tabs/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2256,7 +2074,7 @@
       "contentHash": "86dfcd34a45db8b2",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/textarea/angular.md": {
+    "skills/frontend-uiux/references/components/textarea/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2273,7 +2091,7 @@
       "contentHash": "749476c28e850f23",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/textarea/index.md": {
+    "skills/frontend-uiux/references/components/textarea/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2288,7 +2106,7 @@
       "contentHash": "56bc0d92dd54a884",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/textarea/react.md": {
+    "skills/frontend-uiux/references/components/textarea/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2303,7 +2121,7 @@
       "contentHash": "690989d8f06244d6",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toast/angular.md": {
+    "skills/frontend-uiux/references/components/toast/angular.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -2318,7 +2136,7 @@
       "contentHash": "39f829a41588a3d2",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toast/index.md": {
+    "skills/frontend-uiux/references/components/toast/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2333,7 +2151,7 @@
       "contentHash": "97fcd03ef03d72e6",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toast/react.md": {
+    "skills/frontend-uiux/references/components/toast/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -2348,7 +2166,7 @@
       "contentHash": "1ccec6f55a9ffdae",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toggle-group/angular.md": {
+    "skills/frontend-uiux/references/components/toggle-group/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2363,7 +2181,7 @@
       "contentHash": "6f3404d7af6a2dfd",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toggle-group/index.md": {
+    "skills/frontend-uiux/references/components/toggle-group/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2378,7 +2196,7 @@
       "contentHash": "95582b533e2aa312",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toggle-group/react.md": {
+    "skills/frontend-uiux/references/components/toggle-group/react.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2393,7 +2211,7 @@
       "contentHash": "d10398f68585b462",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toggle/angular.md": {
+    "skills/frontend-uiux/references/components/toggle/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2410,7 +2228,7 @@
       "contentHash": "d64e92cef2901aa5",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toggle/index.md": {
+    "skills/frontend-uiux/references/components/toggle/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2425,7 +2243,7 @@
       "contentHash": "71c24b6a6dd3d310",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/toggle/react.md": {
+    "skills/frontend-uiux/references/components/toggle/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -2440,7 +2258,7 @@
       "contentHash": "04442ce195c6fb65",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/tooltip/angular.md": {
+    "skills/frontend-uiux/references/components/tooltip/angular.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2455,7 +2273,7 @@
       "contentHash": "ac48ee24f4633053",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/tooltip/index.md": {
+    "skills/frontend-uiux/references/components/tooltip/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2470,7 +2288,7 @@
       "contentHash": "b2cc8a639218ca88",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/components/tooltip/react.md": {
+    "skills/frontend-uiux/references/components/tooltip/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2485,7 +2303,7 @@
       "contentHash": "5be6a6253887ddd1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/composites/index.md": {
+    "skills/frontend-uiux/references/composites/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2503,7 +2321,7 @@
       "contentHash": "517984bbf297c029",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/content-and-review/index.md": {
+    "skills/frontend-uiux/references/content-and-review/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2518,7 +2336,7 @@
       "contentHash": "a61edad5431e86f2",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/creation-form/index.md": {
+    "skills/frontend-uiux/references/creation-form/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2533,7 +2351,7 @@
       "contentHash": "46749af22c3e015a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/dialog/index.md": {
+    "skills/frontend-uiux/references/dialog/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2548,7 +2366,7 @@
       "contentHash": "8406cfb7d67bf014",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/icons/index.md": {
+    "skills/frontend-uiux/references/icons/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2565,7 +2383,7 @@
       "contentHash": "0507896707822010",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/icons/react.md": {
+    "skills/frontend-uiux/references/icons/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2582,7 +2400,7 @@
       "contentHash": "c86a826bbc5e156c",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/loading-feedback/index.md": {
+    "skills/frontend-uiux/references/loading-feedback/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2597,7 +2415,7 @@
       "contentHash": "278f0a8a78cc38e6",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/loading-feedback/react.md": {
+    "skills/frontend-uiux/references/loading-feedback/react.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2612,7 +2430,7 @@
       "contentHash": "5dab1d32db31b727",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/motion/index.md": {
+    "skills/frontend-uiux/references/motion/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2627,7 +2445,7 @@
       "contentHash": "3c81f79a7d7c7586",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/motion/react.md": {
+    "skills/frontend-uiux/references/motion/react.md": {
       "score": 3,
       "factCheck": "pass",
       "rubric": {
@@ -2642,7 +2460,7 @@
       "contentHash": "a559ece015835f9d",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/page-layout/index.md": {
+    "skills/frontend-uiux/references/page-layout/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2657,7 +2475,7 @@
       "contentHash": "175eb62b9dca8ad0",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/pattern-catalog/index.md": {
+    "skills/frontend-uiux/references/pattern-catalog/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2672,7 +2490,7 @@
       "contentHash": "e89d8006c239f685",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/primitives/angular.md": {
+    "skills/frontend-uiux/references/primitives/angular.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2690,7 +2508,7 @@
       "contentHash": "63a82d4d8a3cf55e",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/primitives/index.md": {
+    "skills/frontend-uiux/references/primitives/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2708,7 +2526,7 @@
       "contentHash": "943b696e583e8d45",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/primitives/react.md": {
+    "skills/frontend-uiux/references/primitives/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2725,7 +2543,7 @@
       "contentHash": "ab5de63b8052ce24",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/print/index.md": {
+    "skills/frontend-uiux/references/print/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2740,7 +2558,7 @@
       "contentHash": "e60dda154bb89db8",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/recipes/index.md": {
+    "skills/frontend-uiux/references/recipes/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2755,7 +2573,7 @@
       "contentHash": "704c3c3b4ca473cd",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/resource-patterns/index.md": {
+    "skills/frontend-uiux/references/resource-patterns/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2770,7 +2588,7 @@
       "contentHash": "3d771ab384e592b1",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/scrollbar/index.md": {
+    "skills/frontend-uiux/references/scrollbar/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2785,7 +2603,7 @@
       "contentHash": "42fac3813d49b073",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/search-filter/index.md": {
+    "skills/frontend-uiux/references/search-filter/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2800,7 +2618,7 @@
       "contentHash": "8cb58a843fe5f92c",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/spacing/index.md": {
+    "skills/frontend-uiux/references/spacing/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2815,7 +2633,7 @@
       "contentHash": "ca95200694d7ed31",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/surfaces/index.md": {
+    "skills/frontend-uiux/references/surfaces/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2833,7 +2651,7 @@
       "contentHash": "e4239b83aeb7b6f0",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/theme/index.md": {
+    "skills/frontend-uiux/references/theme/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2851,7 +2669,7 @@
       "contentHash": "a897f58115e6210e",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/theme/react.md": {
+    "skills/frontend-uiux/references/theme/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2869,7 +2687,7 @@
       "contentHash": "3278a7e63c8db64b",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/typography/index.md": {
+    "skills/frontend-uiux/references/typography/index.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2886,7 +2704,7 @@
       "contentHash": "b5f62250e25e581a",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/ui-size/index.md": {
+    "skills/frontend-uiux/references/ui-size/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2901,7 +2719,7 @@
       "contentHash": "9d4ca62e00601098",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/ui-states/index.md": {
+    "skills/frontend-uiux/references/ui-states/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2916,7 +2734,7 @@
       "contentHash": "fc84b5e7cf9b1a15",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/frontend-uiux/reference/ui-states/react.md": {
+    "skills/frontend-uiux/references/ui-states/react.md": {
       "score": 3,
       "factCheck": "warn",
       "rubric": {
@@ -2934,7 +2752,82 @@
       "contentHash": "4305cb534bee1f00",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/fullstack/playbooks/fullstack-feature/index.md": {
+    "skills/goraebap-mode/playbooks/backend-setup/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성을 유지하면서 초기화부터 경계 테스트·동작 확인까지 7단계를 빠짐없이 정리했고 Spring Boot 스택 문서 및 레퍼런스와도 정합합니다.",
+      "factIssues": [],
+      "contentHash": "ed24c28158dce923",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/backend-setup/springboot.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Gradle 9 호환 integrationTest 설정, jooq-meta-extensions, springdoc OpenAPI 경로 설정까지 보완해 재현성이 정확합니다.",
+      "factIssues": [],
+      "contentHash": "fc6e033411a59ee5",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/frontend-setup/angular.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular Standalone·Tailwind CSS v4·라우터·프록시 설정과 API는 최신 기준에 맞고 정확하지만, 공통 플레이북과 Angular 표준 라이브러리 문서가 요구하는 ESLint·Prettier·Knip 의존성 및 check 스크립트 설정이 빠져 있습니다.",
+      "factIssues": [],
+      "contentHash": "947ee1c065525ede",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/frontend-setup/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성을 지키면서 런타임·별칭·표준 라이브러리·라우팅·프록시·품질 검사·동작 확인까지 7단계로 빠짐없이 구성했고 연결 레퍼런스와도 정확히 맞물립니다.",
+      "factIssues": [],
+      "contentHash": "5fdc00d94d62fed0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/frontend-setup/react-tanstack.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "routeTree.gen.ts 생성을 위해 check 스크립트를 build → typecheck 순서로 바로잡아 초기 세팅 재현성이 완전합니다.",
+      "factIssues": [],
+      "contentHash": "032888738a29979f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/fullstack-feature/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2949,7 +2842,7 @@
       "contentHash": "0fe415ddbd43fbed",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/fullstack/playbooks/monorepo-setup/index.md": {
+    "skills/goraebap-mode/playbooks/monorepo-setup/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2964,22 +2857,99 @@
       "contentHash": "ec0fe39453940077",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/fullstack/reference/monorepo-structure/index.md": {
-      "score": 5,
+    "skills/goraebap-mode/playbooks/new-feature-and-api/index.md": {
+      "score": 4,
       "factCheck": "pass",
       "rubric": {
         "factualAccuracy": 1,
-        "clarityAndDepth": 1,
+        "clarityAndDepth": 0,
         "consistency": 1,
         "freshness": 1,
         "toneAndStructure": 1
       },
-      "reason": "루트 디렉토리 트리, 영역별 책임 표, import·빌드 격리 경계 규칙이 프레임워크 중립적이고 건조한 레퍼런스 문체로 모호함 없이 명세되었습니다.",
+      "reason": "프레임워크 중립성과 레퍼런스 연결은 깔끔하지만 5단계 체크리스트에서 단위·통합 테스트 통과를 점검하면서도 앞 단계에 컨트롤러·서비스 구현, 테스트 작성, OpenAPI 명세 갱신 절차가 빠져 있습니다.",
       "factIssues": [],
-      "contentHash": "3734f050a2cc133b",
+      "contentHash": "61a37e0c887ca4bb",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/workflow/skills/lean-sdlc/playbooks/project-agent-docs/index.md": {
+    "skills/goraebap-mode/playbooks/new-page-and-slice/angular.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "Angular의 routes.ts 기본 내보내기와 loadChildren 절차는 사실적으로 정확하지만, 공통 플레이북과 표준 라이브러리가 요구하는 린트 검증이 빠졌고 API 파일 명명(projects.api.ts)이 Angular 코드 스타일 레퍼런스(<name>.ts·*Api)와 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "6ae07cd33c948e79",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/new-page-and-slice/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "프레임워크 중립성과 단계·승격 기준표·체크리스트 구성은 우수하나, 본문에서 연결한 아티클 4편의 링크 제목이 변경 전 예전 제목으로 남아 실제 문서 제목과 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "88beca4f68da8613",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/new-page-and-slice/react-tanstack.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "TanStack Router 파일 라우팅과 쿼리 프리로드 절차는 정확하나, 페이지 최상위 컴포넌트에 Page 접미사를 강제하는 코드 스타일 레퍼런스와 달리 ProjectsView 이름을 사용해 내부 정합성이 어긋납니다.",
+      "factIssues": [],
+      "contentHash": "cc78287d1188bca0",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/new-screen-ui/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "새 화면 설계 시 참조할 레퍼런스 조합 순서와 링크 정합성은 정확하지만, 각 단계의 산출물 판단 기준이나 직접 확인 항목 없이 링크 안내 위주로만 구성되어 플레이북으로서 깊이가 얕습니다.",
+      "factIssues": [],
+      "contentHash": "9bcc4a6dc8c2fc97",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/packages/index.md": {
+      "score": 3,
+      "factCheck": "warn",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 0,
+        "freshness": 0,
+        "toneAndStructure": 1
+      },
+      "reason": "레지스트리 구조·테마 CSS·`goraebap-ui.json` 갱신 절차는 실제 `build-registry.mjs` 구현과 정확히 일치하지만, 현재 규약에서 사라진 `AGENTS.md`의 `goraebap-webapp` 블록을 여전히 참조하고 있습니다.",
+      "factIssues": [
+        "14행에서 '프로젝트 AGENTS.md의 `goraebap-webapp` 블록'을 참조하지만, 현재 `AGENTS.md`와 `webapp/reference/project-agent-docs/index.md` 규약에는 `goraebap-webapp` 블록이 없고 `## 구현 기준과 프로젝트 규칙` 아래 `스택:` 항목으로 관리됩니다."
+      ],
+      "contentHash": "50bac6e66dc1a484",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/goraebap-mode/playbooks/project-agent-docs/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2994,7 +2964,22 @@
       "contentHash": "9b4ee9e837a95b5f",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/workflow/skills/lean-sdlc/reference/project-agent-docs/index.md": {
+    "skills/goraebap-mode/playbooks/ui-review/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "점검 순서와 연결된 12개 레퍼런스 매핑은 정확하고 정합적이지만, 플레이북으로서 구체적인 검증 뷰포트 폭·실행 명령·자동/수동 검증 구분 기준이 본문에 빠져 있어 재현성이 부족합니다.",
+      "factIssues": [],
+      "contentHash": "ea1be04cca09283f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/project-agent-docs/references/agents-md-and-docs/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -3007,6 +2992,21 @@
       "reason": "규약과 우선순위·선택 기준 표가 명확하나, 범용 레퍼런스 예시에 이 저장소 고유 경로(web/apps/blog/, diataxis.md)가 그대로 들어가 있고 플레이북에서 검증하는 100줄·예외 표 규격이 빠져 있습니다.",
       "factIssues": [],
       "contentHash": "c79c3c07b8fd6138",
+      "evaluatedAt": "2026-11-28"
+    },
+    "skills/project-agent-docs/references/monorepo-structure/index.md": {
+      "score": 5,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 1,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "루트 디렉토리 트리, 영역별 책임 표, import·빌드 격리 경계 규칙이 프레임워크 중립적이고 건조한 레퍼런스 문체로 모호함 없이 명세되었습니다.",
+      "factIssues": [],
+      "contentHash": "3734f050a2cc133b",
       "evaluatedAt": "2026-11-28"
     },
     "web/apps/blog/content/blog/autonomous-guideline-pipeline.mdx": {

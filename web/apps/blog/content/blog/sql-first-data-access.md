@@ -8,7 +8,7 @@ thumbnail: /thumbnails/sql-first-data-access.jpg
 thumbnailColor: "#EBE4C8"
 ---
 
-관계형 데이터베이스를 다루는 백엔드에서 JPA나 TypeORM처럼 엔티티와 객체 그래프를 중심에 두는 ORM은 오랫동안 자연스러운 선택지였습니다. 객체 중심으로 사고할 수 있고, 반복적인 매핑과 CRUD 코드를 크게 줄여 준다는 장점은 지금도 크다고 생각합니다. 그럼에도 최근 프로젝트들에서는 jOOQ(Java)나 Drizzle(TypeScript)처럼 **SQL에 가까운 데이터 접근 도구**를 기본으로 두고 있습니다. 거창한 정답이라기보다, ORM과 MyBatis를 두루 써 오며 느꼈던 몇 가지 불편이 겹치며 자리 잡은 선택에 가깝습니다. 구체적인 사용 규칙은 백엔드 [데이터 접근](/marketplace/fullstack/backend-engineering/reference/data-access)에 정리해 두었습니다.
+관계형 데이터베이스를 다루는 백엔드에서 JPA나 TypeORM처럼 엔티티와 객체 그래프를 중심에 두는 ORM은 오랫동안 자연스러운 선택지였습니다. 객체 중심으로 사고할 수 있고, 반복적인 매핑과 CRUD 코드를 크게 줄여 준다는 장점은 지금도 크다고 생각합니다. 그럼에도 최근 프로젝트들에서는 jOOQ(Java)나 Drizzle(TypeScript)처럼 **SQL에 가까운 데이터 접근 도구**를 기본으로 두고 있습니다. 거창한 정답이라기보다, ORM과 MyBatis를 두루 써 오며 느꼈던 몇 가지 불편이 겹치며 자리 잡은 선택에 가깝습니다. 구체적인 사용 규칙은 백엔드 [데이터 접근](/marketplace/backend-engineering/references/data-access)에 정리해 두었습니다.
 
 ## ORM과 타입 있는 SQL 빌더가 푸는 문제의 차이
 

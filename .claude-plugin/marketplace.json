@@ -6,19 +6,9 @@
   },
   "plugins": [
     {
-      "name": "workflow",
-      "source": "./plugins/workflow",
-      "description": "전역 오케스트레이터(고래밥 모드)와 CLI 없는 경량 SDLC(docs/specs · docs/adr · 커밋 루프 · AGENTS.md 온보딩)"
-    },
-    {
-      "name": "fullstack",
-      "source": "./plugins/fullstack",
-      "description": "웹 앱 풀스택 구현 기준(풀스택 진입 · 프론트엔드 UI/UX · 프론트엔드 엔지니어링 · 백엔드 엔지니어링)과 스택별 기준"
-    },
-    {
-      "name": "common",
-      "source": "./plugins/common",
-      "description": "데브 고래밥 마켓플레이스 공통 유틸리티 — 작업 흐름을 끊지 않고 지침 마찰 피드백을 접수하거나 프로젝트 규칙을 수확합니다."
+      "name": "kit",
+      "source": "./",
+      "description": "고래밥 모드(모든 플레이북) · 경량 SDLC · 프로젝트 에이전트 문서 · 풀스택(UI/UX · FE · BE) 기준 · 피드백을 담은 데브 고래밥 단일 스킬 키트"
     }
   ]
 }

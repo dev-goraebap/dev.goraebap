@@ -1,0 +1,20 @@
+{
+  "name": "kit",
+  "displayName": "Kit",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "description": "고래밥 모드(모든 플레이북) · 경량 SDLC · 프로젝트 에이전트 문서 · 풀스택(UI/UX · FE · BE) 기준 · 피드백을 담은 데브 고래밥 단일 스킬 키트",
+  "author": {
+    "name": "dev-goraebap"
+  },
+  "homepage": "https://dev.goraebap.xyz/marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dev-goraebap/dev.goraebap"
+  },
+  "suggestedPrompts": [
+    "goraebap-mode로 이 프로젝트에 경량 SDLC(docs/specs · docs/adr) 온보딩을 진행해 줘",
+    "goraebap-mode로 새 풀스택 기능의 명세를 정리하고 백엔드·프론트엔드·UI까지 구현해 줘",
+    "frontend-engineering 기준으로 새 페이지와 상태 흐름을 점검해 줘"
+  ]
+}

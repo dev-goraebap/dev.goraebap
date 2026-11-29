@@ -8,7 +8,7 @@ thumbnail: /thumbnails/type-vs-feature-packaging.jpg
 thumbnailColor: "#BDCDDC"
 ---
 
-프로젝트가 작을 때는 폴더 구조가 크게 문제 되지 않습니다. 파일이 늘어나고 기능이 서로 얽히기 시작하면 그때부터 비슷한 질문이 반복됩니다. 이 파일은 어디에 두어야 하는지, 이 패키지가 저 패키지를 불러도 되는지 매번 고민하게 됩니다. 2025년 10월 옛 블로그에 세 편으로 나누어 적었던 패키지 설계 고민을 지금의 기준에 맞춰 다시 묶었습니다. 구체적인 규칙은 백엔드 [디렉토리·패키지 구조](/marketplace/fullstack/backend-engineering/reference/directory-structure)에, 프론트엔드 쪽 선택은 [프론트엔드 폴더 구조, 왜 FSD를 골랐는가](/blog/why-fsd-layers)에 정리해 두었습니다.
+프로젝트가 작을 때는 폴더 구조가 크게 문제 되지 않습니다. 파일이 늘어나고 기능이 서로 얽히기 시작하면 그때부터 비슷한 질문이 반복됩니다. 이 파일은 어디에 두어야 하는지, 이 패키지가 저 패키지를 불러도 되는지 매번 고민하게 됩니다. 2025년 10월 옛 블로그에 세 편으로 나누어 적었던 패키지 설계 고민을 지금의 기준에 맞춰 다시 묶었습니다. 구체적인 규칙은 백엔드 [디렉토리·패키지 구조](/marketplace/backend-engineering/references/directory-structure)에, 프론트엔드 쪽 선택은 [프론트엔드 폴더 구조, 왜 FSD를 골랐는가](/blog/why-fsd-layers)에 정리해 두었습니다.
 
 ## 타입 기준과 기능 기준의 갈림길
 
@@ -100,7 +100,7 @@ src/
 
 토론과 실무 경험을 거치면서, 지금은 프론트엔드와 백엔드에 서로 다른 축을 적용하는 쪽으로 정리했습니다.
 
-프론트엔드에서는 화면 조립과 재사용 단위의 경계가 가장 중요했기 때문에 FSD v2.1의 수직 레이어 구조를 그대로 바탕으로 삼고 있습니다. `pages`를 URL 트리와 맞추어 화면 전용 코드를 먼저 두고, 실제로 재사용되는 시점에만 `widgets`, `features`, `entities`로 내리는 흐름이 화면 개발과 잘 맞았습니다. 자세한 배경과 규칙은 [프론트엔드 폴더 구조, 왜 FSD를 골랐는가](/blog/why-fsd-layers)와 프론트엔드 [디렉토리 구조](/marketplace/fullstack/frontend-engineering/reference/directory-structure)에 정리해 두었습니다.
+프론트엔드에서는 화면 조립과 재사용 단위의 경계가 가장 중요했기 때문에 FSD v2.1의 수직 레이어 구조를 그대로 바탕으로 삼고 있습니다. `pages`를 URL 트리와 맞추어 화면 전용 코드를 먼저 두고, 실제로 재사용되는 시점에만 `widgets`, `features`, `entities`로 내리는 흐름이 화면 개발과 잘 맞았습니다. 자세한 배경과 규칙은 [프론트엔드 폴더 구조, 왜 FSD를 골랐는가](/blog/why-fsd-layers)와 프론트엔드 [디렉토리 구조](/marketplace/frontend-engineering/references/directory-structure)에 정리해 두었습니다.
 
 반면 백엔드에서는 앞서 토론에서 받은 첫 번째 비판을 받아들여 방향을 조정했습니다. 코드를 읽고 고치는 시간의 대부분은 특정 업무 기능을 손볼 때 쓰이므로, **바깥 축은 기능(컨텍스트)으로 묶어 응집도를 챙기고, 그 안에서 `application`, `domain`, `infrastructure` 세 계층을 나누는 구조**로 옮겨 왔습니다.
 

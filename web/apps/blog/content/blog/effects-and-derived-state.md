@@ -46,4 +46,4 @@ thumbnailColor: "#E8D5C8"
 
 프레임워크가 React이든 Angular이든, 문법은 달라도 지향하는 방향은 꽤 닮아 있다고 느낍니다. 상태는 최소한의 원본만 두고, 나머지는 순수한 파생 계산으로 흘려보내며, 사용자 명령은 이벤트 자리에서 처리하고, 부수 효과는 외부 세계와의 경계에만 좁게 가두는 것입니다.
 
-구체적인 파일·식별자 명명과 React·Angular별 파생 계산·부수 효과·정리 함수 규칙은 [코드 스타일과 네이밍](/marketplace/fullstack/frontend-engineering/reference/code-style)에 정리해 두었습니다.
+구체적인 파일·식별자 명명과 React·Angular별 파생 계산·부수 효과·정리 함수 규칙은 [코드 스타일과 네이밍](/marketplace/frontend-engineering/references/code-style)에 정리해 두었습니다.

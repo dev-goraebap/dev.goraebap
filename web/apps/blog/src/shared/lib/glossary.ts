@@ -28,14 +28,11 @@ interface ParsedDomainGlossary {
   labelToId: Map<string, string>;
 }
 
-const RAW_GLOSSARY_FILES = import.meta.glob<string>(
-  "@plugins/fullstack/skills/*/reference/glossary.md",
-  {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  },
-);
+const RAW_GLOSSARY_FILES = import.meta.glob<string>("@skills/*/glossary/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 const ESCAPE = /[.*+?^${}()|[\]\\]/g;
 

@@ -104,48 +104,101 @@ export const Route = createRootRoute({
       throw redirect({ href: `/blog/${oldArticle[1]}`, replace: true });
     }
     if (/^\/(?:webapp\/)?frontend(\/|$)/.test(location.pathname)) {
-      const rest = location.pathname.replace(/^\/(?:webapp\/)?frontend\/?/, "");
+      const rest = location.pathname
+        .replace(/^\/(?:webapp\/)?frontend\/?/, "")
+        .replace(/^reference(\/|$)/, "references$1");
+      if (rest.startsWith("playbooks/project-setup")) {
+        throw redirect({
+          href: "/marketplace/goraebap-mode/playbooks/frontend-setup",
+          replace: true,
+        });
+      }
+      if (rest.startsWith("playbooks/")) {
+        throw redirect({ href: `/marketplace/goraebap-mode/${rest}`, replace: true });
+      }
       throw redirect({
         href: rest
-          ? `/marketplace/fullstack/frontend-engineering/${rest}`
-          : "/marketplace/fullstack/frontend-engineering",
+          ? `/marketplace/frontend-engineering/${rest}`
+          : "/marketplace/frontend-engineering",
         replace: true,
       });
     }
     if (/^\/(?:webapp\/)?backend(\/|$)/.test(location.pathname)) {
-      const rest = location.pathname.replace(/^\/(?:webapp\/)?backend\/?/, "");
+      const rest = location.pathname
+        .replace(/^\/(?:webapp\/)?backend\/?/, "")
+        .replace(/^reference(\/|$)/, "references$1");
+      if (rest.startsWith("playbooks/project-setup")) {
+        throw redirect({
+          href: "/marketplace/goraebap-mode/playbooks/backend-setup",
+          replace: true,
+        });
+      }
+      if (rest.startsWith("playbooks/")) {
+        throw redirect({ href: `/marketplace/goraebap-mode/${rest}`, replace: true });
+      }
       throw redirect({
         href: rest
-          ? `/marketplace/fullstack/backend-engineering/${rest}`
-          : "/marketplace/fullstack/backend-engineering",
+          ? `/marketplace/backend-engineering/${rest}`
+          : "/marketplace/backend-engineering",
         replace: true,
       });
     }
     if (/^\/(?:webapp\/)?design-system(\/|$)/.test(location.pathname)) {
-      throw redirect({ href: "/marketplace/fullstack/frontend-uiux", replace: true });
+      throw redirect({ href: "/marketplace/frontend-uiux", replace: true });
     }
     if (/^\/(?:webapp|agents|playbook|sdlc)(\/|$)/.test(location.pathname)) {
-      throw redirect({ href: "/marketplace/fullstack", replace: true });
+      throw redirect({ href: "/marketplace", replace: true });
     }
     if (/^\/blog\/project-structure\/?$/.test(location.pathname)) {
       throw redirect({ href: "/blog", replace: true });
     }
-    const oldGoraebapMode = location.pathname.match(
-      /^\/marketplace\/fullstack\/goraebap-mode(?:\/(.*))?$/,
+    // 구 멀티 플러그인 주소(/marketplace/(workflow|fullstack|common|kit)/*)를 단일 스킬 중심 경로(/marketplace/<skill>/*)로 리다이렉트
+    const oldPluginPath = location.pathname.match(
+      /^\/marketplace\/(?:workflow|fullstack|common|kit)(?:\/(.*))?$/,
     );
-    if (oldGoraebapMode) {
-      const sub = (oldGoraebapMode[1] ?? "").replace(/\/$/, "");
-      if (sub === "playbooks/project-agent-docs" || sub === "reference/project-agent-docs") {
-        throw redirect({ href: `/marketplace/workflow/lean-sdlc/${sub}`, replace: true });
+    if (oldPluginPath) {
+      const rest = (oldPluginPath[1] ?? "").replace(/\/$/, "");
+      if (!rest) {
+        throw redirect({ href: "/marketplace", replace: true });
       }
-      if (
-        sub === "playbooks/monorepo-setup" ||
-        sub === "playbooks/fullstack-feature" ||
-        sub === "reference/monorepo-structure"
-      ) {
-        throw redirect({ href: `/marketplace/fullstack/fullstack/${sub}`, replace: true });
+      const parts = rest.split("/");
+      const rawSkill = parts[0];
+      const sub = parts.slice(1).join("/");
+      if (sub.startsWith("playbooks/")) {
+        const pb = sub.slice("playbooks/".length);
+        const mappedPb =
+          pb === "project-setup"
+            ? rawSkill === "backend-engineering"
+              ? "backend-setup"
+              : "frontend-setup"
+            : pb;
+        throw redirect({ href: `/marketplace/goraebap-mode/playbooks/${mappedPb}`, replace: true });
       }
-      throw redirect({ href: "/marketplace/workflow/goraebap-mode", replace: true });
+      if (sub === "reference/project-agent-docs" || sub === "references/project-agent-docs") {
+        throw redirect({
+          href: "/marketplace/project-agent-docs/references/agents-md-and-docs",
+          replace: true,
+        });
+      }
+      if (sub === "reference/monorepo-structure" || sub === "references/monorepo-structure") {
+        throw redirect({
+          href: "/marketplace/project-agent-docs/references/monorepo-structure",
+          replace: true,
+        });
+      }
+      if (sub === "reference/glossary" || sub === "references/glossary") {
+        throw redirect({ href: `/marketplace/${rawSkill}/glossary`, replace: true });
+      }
+      if (rawSkill === "fullstack") {
+        throw redirect({ href: "/marketplace/goraebap-mode", replace: true });
+      }
+      const normalizedSub = sub.replace(/^reference(\/|$)/, "references$1");
+      throw redirect({
+        href: normalizedSub
+          ? `/marketplace/${rawSkill}/${normalizedSub}`
+          : `/marketplace/${rawSkill}`,
+        replace: true,
+      });
     }
   },
   component: RootLayout,
