@@ -23,6 +23,8 @@ import { REPO_ROOT } from './lib.mjs';
 const STATE_FILE = path.join(os.homedir(), '.cache', 'dev-goraebap', 'plugin-sync.json');
 const SOURCES_FILE = path.join(os.homedir(), '.config', 'goraebap-market', 'sources.json');
 const ANTIGRAVITY_PLUGINS_ROOT = path.join(os.homedir(), '.gemini', 'config', 'plugins');
+const CLAUDE_SKILLS_ROOT = path.join(os.homedir(), '.claude', 'skills');
+const CODEX_SKILLS_ROOT = path.join(os.homedir(), '.codex', 'skills');
 
 const args = new Set(process.argv.slice(2));
 const force = args.has('--force');
@@ -90,6 +92,14 @@ function writeState(next) {
   fs.writeFileSync(STATE_FILE, JSON.stringify(next, null, 2) + '\n', 'utf8');
 }
 
+function readMarketMeta(repoDir) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(repoDir, 'market.json'), 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
 function listPluginsFromWorktree(repoDir) {
   const pluginsDir = path.join(repoDir, 'plugins');
   if (!fs.existsSync(pluginsDir)) return [];
@@ -100,10 +110,18 @@ function listPluginsFromWorktree(repoDir) {
     .sort();
 }
 
-function syncAntigravityFromGit(repoDir, ref, pluginName) {
-  const prefix = `plugins/${pluginName}`;
-  const dst = path.join(ANTIGRAVITY_PLUGINS_ROOT, pluginName);
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `goraebap-agy-${pluginName}-`));
+function listSkillNamesFromWorktree(repoDir, pluginName) {
+  const skillsDir = path.join(repoDir, 'plugins', pluginName, 'skills');
+  if (!fs.existsSync(skillsDir)) return [];
+  return fs
+    .readdirSync(skillsDir, { withFileTypes: true })
+    .filter(e => e.isDirectory() && !e.name.startsWith('.') && fs.existsSync(path.join(skillsDir, e.name, 'SKILL.md')))
+    .map(e => e.name)
+    .sort();
+}
+
+function syncDirFromGit(repoDir, ref, prefix, dst) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'goraebap-sync-'));
   try {
     const fileList = execFileSync('git', ['ls-tree', '-r', '--name-only', ref, prefix], {
       cwd: repoDir,
@@ -132,12 +150,26 @@ function syncAntigravityFromGit(repoDir, ref, pluginName) {
   }
 }
 
-function syncAntigravityFromLocal(repoDir, pluginName) {
-  const src = path.join(repoDir, 'plugins', pluginName);
-  const dst = path.join(ANTIGRAVITY_PLUGINS_ROOT, pluginName);
+function syncDirFromLocal(src, dst) {
   fs.rmSync(dst, { recursive: true, force: true });
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.cpSync(src, dst, { recursive: true });
+}
+
+function syncUnlistedSkillsToDir(repoDir, unlistedPlugins, targetRoot) {
+  const synced = [];
+  for (const p of unlistedPlugins) {
+    for (const skill of listSkillNamesFromWorktree(repoDir, p)) {
+      const dst = path.join(targetRoot, skill);
+      if (localMode) {
+        syncDirFromLocal(path.join(repoDir, 'plugins', p, 'skills', skill), dst);
+      } else {
+        syncDirFromGit(repoDir, 'origin/main', `plugins/${p}/skills/${skill}`, dst);
+      }
+      synced.push(skill);
+    }
+  }
+  return synced;
 }
 
 const registries = loadRegistries();
@@ -170,60 +202,100 @@ for (const reg of registries) {
     }
   }
 
+  const marketMeta = readMarketMeta(repoDir);
   const plugins = listPluginsFromWorktree(repoDir);
+  const listedPlugins = plugins.filter(p => marketMeta.plugins?.[p]?.listed !== false);
+  const unlistedPlugins = plugins.filter(p => marketMeta.plugins?.[p]?.listed === false);
   console.log(`\n[${reg.name}] 플러그인 ${plugins.length}개 동기화 (${localMode ? '로컬 작업 트리' : `origin/main ${sha.slice(0, 8)}`}): ${plugins.join(', ')}`);
   const results = [];
 
-  // Claude Code (원격 마켓플레이스 동기화)
-  if (hasClaude && !localMode && reg.repo) {
-    const mkt = runCommand('claude', ['plugin', 'marketplace', 'update', reg.name], { cwd: repoDir });
-    if (!mkt.ok) {
-      runCommand('claude', ['plugin', 'marketplace', 'add', reg.repo], { cwd: repoDir });
-    }
+  // Claude Code (공개 플러그인은 마켓플레이스, 비공개 유틸리티는 ~/.claude/skills)
+  if (hasClaude) {
     let claudeOk = true;
     const notes = [];
-    for (const p of plugins) {
-      runCommand('claude', ['plugin', 'uninstall', `${p}@${reg.name}`], { cwd: repoDir });
-      const inst = runCommand('claude', ['plugin', 'install', `${p}@${reg.name}`], { cwd: repoDir });
-      if (!inst.ok) {
-        claudeOk = false;
-        notes.push(`${p}: ${(inst.stderr || inst.stdout).split('\n')[0]}`);
+    if (!localMode && reg.repo && listedPlugins.length > 0) {
+      const mkt = runCommand('claude', ['plugin', 'marketplace', 'update', reg.name], { cwd: repoDir });
+      if (!mkt.ok) {
+        runCommand('claude', ['plugin', 'marketplace', 'add', reg.repo], { cwd: repoDir });
+      }
+      for (const p of listedPlugins) {
+        runCommand('claude', ['plugin', 'uninstall', `${p}@${reg.name}`], { cwd: repoDir });
+        const inst = runCommand('claude', ['plugin', 'install', `${p}@${reg.name}`], { cwd: repoDir });
+        if (!inst.ok) {
+          claudeOk = false;
+          notes.push(`${p}: ${(inst.stderr || inst.stdout).split('\n')[0]}`);
+        }
       }
     }
-    results.push({ agent: 'Claude Code', ok: claudeOk, note: claudeOk ? `${plugins.length}개 최신화 완료` : notes.join('; ') });
+    let unlistedSkills = [];
+    if (unlistedPlugins.length > 0) {
+      try {
+        unlistedSkills = syncUnlistedSkillsToDir(repoDir, unlistedPlugins, CLAUDE_SKILLS_ROOT);
+      } catch (error) {
+        claudeOk = false;
+        notes.push(`skills: ${String(error.message || error)}`);
+      }
+    }
+    const okParts = [];
+    if (!localMode && reg.repo) okParts.push(`마켓 ${listedPlugins.length}개`);
+    if (unlistedSkills.length > 0) okParts.push(`로컬 스킬 ${unlistedSkills.join(', ')}`);
+    results.push({
+      agent: 'Claude Code',
+      ok: claudeOk,
+      note: claudeOk ? `${okParts.join(' + ') || '변경 없음'} 동기화 완료` : notes.join('; '),
+    });
   } else {
-    results.push({ agent: 'Claude Code', ok: true, note: localMode ? '--local 모드 건너뜀' : 'CLI 미설치(건너뜀)' });
+    results.push({ agent: 'Claude Code', ok: true, note: 'CLI 미설치(건너뜀)' });
   }
 
-  // Codex (원격 마켓플레이스 동기화)
-  if (hasCodex && !localMode && reg.repo) {
-    const mkt = runCommand('codex', ['plugin', 'marketplace', 'upgrade', reg.name], { cwd: repoDir });
-    if (!mkt.ok) {
-      runCommand('codex', ['plugin', 'marketplace', 'add', reg.repo, '--ref', 'main'], { cwd: repoDir });
-    }
+  // Codex (공개 플러그인은 마켓플레이스, 비공개 유틸리티는 ~/.codex/skills)
+  if (hasCodex) {
     let codexOk = true;
     const notes = [];
-    for (const p of plugins) {
-      runCommand('codex', ['plugin', 'remove', `${p}@${reg.name}`], { cwd: repoDir });
-      const add = runCommand('codex', ['plugin', 'add', `${p}@${reg.name}`], { cwd: repoDir });
-      if (!add.ok) {
-        codexOk = false;
-        notes.push(`${p}: ${(add.stderr || add.stdout).split('\n')[0]}`);
+    if (!localMode && reg.repo && listedPlugins.length > 0) {
+      const mkt = runCommand('codex', ['plugin', 'marketplace', 'upgrade', reg.name], { cwd: repoDir });
+      if (!mkt.ok) {
+        runCommand('codex', ['plugin', 'marketplace', 'add', reg.repo, '--ref', 'main'], { cwd: repoDir });
+      }
+      for (const p of listedPlugins) {
+        runCommand('codex', ['plugin', 'remove', `${p}@${reg.name}`], { cwd: repoDir });
+        const add = runCommand('codex', ['plugin', 'add', `${p}@${reg.name}`], { cwd: repoDir });
+        if (!add.ok) {
+          codexOk = false;
+          notes.push(`${p}: ${(add.stderr || add.stdout).split('\n')[0]}`);
+        }
       }
     }
-    results.push({ agent: 'Codex', ok: codexOk, note: codexOk ? `${plugins.length}개 최신화 완료` : notes.join('; ') });
+    let unlistedSkills = [];
+    if (unlistedPlugins.length > 0) {
+      try {
+        unlistedSkills = syncUnlistedSkillsToDir(repoDir, unlistedPlugins, CODEX_SKILLS_ROOT);
+      } catch (error) {
+        codexOk = false;
+        notes.push(`skills: ${String(error.message || error)}`);
+      }
+    }
+    const okParts = [];
+    if (!localMode && reg.repo) okParts.push(`마켓 ${listedPlugins.length}개`);
+    if (unlistedSkills.length > 0) okParts.push(`로컬 스킬 ${unlistedSkills.join(', ')}`);
+    results.push({
+      agent: 'Codex',
+      ok: codexOk,
+      note: codexOk ? `${okParts.join(' + ') || '변경 없음'} 동기화 완료` : notes.join('; '),
+    });
   } else {
-    results.push({ agent: 'Codex', ok: true, note: localMode ? '--local 모드 건너뜀' : 'CLI 미설치(건너뜀)' });
+    results.push({ agent: 'Codex', ok: true, note: 'CLI 미설치(건너뜀)' });
   }
 
-  // Antigravity
+  // Antigravity (공개·비공개 플러그인 모두 ~/.gemini/config/plugins에 동기화)
   try {
     let fileTotal = 0;
     for (const p of plugins) {
+      const dst = path.join(ANTIGRAVITY_PLUGINS_ROOT, p);
       if (localMode) {
-        syncAntigravityFromLocal(repoDir, p);
+        syncDirFromLocal(path.join(repoDir, 'plugins', p), dst);
       } else {
-        fileTotal += syncAntigravityFromGit(repoDir, 'origin/main', p);
+        fileTotal += syncDirFromGit(repoDir, 'origin/main', `plugins/${p}`, dst);
       }
     }
     results.push({
