@@ -6,20 +6,17 @@ title: Button (angular)
 
 ## usage
 
-```ts
-import { Directive, computed, input } from "@angular/core";
-import { buttonVariants, type ButtonRecipeProps } from "@goraebap/design-system/recipes/button";
+```html
+<button gbButton type="submit" [loading]="submitting()">
+  @if (submitting()) {
+    <gb-spinner />
+    <span>저장 중...</span>
+  } @else {
+    <span>저장</span>
+  }
+</button>
 
-@Directive({
-  selector: "button[gbButton], a[gbButton]",
-  host: { "[class]": "computedClass()" },
-})
-export class GbButtonDirective {
-  variant = input<ButtonRecipeProps["variant"]>("default");
-  size = input<ButtonRecipeProps["size"]>("default");
-  shape = input<ButtonRecipeProps["shape"]>("default");
-  computedClass = computed(() =>
-    buttonVariants({ variant: this.variant(), size: this.size(), shape: this.shape() }),
-  );
-}
+<a gbButton variant="outline" size="sm" routerLink="/settings">설정</a>
 ```
+
+- `[loading]="true"`일 때 `<button>`에는 `disabled`·`aria-busy`·`data-loading`이 함께 적용되고, `<a>`는 클릭과 탐색이 차단됩니다.

@@ -12,11 +12,12 @@ Angular CLI로 Standalone 프로젝트를 생성하고 필수 의존성을 추�
 ```bash
 pnpm dlx @angular/cli new my-app --standalone --routing --style=css --package-manager=pnpm --skip-tests
 cd my-app
-pnpm add @angular/cdk @angular/aria tslib tailwind-variants
+pnpm add @angular/cdk @angular/aria tslib clsx tailwind-merge tailwind-variants tw-animate-css
 pnpm add -D tailwindcss @tailwindcss/postcss prettier prettier-plugin-tailwindcss eslint @eslint/js typescript-eslint knip
 ```
 
 - pnpm strict 환경에서 `importHelpers: true` 사용 시 헬퍼 오류(`TS2354`)를 막기 위해 `tslib`를 직접 의존성으로 설치합니다.
+- `clsx`, `tailwind-merge`, `tailwind-variants`, `tw-animate-css`는 `design-system` 레지스트리가 참조하는 스타일 런타임 의존성입니다.
 
 ## 2. TypeScript · Angular Strict · 경로 별칭 설정
 
@@ -30,9 +31,13 @@ pnpm add -D tailwindcss @tailwindcss/postcss prettier prettier-plugin-tailwindcs
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
     "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
     "target": "ES2022",
     "module": "preserve",
+    "moduleResolution": "bundler",
     "paths": {
       "@/*": ["./src/*"]
     }
@@ -58,14 +63,14 @@ pnpm add -D tailwindcss @tailwindcss/postcss prettier prettier-plugin-tailwindcs
 }
 ```
 
-2. [디자인 시스템 받기와 갱신](../../../frontend-uiux/playbooks/packages/index.md) 절차에 따라 `https://dev.goraebap.xyz/r/registry.json`에서 `design-system`과 `ui-angular` 항목을 `src/shared/ui/goraebap/`에 받고, 항목 JSON의 추가 `dependencies`를 설치합니다.
-3. `src/styles.css`에 Tailwind CSS v4와 받은 디자인 시스템 CSS를 연결하고, `src/index.html`의 `<html>`에 `data-ds-theme="app"`을 지정합니다.
+2. [디자인 시스템 받기와 갱신](../../../frontend-uiux/playbooks/packages/index.md) 절차에 따라 `https://dev.goraebap.xyz/r/registry.json`에서 `design-system`과 `ui-angular` 항목을 `src/shared/ui/goraebap/`에 받고, 항목 JSON의 추가 `dependencies`를 확인합니다.
+3. `src/styles.css`에 받은 디자인 시스템 CSS(`base.css`에 `@import "tailwindcss"`와 `@import "tw-animate-css"` 포함)를 먼저 불러온 뒤 `@source`를 선언하고, `src/index.html`의 `<html>`에 `data-ds-theme="app"`을 지정합니다.
 
 ```css
-@import "tailwindcss";
-@source "./shared/ui/goraebap";
 @import "./shared/ui/goraebap/design-system/styles/base.css";
 @import "./shared/ui/goraebap/design-system/styles/theme-app.css";
+
+@source "./shared/ui/goraebap";
 ```
 
 4. `.prettierignore`와 ESLint ignore 목록에 `src/shared/ui/goraebap/`을 등록해 원본 파일이 자동 변경되지 않게 보호합니다.
@@ -137,7 +142,7 @@ export class HomePage {}
 }
 ```
 
-`package.json`에 개발 서버, 프로덕션 빌드, 타입 체크, 린트·포맷 검사 스크립트를 등록합니다. Angular 템플릿 엄격 검사(`strictTemplates`)와 타입 오류를 사전 검출할 수 있도록 `ngc`를 씁니다.
+`package.json`에 개발 서버, 프로덕션 빌드, 타입 체크, 린트·포맷·미사용 코드 검사 스크립트를 등록합니다. Angular 템플릿 엄격 검사(`strictTemplates`)와 타입 오류를 사전 검출할 수 있도록 `ngc`를 씁니다.
 
 ```json
 {
@@ -147,12 +152,13 @@ export class HomePage {}
     "typecheck": "ngc -p tsconfig.app.json --noEmit",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build"
+    "knip": "knip",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm knip && pnpm build"
   }
 }
 ```
 
-- ESLint·Prettier 설정에서 `dist/`, `.angular/`, `src/shared/ui/goraebap/`을 제외합니다.
+- ESLint·Prettier·Knip 설정에서 `dist/`, `.angular/`, `src/shared/ui/goraebap/`을 제외합니다.
 
 ## 6. `fullstack` 스킬 설치와 `AGENTS.md` 연결
 
