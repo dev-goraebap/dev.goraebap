@@ -11,7 +11,7 @@ icon: code
 ## 받기
 
 1. Git status와 staging, 현재 UI와 디자인 기록을 확인합니다. 프로젝트가 이미 가진 디자인 결정이 있으면 받기 전에 사용자에게 묻습니다.
-2. `design-system`과, 프로젝트 AGENTS.md의 goraebap-webapp 블록에 적힌 스택과 같은 이름의 어댑터 하나를 받습니다. 그 스택의 어댑터가 없으면 `design-system`만 받고 레시피를 프로젝트 컴포넌트에 직접 입힙니다.
+2. `design-system`과, 프로젝트 AGENTS.md의 구현 기준 블록에 적힌 스택과 같은 이름의 어댑터 하나를 받습니다. 그 스택의 어댑터가 없으면 `design-system`만 받고 레시피를 프로젝트 컴포넌트에 직접 입힙니다.
 3. 항목 JSON의 `files`를 고르지 않고 모두 `target` 경로에 그대로 씁니다. 받은 파일은 `src/shared/ui/goraebap/` 아래에 모이고, 그 안의 import는 상대 경로라 경로 별칭을 따로 맞추지 않아도 됩니다. 항목의 `dependencies`는 프로젝트의 패키지 도구로 설치합니다. 레지스트리 형식을 읽는 도구가 있으면 그것으로 받아도 됩니다.
 4. 전역 스타일에서 받은 테마 CSS(`design-system/styles/base.css`와 테마 파일 하나)를 불러오고, 스타일 도구가 받은 폴더의 클래스를 찾도록 그 경로를 등록합니다.
 5. 받은 폴더마다 있는 `goraebap-ui.json`(원본 저장소와 커밋)은 지우지 않습니다. 갱신할 때 비교 기준입니다.
