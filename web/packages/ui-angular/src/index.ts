@@ -7,10 +7,17 @@ export {
   GbSeparatorDirective,
   GbSkeletonDirective,
 } from "./display";
-export { GbInputDirective, GbLabelDirective, GbTextareaDirective } from "./field";
+export {
+  GbCheckboxDirective,
+  GbInputDirective,
+  GbLabelDirective,
+  GbTextareaDirective,
+} from "./field";
 export { GbIconComponent, type GbIconName } from "./icon";
 export { GbOtpFieldComponent } from "./otp-field";
 export {
+  GbAlertDialog,
+  GbAlertDialogPopupDirective,
   GbDialog,
   GbDialogCloseDirective,
   GbDialogPopupDirective,
