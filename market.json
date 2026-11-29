@@ -1,7 +1,7 @@
 {
   "name": "dev-goraebap",
   "displayName": "데브 고래밥",
-  "description": "웹 앱 풀스택 구현 기준과 에이전트 워크플로 스킬 마켓플레이스",
+  "description": "경량 SDLC 워크플로와 웹 앱 풀스택 구현 기준을 제공하는 에이전트 스킬 마켓플레이스",
   "owner": {
     "name": "dev-goraebap"
   },
@@ -10,6 +10,13 @@
   "visibility": "public",
   "feedbackRepo": "dev-goraebap/dev.goraebap",
   "plugins": {
+    "workflow": {
+      "tier": "core",
+      "channel": "stable",
+      "category": "Productivity",
+      "invocation": "conditional",
+      "listed": true
+    },
     "fullstack": {
       "tier": "core",
       "channel": "stable",

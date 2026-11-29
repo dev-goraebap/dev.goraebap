@@ -6,7 +6,8 @@
 
 | 플러그인 | 티어 | 포함 스킬 |
 | --- | --- | --- |
-| `fullstack` | `core` | `goraebap-mode`, `frontend-engineering`, `frontend-uiux`, `backend-engineering` |
+| `workflow` | `core` | `goraebap-mode`, `lean-sdlc` (최상위 오케스트레이터 · CLI 없는 경량 SDLC · 대화형 온보딩) |
+| `fullstack` | `core` | `fullstack`, `frontend-engineering`, `frontend-uiux`, `backend-engineering` |
 | `common` | `core` | `feedback` (외부 사용자 피드백 투척 · 규칙 수확) |
 | `market-dev` | `experimental` | `skill-hotfix` (로컬 `sources.json` 기반 worktree 핫픽스) |
 

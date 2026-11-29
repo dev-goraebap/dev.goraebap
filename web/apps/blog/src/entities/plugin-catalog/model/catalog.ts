@@ -379,10 +379,12 @@ function buildPlugins(): PluginEntry[] {
       });
     }
 
-    // Put orchestrator (`goraebap-mode`) first if present, then alphabetical
+    // Put orchestrator (`goraebap-mode`) or plugin-entry skill (`pluginId`) first if present, then alphabetical
     skills.sort((a, b) => {
-      if (a.name === "goraebap-mode") return -1;
-      if (b.name === "goraebap-mode") return 1;
+      const aPrimary = a.name === "goraebap-mode" || a.name === pluginId;
+      const bPrimary = b.name === "goraebap-mode" || b.name === pluginId;
+      if (aPrimary && !bPrimary) return -1;
+      if (!aPrimary && bPrimary) return 1;
       return a.name.localeCompare(b.name);
     });
 

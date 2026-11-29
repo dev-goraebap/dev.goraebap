@@ -1,27 +1,26 @@
 ---
-name: goraebap-mode
-description: "프로젝트 AGENTS.md에 fullstack 기준 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. 프로젝트의 AGENTS.md와 전역 플레이북(모노레포 구성·풀스택 기능 추가·에이전트 문서 구성)을 기준으로 프론트엔드·백엔드·UI/UX 도메인 스킬을 조합해 실행하는 전역 진입점입니다."
+name: fullstack
+description: "프로젝트 AGENTS.md에 fullstack 기준 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. 웹 앱 모노레포 구성과 풀스택 기능 추가를 기준으로 프론트엔드·백엔드·UI/UX 도메인 스킬을 조합해 실행하는 웹 풀스택 진입점입니다."
 ---
 
-# 고래밥 모드 (전역 오케스트레이터)
+# 풀스택 구현 진입점
 
-전역 작업을 분류하고 프로젝트 문서와 도메인 스킬을 조합해 실행하는 최상위 라우터입니다.
+웹 앱 풀스택 작업을 분류하고, 모노레포·풀스택 전역 플레이북과 도메인 스킬(`frontend-uiux`, `frontend-engineering`, `backend-engineering`)을 조합해 실행하는 라우터입니다. 전역 작업 흐름·명세(`docs/specs/`)·결정기록(`docs/adr/`)은 `workflow` 플러그인(`goraebap-mode`, `lean-sdlc`)과 함께 사용할 수 있으며, `fullstack` 단독으로도 동작합니다.
 
 ## 0단계: 프로젝트 지침 먼저 확인
 
-1. 작업 시작 전 현재 저장소 루트의 `AGENTS.md`를 반드시 읽습니다.
-2. `AGENTS.md`의 라우팅 표에서 현재 작업 경로·유형에 해당하는 `docs/` 문서를 먼저 로드합니다.
+1. 작업 시작 전 저장소 루트의 `AGENTS.md`를 먼저 읽습니다.
+2. `AGENTS.md`의 라우팅 표에서 현재 작업 경로·유형에 해당하는 `docs/guides/` 문서를 로드합니다.
 3. 프로젝트 규칙(`AGENTS.md` · `docs/`)이 이 플러그인 기준과 다르면 프로젝트 규칙을 우선합니다.
 
-## 1단계: 전역 요청 분류 (플레이북)
+## 1단계: 풀스택 전역 요청 분류 (플레이북)
 
 | 요청 유형 | 플레이북 |
 | --- | --- |
-| 단일 저장소에서 백엔드와 프론트엔드를 함께 세팅하고, 공통 실행·환경변수·프로젝트 에이전트 문서를 연결하는 전역 절차입니다. | [모노레포 프로젝트 구성](playbooks/monorepo-setup/index.md) |
-| 백엔드 API부터 프론트엔드 상태·라우팅, 화면 UI/UX까지 한 제품 기능을 일관된 순서로 구현하는 전역 절차입니다. | [풀스택 기능 추가](playbooks/fullstack-feature/index.md) |
-| 저장소 고유의 작업 가이드와 규칙을 별도 스킬 동기화 없이 얇은 AGENTS.md 라우터와 docs 폴더로 구성하는 절차입니다. | [프로젝트 에이전트 문서 구성](playbooks/project-agent-docs/index.md) |
+| 단일 저장소에서 백엔드와 프론트엔드를 함께 세팅하고, OpenAPI 계약·공통 실행·CI·에이전트 문서를 연결하는 절차입니다. | [모노레포 프로젝트 구성](playbooks/monorepo-setup/index.md) |
+| 백엔드 API부터 프론트엔드 상태·라우팅, 화면 UI/UX까지 한 제품 기능을 일관된 순서로 구현하는 절차입니다. | [풀스택 기능 추가](playbooks/fullstack-feature/index.md) |
 
-단일 영역 작업이거나 전역 플레이북이 도메인 작업을 위임하면 아래 도메인 스킬 라우터를 이어서 실행합니다.
+단일 영역 작업이거나 풀스택 플레이북이 도메인 작업을 위임하면 아래 도메인 스킬 라우터를 이어서 실행합니다.
 
 ## 2단계: 도메인 스킬 라우터
 
@@ -36,7 +35,6 @@ description: "프로젝트 AGENTS.md에 fullstack 기준 사용이 명시되어 
 ## 공통 레퍼런스 (직접 참조)
 
 - [모노레포 디렉토리 구조](reference/monorepo-structure/index.md): 프론트엔드와 백엔드를 단일 저장소에서 함께 운영할 때의 루트 폴더 배치와 경계 규칙입니다.
-- [프로젝트 AGENTS.md와 docs 규약](reference/project-agent-docs/index.md): 저장소 고유 지침을 얇은 AGENTS.md 라우터와 docs 폴더로 관리하는 형식과 프로젝트 스킬 선택 기준입니다.
 
 ## 품질 점수(`myScore`)에 따른 적용 강도
 

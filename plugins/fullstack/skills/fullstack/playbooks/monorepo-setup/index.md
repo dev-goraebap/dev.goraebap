@@ -69,13 +69,13 @@ wait
 
 2. CI 워크플로는 `server/` 검증(포맷·린트·정적 분석·테스트)과 `web/` 검증(린트·타입 검사·빌드)을 병렬 job으로 구성합니다. OpenAPI 계약을 커밋으로 관리하는 경우, 서버에서 다시 추출한 명세와 커밋된 생성 타입의 차이(`git diff --exit-code`)를 CI에서 함께 검사합니다.
 
-## 6. 프로젝트 에이전트 문서와 `fullstack` 스킬 연결
+## 6. 프로젝트 에이전트 문서와 스킬 연결
 
-1. 루트에 `fullstack` 스킬을 프로젝트 스코프로 설치합니다.
+1. 루트에 필요한 스킬을 프로젝트 스코프로 설치합니다.
    ```bash
    npx skills add dev-goraebap/dev.goraebap
    ```
-2. [프로젝트 에이전트 문서 구성](../project-agent-docs/index.md) 플레이북에 따라 루트 `AGENTS.md`, `CLAUDE.md`(`@AGENTS.md`), `docs/guides/`, `docs/adr/`를 세팅하고 이 저장소의 스택과 예외 규칙을 기록합니다.
+2. 루트 `AGENTS.md`(얇은 라우터), `CLAUDE.md`(`@AGENTS.md` 한 줄), `docs/guides/`를 세팅하고 이 저장소의 스택과 예외 규칙을 기록합니다. `workflow` 플러그인을 함께 쓴다면 `lean-sdlc`의 [경량 SDLC 온보딩](https://dev.goraebap.xyz/marketplace/workflow/lean-sdlc/playbooks/onboarding) 절차로 `docs/specs/`와 `docs/adr/`까지 함께 연결합니다.
 
 ## 7. 동작 확인
 

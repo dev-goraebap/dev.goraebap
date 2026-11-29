@@ -2934,7 +2934,7 @@
       "contentHash": "4305cb534bee1f00",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/goraebap-mode/playbooks/fullstack-feature/index.md": {
+    "plugins/fullstack/skills/fullstack/playbooks/fullstack-feature/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {
@@ -2949,7 +2949,7 @@
       "contentHash": "0fe415ddbd43fbed",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/goraebap-mode/playbooks/monorepo-setup/index.md": {
+    "plugins/fullstack/skills/fullstack/playbooks/monorepo-setup/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2964,22 +2964,7 @@
       "contentHash": "ec0fe39453940077",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/goraebap-mode/playbooks/project-agent-docs/index.md": {
-      "score": 4,
-      "factCheck": "pass",
-      "rubric": {
-        "factualAccuracy": 1,
-        "clarityAndDepth": 0,
-        "consistency": 1,
-        "freshness": 1,
-        "toneAndStructure": 1
-      },
-      "reason": "단계 순서와 진입 파일 규약은 정확하고 중립적이나, 바로 복사해 쓸 수 있는 AGENTS.md 최소 골격과 '프로젝트 규칙 표' 형식이 없어 즉시 재현하기 어렵습니다.",
-      "factIssues": [],
-      "contentHash": "9b4ee9e837a95b5f",
-      "evaluatedAt": "2026-11-28"
-    },
-    "plugins/fullstack/skills/goraebap-mode/reference/monorepo-structure/index.md": {
+    "plugins/fullstack/skills/fullstack/reference/monorepo-structure/index.md": {
       "score": 5,
       "factCheck": "pass",
       "rubric": {
@@ -2994,7 +2979,22 @@
       "contentHash": "3734f050a2cc133b",
       "evaluatedAt": "2026-11-28"
     },
-    "plugins/fullstack/skills/goraebap-mode/reference/project-agent-docs/index.md": {
+    "plugins/workflow/skills/lean-sdlc/playbooks/project-agent-docs/index.md": {
+      "score": 4,
+      "factCheck": "pass",
+      "rubric": {
+        "factualAccuracy": 1,
+        "clarityAndDepth": 0,
+        "consistency": 1,
+        "freshness": 1,
+        "toneAndStructure": 1
+      },
+      "reason": "단계 순서와 진입 파일 규약은 정확하고 중립적이나, 바로 복사해 쓸 수 있는 AGENTS.md 최소 골격과 '프로젝트 규칙 표' 형식이 없어 즉시 재현하기 어렵습니다.",
+      "factIssues": [],
+      "contentHash": "9b4ee9e837a95b5f",
+      "evaluatedAt": "2026-11-28"
+    },
+    "plugins/workflow/skills/lean-sdlc/reference/project-agent-docs/index.md": {
       "score": 4,
       "factCheck": "pass",
       "rubric": {

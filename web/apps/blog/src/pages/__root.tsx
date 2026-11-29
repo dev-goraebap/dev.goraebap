@@ -130,6 +130,23 @@ export const Route = createRootRoute({
     if (/^\/blog\/project-structure\/?$/.test(location.pathname)) {
       throw redirect({ href: "/blog", replace: true });
     }
+    const oldGoraebapMode = location.pathname.match(
+      /^\/marketplace\/fullstack\/goraebap-mode(?:\/(.*))?$/,
+    );
+    if (oldGoraebapMode) {
+      const sub = (oldGoraebapMode[1] ?? "").replace(/\/$/, "");
+      if (sub === "playbooks/project-agent-docs" || sub === "reference/project-agent-docs") {
+        throw redirect({ href: `/marketplace/workflow/lean-sdlc/${sub}`, replace: true });
+      }
+      if (
+        sub === "playbooks/monorepo-setup" ||
+        sub === "playbooks/fullstack-feature" ||
+        sub === "reference/monorepo-structure"
+      ) {
+        throw redirect({ href: `/marketplace/fullstack/fullstack/${sub}`, replace: true });
+      }
+      throw redirect({ href: "/marketplace/workflow/goraebap-mode", replace: true });
+    }
   },
   component: RootLayout,
 });

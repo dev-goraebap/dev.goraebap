@@ -1,12 +1,12 @@
 # dev-goraebap
 
-웹 앱 풀스택 구현 기준과 에이전트 워크플로 플러그인 마켓플레이스(`fullstack`, `common`, `market-dev`) 및 그 스킬북을 사람이 읽는 사이트([dev.goraebap.xyz](https://dev.goraebap.xyz))를 함께 관리하는 저장소입니다.
+웹 앱 풀스택 구현 기준과 에이전트 워크플로 플러그인 마켓플레이스(`workflow`, `fullstack`, `common`, `market-dev`) 및 그 스킬북을 사람이 읽는 사이트([dev.goraebap.xyz](https://dev.goraebap.xyz))를 함께 관리하는 저장소입니다.
 
 ## 설계 방식
 
 - **플러그인 폴더가 단일 원본 (제로-빌드 유니버설)**: 모든 스킬의 유일한 원본은 `plugins/<plugin>/skills/<skill>/SKILL.md`입니다. `dist/` 복제 없이 한 폴더에 Claude Code·Codex·Antigravity 매니페스트 3종이 공존하며, `scripts/market/sync-manifests.mjs`가 매니페스트와 루트 마켓플레이스 파일만 동기화합니다([ADR 0009](docs/adr/0009-plugin-first-zero-build-marketplace.md)).
 - **블로그는 순수 뷰어 (마켓플레이스 · 스킬북)**: `web/apps/blog/`가 `plugins/`를 직접 읽어 `/marketplace` 마켓플레이스·스킬북·통합 용어집(`/glossary`)·검색을 렌더링하고, 사람용 에세이·아티클은 `web/apps/blog/content/blog/`에 둡니다.
-- **명시 호출 전용 · 구현 기준 집중**: 모든 스킬은 의도치 않게 개입하지 않도록 명시 호출 전용으로 설정합니다. 요구사항·명세·리뷰 같은 작업 절차는 외부 하네스에 맡깁니다([ADR 0002](docs/adr/0002-implementation-only.md)).
+- **프로세스(`workflow`)와 구현(`fullstack`)의 분리**: 전역 오케스트레이션(`goraebap-mode`)과 CLI 없는 경량 SDLC(`lean-sdlc`: `docs/specs/` · `docs/adr/` · 대화형 온보딩 · 커밋 루프)는 `workflow` 플러그인이 맡고, 웹 앱 구현 기준은 `fullstack` 플러그인이 독립적으로 맡습니다([ADR 0002](docs/adr/0002-implementation-only.md), [ADR 0010](docs/adr/0010-workflow-plugin-and-lean-sdlc.md)).
 - **디자인 시스템 레지스트리**: 스타일 레시피와 프레임워크별 어댑터(React, Angular)를 [dev.goraebap.xyz/r](https://dev.goraebap.xyz/r/registry.json)에서 제공합니다.
 
 ## 저장소 구성
@@ -14,7 +14,7 @@
 | 경로 | 내용 |
 | --- | --- |
 | `market.json` | 마켓플레이스 메타데이터 · 플러그인 티어(`core`/`experimental`) · 채널 설정 |
-| `plugins/<plugin>/` | 제로-빌드 유니버설 플러그인 원본 (`fullstack`, `common`, `market-dev`) |
+| `plugins/<plugin>/` | 제로-빌드 유니버설 플러그인 원본 (`workflow`, `fullstack`, `common`, `market-dev`) |
 | `scripts/market/` | 공통 마켓 엔진 (`sync-manifests.mjs`, `lint.mjs`, `check-links.mjs`, `sync-local.mjs`) |
 | `.claude-plugin/` · `.agents/plugins/` | Claude Code · Codex 마켓플레이스 매니페스트 (`sync-manifests.mjs` 자동 생성) |
 | `web/apps/blog/` | 지침·마켓플레이스 사이트 `dev.goraebap.xyz` (React)와 블로그 글 `content/blog/` |
@@ -25,10 +25,11 @@
 
 ### 프로젝트 · 팀 스코프 (`npx skills`, 권장)
 
-특정 프로젝트나 팀 저장소에 `fullstack` 기준을 고정해 두면 Claude Code·Codex·Antigravity·Cursor 전 에이전트에서 클론 즉시 동일한 기준으로 자동 동작합니다(`AGENTS.md`에 `fullstack` 사용 명시).
+특정 프로젝트나 팀 저장소에 `workflow` · `fullstack` 기준을 고정해 두면 Claude Code·Codex·Antigravity·Cursor 전 에이전트에서 클론 즉시 동일한 기준으로 자동 동작합니다(`AGENTS.md`에 사용 명시).
 
 ```bash
-npx skills add dev-goraebap/dev.goraebap --skill goraebap-mode frontend-engineering frontend-uiux backend-engineering
+# 경량 SDLC 워크플로 + 풀스택 기준 함께 설치
+npx skills add dev-goraebap/dev.goraebap --skill goraebap-mode lean-sdlc fullstack frontend-engineering frontend-uiux backend-engineering
 npx skills update
 ```
 
@@ -36,6 +37,7 @@ npx skills update
 
 ```bash
 /plugin marketplace add dev-goraebap/dev.goraebap
+/plugin install workflow@dev-goraebap
 /plugin install fullstack@dev-goraebap
 /plugin install common@dev-goraebap
 ```
@@ -44,6 +46,7 @@ npx skills update
 
 ```bash
 codex plugin marketplace add dev-goraebap/dev.goraebap --ref main
+codex plugin add workflow@dev-goraebap
 codex plugin add fullstack@dev-goraebap
 codex plugin add common@dev-goraebap
 ```
@@ -52,7 +55,7 @@ codex plugin add common@dev-goraebap
 
 로컬에서 `node scripts/market/sync-local.mjs`를 실행하거나 `plugins/<plugin>/` 폴더를 `~/.gemini/config/plugins/<plugin>/`에 배치하면 자동으로 로드됩니다.
 
-`fullstack` 스킬은 프로젝트 `AGENTS.md`에 사용이 명시되어 있으면 자동으로 작동하며, `common:feedback`·`market-dev:skill-hotfix` 같은 액션 스킬은 명시 호출로만 실행됩니다.
+`workflow`·`fullstack` 스킬은 프로젝트 `AGENTS.md`에 사용이 명시되어 있으면 자동으로 작동하며, `common:feedback`·`market-dev:skill-hotfix` 같은 액션 스킬은 명시 호출로만 실행됩니다.
 
 ## 로컬 실행과 검사
 

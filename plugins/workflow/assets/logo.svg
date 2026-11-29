@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="wf-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2B2A" />
+      <stop offset="100%" stop-color="#101A1A" />
+    </linearGradient>
+    <linearGradient id="wf-loop" x1="28" y1="30" x2="100" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7EE2C6" />
+      <stop offset="100%" stop-color="#38A89D" />
+    </linearGradient>
+    <linearGradient id="wf-node" x1="36" y1="36" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D58E" />
+      <stop offset="100%" stop-color="#E6A954" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#wf-bg)" />
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" />
+  <!-- Lean SDLC Loop -->
+  <path d="M40 50C40 39 49 32 64 32C79 32 88 39 88 50V56" stroke="url(#wf-loop)" stroke-width="4" stroke-linecap="round" />
+  <path d="M88 78C88 89 79 96 64 96C49 96 40 89 40 78V72" stroke="url(#wf-loop)" stroke-opacity="0.72" stroke-width="4" stroke-linecap="round" />
+  <!-- Flow Arrows -->
+  <path d="M81 51L88 58L95 51" stroke="#7EE2C6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M33 77L40 70L47 77" stroke="#7EE2C6" stroke-opacity="0.85" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Spec / Decision Nodes -->
+  <circle cx="40" cy="52" r="7" fill="url(#wf-node)" />
+  <circle cx="88" cy="76" r="7" fill="#E8FBF5" stroke="#38A89D" stroke-width="2.5" />
+  <path d="M54 64H74" stroke="#E8FBF5" stroke-opacity="0.85" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Goraebap Spark -->
+  <path d="M93.5 23.5C94.7 28.9 96.6 30.8 102 32C96.6 33.2 94.7 35.1 93.5 40.5C92.3 35.1 90.4 33.2 85 32C90.4 30.8 92.3 28.9 93.5 23.5Z" fill="#FFF4D6" />
+</svg>
