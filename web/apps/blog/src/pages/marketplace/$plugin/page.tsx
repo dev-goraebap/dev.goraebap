@@ -13,38 +13,53 @@ function PluginOverviewPage() {
   if (!plugin) return null;
 
   const isCore = plugin.marketMeta.tier === "core";
+  const invocationLabel =
+    plugin.marketMeta.invocation === "explicit"
+      ? "명시 호출 전용"
+      : plugin.marketMeta.invocation === "conditional"
+        ? "AGENTS.md 조건부 자동"
+        : "자동 호출 허용";
 
   return (
     <article className="mx-auto w-full max-w-4xl space-y-10 px-6 py-10 sm:px-8">
-      <header className="border-border/80 space-y-4 border-b pb-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={isCore ? "secondary" : "outline"} className="text-xs">
-            {isCore ? "Core" : "Experimental"}
-          </Badge>
-          <span className="text-muted-foreground font-mono text-xs">
-            v{plugin.manifest.version}
-          </span>
-          <span className="text-muted-foreground font-mono text-xs">
-            · {plugin.marketMeta.invocation === "explicit" ? "명시 호출 전용" : "자동 호출 허용"}
-          </span>
-          <span className="text-muted-foreground font-mono text-xs tabular-nums">
-            · 문서 {plugin.docCount}편 · 진입 ~{plugin.totalSkillTokens.toLocaleString()} 토큰
-          </span>
-        </div>
+      <header className="border-border/80 flex flex-col gap-5 border-b pb-6 sm:flex-row sm:items-start">
+        {plugin.logoUrl && (
+          <img
+            src={plugin.logoUrl}
+            alt={`${plugin.manifest.displayName ?? plugin.id} 로고`}
+            width={64}
+            height={64}
+            className="corner-squircle ring-border/60 size-16 shrink-0 rounded-2xl shadow-xs ring-1"
+          />
+        )}
+        <div className="min-w-0 flex-1 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant={isCore ? "secondary" : "outline"} className="text-xs">
+              {isCore ? "Core" : "Experimental"}
+            </Badge>
+            <span className="text-muted-foreground font-mono text-xs">
+              v{plugin.manifest.version}
+            </span>
+            <span className="text-muted-foreground font-mono text-xs">· {invocationLabel}</span>
+            <span className="text-muted-foreground font-mono text-xs tabular-nums">
+              · 문서 {plugin.docCount}편 · 진입 ~{plugin.totalSkillTokens.toLocaleString()} 토큰
+            </span>
+          </div>
 
-        <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight">
-            {plugin.manifest.displayName ?? plugin.id}
-          </h1>
-          <p className="text-muted-foreground text-base leading-7 break-keep">
-            {plugin.manifest.description}
-          </p>
+          <div className="space-y-1.5">
+            <h1 className="text-3xl font-bold tracking-tight">
+              {plugin.manifest.displayName ?? plugin.id}
+            </h1>
+            <p className="text-muted-foreground text-base leading-7 break-keep">
+              {plugin.manifest.description}
+            </p>
+          </div>
         </div>
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold tracking-tight">설치 방법</h2>
-        <InstallTabs pluginId={plugin.id} />
+        <h2 className="text-lg font-semibold tracking-tight">설치 · 업데이트</h2>
+        <InstallTabs plugin={plugin} />
       </section>
 
       <section className="space-y-4">

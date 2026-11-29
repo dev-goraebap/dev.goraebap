@@ -2,9 +2,9 @@
 
 웹 앱 풀스택 개발 기준을 전역 오케스트레이터(`goraebap-mode`)와 `<도메인>-<영역>` 스킬 3개로 묶은 제로-빌드 유니버설 플러그인입니다. 별도 빌드 산출물 없이 이 폴더 자체가 Claude Code·Codex·Antigravity 3종 에이전트와 [dev.goraebap.xyz](https://dev.goraebap.xyz/marketplace/fullstack) 스킬북의 단일 원본으로 동작합니다.
 
-## 포함 스킬 (명시 호출 전용)
+## 포함 스킬 (조건부 자동 · 프로젝트 스코프 권장)
 
-모든 스킬은 일반 프로젝트에서 의도치 않게 개입하지 않도록 명시 호출 전용으로 설정되어 있습니다. 필요할 때 스킬 이름을 지정해 호출합니다.
+모든 스킬은 프로젝트 `AGENTS.md`에 `fullstack` 기준 사용이 명시되어 있거나 사용자가 직접 호출했을 때 동작합니다. 팀 프로젝트나 특정 저장소에 적용할 때는 `npx skills add dev-goraebap/dev.goraebap`으로 프로젝트 `.agents/skills/`에 설치해 커밋하면 Claude Code·Codex·Antigravity·Cursor에서 동일하게 작동합니다.
 
 | 스킬 | 역할 | 주요 스택 파일 |
 | --- | --- | --- |

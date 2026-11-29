@@ -13,11 +13,22 @@ type TierFilter = "all" | "core" | "experimental";
 
 function PluginCard({ plugin }: { plugin: PluginEntry }) {
   const isCore = plugin.marketMeta.tier === "core";
+  const isConditional = plugin.marketMeta.invocation === "conditional";
+
   return (
-    <section className="border-border bg-card hover:border-foreground/25 flex flex-col justify-between gap-5 rounded-2xl border p-5 shadow-xs transition-colors">
-      <div className="space-y-3.5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="space-y-1">
+    <section className="corner-squircle border-border bg-card hover:border-foreground/25 hover:bg-muted/30 flex flex-col justify-between gap-6 rounded-[26px] border p-5 shadow-xs transition-colors duration-200 sm:p-6">
+      <div className="space-y-4">
+        <div className="flex items-start gap-4">
+          {plugin.logoUrl && (
+            <img
+              src={plugin.logoUrl}
+              alt={`${plugin.manifest.displayName ?? plugin.id} 로고`}
+              width={56}
+              height={56}
+              className="corner-squircle ring-border/60 size-14 shrink-0 rounded-2xl shadow-xs ring-1"
+            />
+          )}
+          <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-foreground text-lg font-semibold tracking-tight">
                 {plugin.manifest.displayName ?? plugin.id}
@@ -25,15 +36,20 @@ function PluginCard({ plugin }: { plugin: PluginEntry }) {
               <Badge variant={isCore ? "secondary" : "outline"} className="text-[0.6875rem]">
                 {isCore ? "Core" : "Experimental"}
               </Badge>
-              <span className="text-muted-foreground font-mono text-xs">
-                v{plugin.manifest.version}
+              <Badge variant="outline" className="text-[0.6875rem]">
+                {isConditional ? "프로젝트 자동" : "명시 호출"}
+              </Badge>
+            </div>
+            <div className="text-muted-foreground flex flex-wrap items-center gap-2 font-mono text-xs">
+              <span>{plugin.id}</span>
+              <span aria-hidden="true">·</span>
+              <span>v{plugin.manifest.version}</span>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">
+                스킬 {plugin.skills.length} · 문서 {plugin.docCount}
               </span>
             </div>
-            <p className="text-muted-foreground font-mono text-xs">{plugin.id}</p>
           </div>
-          <span className="text-muted-foreground shrink-0 font-mono text-xs tabular-nums">
-            스킬 {plugin.skills.length} · 문서 {plugin.docCount}
-          </span>
         </div>
 
         <p className="text-foreground/85 text-sm leading-relaxed break-keep">
@@ -77,31 +93,22 @@ function MarketplacePage() {
   const visible =
     tier === "all" ? PLUGINS : PLUGINS.filter((plugin) => plugin.marketMeta.tier === tier);
 
-  const totalSkills = PLUGINS.reduce((sum, p) => sum + p.skills.length, 0);
-  const totalDocs = PLUGINS.reduce((sum, p) => sum + p.docCount, 0);
-
   return (
     <article className="mx-auto max-w-6xl space-y-10 px-6 py-12">
-      <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-end">
+      <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_31rem] lg:items-start">
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-xs">
-              {MARKET.name}
-            </Badge>
-            <span className="text-muted-foreground font-mono text-xs tabular-nums">
-              플러그인 {PLUGINS.length} · 스킬 {totalSkills} · 문서 {totalDocs}
-            </span>
-          </div>
           <h1 className="text-3xl font-bold tracking-tight break-keep sm:text-4xl">마켓플레이스</h1>
           <p className="text-muted-foreground max-w-2xl text-base leading-7 break-keep">
-            {MARKET.description}. 별도 빌드 복제 없이 저장소의 순수 마크다운 스킬 원본을 Claude
-            Code·Codex·Antigravity에서 그대로 설치하고, 이 화면에서 스킬북으로 읽을 수 있습니다.
+            {MARKET.description}. 팀·프로젝트에는{" "}
+            <code className="bg-muted rounded px-1 py-0.5 font-mono text-[0.85em]">npx skills</code>
+            로 설치해 모든 에이전트에서 같은 기준으로 쓰고, 개인 전역 유틸리티는 플러그인으로 바로
+            설치할 수 있습니다.
           </p>
         </div>
 
-        <div className="border-border bg-card rounded-2xl border p-4 shadow-xs">
+        <div className="corner-squircle border-border bg-card rounded-2xl border p-4 shadow-xs">
           <p className="text-foreground mb-2.5 text-xs font-semibold tracking-tight">
-            빠른 마켓 등록 · 설치
+            빠른 설치 · 업데이트
           </p>
           <InstallTabs />
         </div>
@@ -156,7 +163,7 @@ function MarketplacePage() {
           </Link>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {visible.map((plugin) => (
             <PluginCard key={plugin.id} plugin={plugin} />
           ))}

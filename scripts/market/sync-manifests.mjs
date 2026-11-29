@@ -54,8 +54,8 @@ export async function computeExpectedManifests(repoRoot = REPO_ROOT) {
     };
     expected.set(`${relPluginDir}/.codex-plugin/plugin.json`, jsonString(codexManifest));
 
-    // 3) Codex explicit invocation policy per skill
-    if (marketMeta.invocation !== 'auto') {
+    // 3) Codex explicit invocation policy per skill (explicit 전용 플러그인에만 생성)
+    if (marketMeta.invocation === 'explicit') {
       for (const skillName of skills) {
         expected.set(`${relPluginDir}/skills/${skillName}/agents/openai.yaml`, CODEX_EXPLICIT_YAML);
       }

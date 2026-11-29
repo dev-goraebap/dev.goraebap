@@ -21,9 +21,18 @@
 | `web/packages/` | 디자인 시스템 레시피(`design-system`)와 React·Angular 어댑터(`ui-react`, `ui-angular`) |
 | `docs/guides/` · `docs/adr/` | 저장소 작업 가이드와 되돌리기 어려운 아키텍처 결정 기록(ADR) |
 
-## 플러그인 설치
+## 플러그인 · 스킬 설치
 
-### Claude Code
+### 프로젝트 · 팀 스코프 (`npx skills`, 권장)
+
+특정 프로젝트나 팀 저장소에 `fullstack` 기준을 고정해 두면 Claude Code·Codex·Antigravity·Cursor 전 에이전트에서 클론 즉시 동일한 기준으로 자동 동작합니다(`AGENTS.md`에 `fullstack` 사용 명시).
+
+```bash
+npx skills add dev-goraebap/dev.goraebap --skill goraebap-mode frontend-engineering frontend-uiux backend-engineering
+npx skills update
+```
+
+### Claude Code (전역 플러그인)
 
 ```bash
 /plugin marketplace add dev-goraebap/dev.goraebap
@@ -31,7 +40,7 @@
 /plugin install common@dev-goraebap
 ```
 
-### Codex
+### Codex (전역 플러그인)
 
 ```bash
 codex plugin marketplace add dev-goraebap/dev.goraebap --ref main
@@ -43,7 +52,7 @@ codex plugin add common@dev-goraebap
 
 로컬에서 `node scripts/market/sync-local.mjs`를 실행하거나 `plugins/<plugin>/` 폴더를 `~/.gemini/config/plugins/<plugin>/`에 배치하면 자동으로 로드됩니다.
 
-설치 후 필요에 따라 `/fullstack:goraebap-mode`, `/fullstack:frontend-engineering`, `/fullstack:frontend-uiux`, `/fullstack:backend-engineering`, `/common:feedback`을 명시 호출해 사용합니다.
+`fullstack` 스킬은 프로젝트 `AGENTS.md`에 사용이 명시되어 있으면 자동으로 작동하며, `common:feedback`·`market-dev:skill-hotfix` 같은 액션 스킬은 명시 호출로만 실행됩니다.
 
 ## 로컬 실행과 검사
 

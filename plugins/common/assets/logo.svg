@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cm-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E2620" />
+      <stop offset="100%" stop-color="#191411" />
+    </linearGradient>
+    <linearGradient id="cm-accent" x1="34" y1="34" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7B77D" />
+      <stop offset="100%" stop-color="#E5804B" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#cm-bg)" />
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" />
+  <!-- Signal Bubble -->
+  <path d="M36 44C36 37.3726 41.3726 32 48 32H80C86.6274 32 92 37.3726 92 44V68C92 74.6274 86.6274 80 80 80H58L41 94V80H48C41.3726 80 36 74.6274 36 68V44Z" fill="url(#cm-accent)" fill-opacity="0.2" stroke="url(#cm-accent)" stroke-width="3" stroke-linejoin="round" />
+  <!-- Upward Harvest Signal -->
+  <path d="M64 67V45M64 45L54 55M64 45L74 55" stroke="#FAF4EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Goraebap Spark -->
+  <path d="M93.5 82.5C94.5 87 96 88.5 100.5 89.5C96 90.5 94.5 92 93.5 96.5C92.5 92 91 90.5 86.5 89.5C91 88.5 92.5 87 93.5 82.5Z" fill="#F7B77D" />
+</svg>

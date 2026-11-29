@@ -72,6 +72,7 @@ export type SystemIconName =
   | "loading"
   | "moon"
   | "mobile"
+  | "stars2"
   | "overview"
   | "palette"
   | "reset"
@@ -286,6 +287,15 @@ const SOLAR_ICONS: Record<SystemIconName, (props: SvgProps) => ReactNode> = {
       <path d="M10.5 18h3" opacity={0.55} />
     </SolarSvg>
   ),
+  stars2: (props) => (
+    <SolarSvg {...props}>
+      <path d="M9.5 3.5 11.4 8.6 16.5 10.5 11.4 12.4 9.5 17.5 7.6 12.4 2.5 10.5 7.6 8.6 9.5 3.5Z" />
+      <path
+        d="M17.5 14 18.6 16.9 21.5 18 18.6 19.1 17.5 22 16.4 19.1 13.5 18 16.4 16.9 17.5 14Z"
+        opacity={0.55}
+      />
+    </SolarSvg>
+  ),
   overview: (props) => (
     <SolarSvg {...props}>
       <circle cx="7.5" cy="7.5" r="3" />
@@ -387,6 +397,7 @@ const LUCIDE_ICONS: Record<SystemIconName, (props: SvgProps) => ReactNode> = {
   layouts: (props) => <LayoutGrid aria-hidden="true" {...props} />,
   moon: (props) => <Moon aria-hidden="true" {...props} />,
   mobile: (props) => <Smartphone aria-hidden="true" {...props} />,
+  stars2: (props) => <Sparkles aria-hidden="true" {...props} />,
   overview: (props) => <Grid2x2 aria-hidden="true" {...props} />,
   palette: (props) => <Palette aria-hidden="true" {...props} />,
   reset: (props) => <RotateCcw aria-hidden="true" {...props} />,

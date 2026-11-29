@@ -14,7 +14,7 @@
       "tier": "core",
       "channel": "stable",
       "category": "Development",
-      "invocation": "explicit",
+      "invocation": "conditional",
       "listed": true,
       "enforcePurity": true
     },

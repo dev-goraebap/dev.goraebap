@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="fs-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2436" />
+      <stop offset="100%" stop-color="#111420" />
+    </linearGradient>
+    <linearGradient id="fs-top" x1="34" y1="30" x2="94" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D58E" />
+      <stop offset="100%" stop-color="#E6A954" />
+    </linearGradient>
+    <linearGradient id="fs-mid" x1="34" y1="54" x2="94" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9BC2FF" />
+      <stop offset="100%" stop-color="#5B8DEF" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#fs-bg)" />
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" />
+  <!-- Backend Base Layer -->
+  <path d="M64 98L30 81.5L64 65L98 81.5L64 98Z" fill="#ECEAE4" fill-opacity="0.2" stroke="#ECEAE4" stroke-opacity="0.72" stroke-width="2.4" stroke-linejoin="round" />
+  <!-- Frontend Middle Layer -->
+  <path d="M64 81L30 64.5L64 48L98 64.5L64 81Z" fill="url(#fs-mid)" fill-opacity="0.32" stroke="url(#fs-mid)" stroke-width="2.4" stroke-linejoin="round" />
+  <!-- UI/UX Top Layer -->
+  <path d="M64 64L30 47.5L64 31L98 47.5L64 64Z" fill="url(#fs-top)" stroke="#FFF4D6" stroke-opacity="0.85" stroke-width="1.8" stroke-linejoin="round" />
+  <!-- Goraebap Spark -->
+  <path d="M93.5 23.5C94.7 28.9 96.6 30.8 102 32C96.6 33.2 94.7 35.1 93.5 40.5C92.3 35.1 90.4 33.2 85 32C90.4 30.8 92.3 28.9 93.5 23.5Z" fill="#FFF4D6" />
+</svg>

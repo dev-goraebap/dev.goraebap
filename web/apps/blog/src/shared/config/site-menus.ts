@@ -13,7 +13,7 @@ export const SITE_MENUS: SiteMenu[] = [
   {
     id: "blog",
     label: "블로그",
-    icon: "book",
+    icon: "stars2",
     description: "설계 생각과 프론트·백엔드 아티클 모음",
     to: "/blog",
     match: ["/blog"],

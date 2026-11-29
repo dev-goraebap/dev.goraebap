@@ -284,9 +284,13 @@ export function SkillArticle({
               <span>{invokeCommand}</span>
               <SystemIcon name={copiedCmd ? "check" : "copy"} className="size-3 opacity-75" />
             </button>
-            {skill.explicitOnly && (
+            {skill.invocation === "explicit" ? (
               <Badge variant="outline" className="text-[0.6875rem]">
                 명시 호출 전용
+              </Badge>
+            ) : (
+              <Badge variant="outline" className="text-[0.6875rem]">
+                AGENTS.md 조건부 자동
               </Badge>
             )}
             <span className="text-muted-foreground font-mono text-xs tabular-nums">

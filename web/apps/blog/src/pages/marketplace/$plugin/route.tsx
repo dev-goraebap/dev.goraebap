@@ -40,10 +40,21 @@ function PluginLayout() {
             <span>마켓플레이스</span>
           </Link>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-foreground truncate text-sm font-semibold">
-              {plugin.manifest.displayName ?? plugin.id}
+            <span className="flex min-w-0 items-center gap-2">
+              {plugin.logoUrl && (
+                <img
+                  src={plugin.logoUrl}
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="size-5.5 shrink-0 rounded-md"
+                />
+              )}
+              <span className="text-foreground truncate text-sm font-semibold">
+                {plugin.manifest.displayName ?? plugin.id}
+              </span>
             </span>
-            <span className="text-muted-foreground font-mono text-[0.6875rem]">
+            <span className="text-muted-foreground shrink-0 font-mono text-[0.6875rem]">
               v{plugin.manifest.version}
             </span>
           </div>

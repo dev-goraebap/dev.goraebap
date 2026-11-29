@@ -1,34 +1,44 @@
 import { useState } from "react";
 import { Button } from "@goraebap/ui-react/components/button";
 import { CopyCodeBlock } from "@/shared/ui";
-import { MARKET } from "../model/catalog";
+import { MARKET, PLUGINS, type PluginEntry } from "../model/catalog";
 
-type AgentTab = "claude" | "codex" | "antigravity";
+type InstallTab = "skills-cli" | "claude" | "codex" | "antigravity";
 
-const TABS: { id: AgentTab; label: string }[] = [
+const TABS: { id: InstallTab; label: string }[] = [
+  { id: "skills-cli", label: "프로젝트 스킬 (npx skills)" },
   { id: "claude", label: "Claude Code" },
   { id: "codex", label: "Codex" },
   { id: "antigravity", label: "Antigravity" },
 ];
 
-function snippetFor(tab: AgentTab, pluginId?: string): string {
+function snippetFor(tab: InstallTab, plugin?: PluginEntry): string {
   const repoSlug = MARKET.repository.replace(/^https:\/\/github\.com\//, "");
+  const target = plugin ?? PLUGINS.find((p) => p.id === "fullstack") ?? PLUGINS[0];
+  const pluginId = target?.id ?? "fullstack";
+  const skillNames = target?.skills.map((s) => s.name) ?? [];
+  const isGlobalUtility = target?.marketMeta.invocation === "explicit";
+
+  if (tab === "skills-cli") {
+    const skillFlags = skillNames.length > 0 ? ` --skill ${skillNames.join(" ")}` : "";
+    if (isGlobalUtility) {
+      return `# 전역 유틸리티 설치 (Claude·Codex·Antigravity·Cursor 공통)\nnpx skills add ${repoSlug}${skillFlags} -g\n\n# 최신 버전 업데이트\nnpx skills update`;
+    }
+    return `# 팀·프로젝트 .agents/skills/에 설치 (모든 에이전트 공통)\nnpx skills add ${repoSlug}${skillFlags}\n\n# 최신 기준 업데이트\nnpx skills update`;
+  }
   if (tab === "claude") {
-    return pluginId
-      ? `/plugin marketplace add ${repoSlug}\n/plugin install ${pluginId}@${MARKET.name}`
-      : `/plugin marketplace add ${repoSlug}\n/plugin install fullstack@${MARKET.name}`;
+    return `/plugin marketplace add ${repoSlug}\n/plugin install ${pluginId}@${MARKET.name}`;
   }
   if (tab === "codex") {
-    return pluginId
-      ? `codex plugin marketplace add ${repoSlug} --ref main\ncodex plugin add ${pluginId}@${MARKET.name}`
-      : `codex plugin marketplace add ${repoSlug} --ref main\ncodex plugin add fullstack@${MARKET.name}`;
+    return `codex plugin marketplace add ${repoSlug} --ref main\ncodex plugin add ${pluginId}@${MARKET.name}`;
   }
-  const target = pluginId ?? "fullstack";
-  return `# 저장소 클론 후 로컬 플러그인 동기화 (또는 plugins/${target} 폴더 복사)\nnode scripts/market/sync-local.mjs`;
+  return `# 저장소 클론 후 로컬 플러그인 동기화 (또는 plugins/${pluginId} 폴더 복사)\nnode scripts/market/sync-local.mjs`;
 }
 
-export function InstallTabs({ pluginId }: { pluginId?: string }) {
-  const [tab, setTab] = useState<AgentTab>("claude");
+export function InstallTabs({ plugin }: { plugin?: PluginEntry }) {
+  const defaultTab: InstallTab =
+    plugin?.marketMeta.invocation === "explicit" ? "claude" : "skills-cli";
+  const [tab, setTab] = useState<InstallTab>(defaultTab);
 
   return (
     <div className="space-y-2.5">
@@ -49,7 +59,7 @@ export function InstallTabs({ pluginId }: { pluginId?: string }) {
           </Button>
         ))}
       </div>
-      <CopyCodeBlock code={snippetFor(tab, pluginId)} language="bash" />
+      <CopyCodeBlock code={snippetFor(tab, plugin)} language="bash" />
     </div>
   );
 }

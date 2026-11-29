@@ -84,6 +84,13 @@ for (const plugin of plugins) {
   for (const key of Object.keys(manifest)) {
     assert(ANTIGRAVITY_ALLOWED_FIELDS.has(key), `plugins/${id}/plugin.json에 허용되지 않은 필드: ${key}`);
   }
+  if (manifest.logo) {
+    assert(
+      /\.(svg|png|jpe?g|webp)$/i.test(manifest.logo) && !/^(https?:|\/)/.test(manifest.logo),
+      `plugins/${id}/plugin.json의 logo 경로가 올바르지 않습니다: ${manifest.logo}`,
+    );
+    assert(await exists(path.join(dir, manifest.logo)), `plugins/${id} 로고 파일이 없습니다: ${manifest.logo}`);
+  }
 
   // README.md 검증 (claude plugin validate 요구: 최소 40단어 이상 권장)
   const readmePath = path.join(dir, 'README.md');
@@ -114,7 +121,8 @@ for (const plugin of plugins) {
       warnings.push(`${id}/${skillName} description이 깁니다(~${descTokens}토큰, 150토큰 이내 권장).`);
     }
 
-    if (marketMeta.invocation !== 'auto') {
+    const openaiYamlPath = path.join(skillDir, 'agents', 'openai.yaml');
+    if (marketMeta.invocation === 'explicit') {
       assert.equal(
         meta['disable-model-invocation'],
         true,
@@ -124,10 +132,23 @@ for (const plugin of plugins) {
         meta.description.startsWith(ANTIGRAVITY_EXPLICIT_PREFIX) || meta.description.includes('명시적으로 호출'),
         `Antigravity 명시 호출 안내가 description에 없습니다: ${skillFile}`,
       );
-      const openaiYamlPath = path.join(skillDir, 'agents', 'openai.yaml');
       assert(await exists(openaiYamlPath), `Codex 명시 호출 잠금이 없습니다: ${openaiYamlPath}`);
       const openaiYaml = await fs.readFile(openaiYamlPath, 'utf8');
       assert(openaiYaml.includes('allow_implicit_invocation: false'), `Codex 정책이 잘못됐습니다: ${openaiYamlPath}`);
+    } else if (marketMeta.invocation === 'conditional') {
+      assert.notEqual(
+        meta['disable-model-invocation'],
+        true,
+        `conditional 플러그인에는 disable-model-invocation: true를 두지 않습니다: ${skillFile}`,
+      );
+      assert(
+        meta.description.includes('AGENTS.md') && meta.description.includes('명시적으로 호출'),
+        `conditional 스킬 description에는 AGENTS.md 조건과 명시 호출 안내가 함께 있어야 합니다: ${skillFile}`,
+      );
+      assert(
+        !(await exists(openaiYamlPath)),
+        `conditional 플러그인에는 Codex 명시 호출 잠금(agents/openai.yaml)을 두지 않습니다: ${openaiYamlPath}`,
+      );
     }
 
     // 4) 스킬 내부 모든 .md 파일 순회 검사

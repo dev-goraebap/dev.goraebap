@@ -7,6 +7,7 @@ interface PluginManifest {
   name: string;
   displayName?: string;
   version: string;
+  logo?: string;
   description: string;
   author?: { name: string; url?: string } | string;
   homepage?: string;
@@ -14,11 +15,13 @@ interface PluginManifest {
   suggestedPrompts?: string[];
 }
 
+export type InvocationMode = "explicit" | "conditional" | "auto";
+
 interface PluginMarketMeta {
   tier: "core" | "experimental";
   channel: "stable" | "canary";
   category: string;
-  invocation: "explicit" | "auto";
+  invocation: InvocationMode;
   listed: boolean;
 }
 
@@ -79,7 +82,7 @@ export interface SkillEntry {
   name: string;
   title: string;
   description: string;
-  explicitOnly: boolean;
+  invocation: InvocationMode;
   href: string;
   entryDoc: SkillDoc;
   playbooks: SkillDoc[];
@@ -93,6 +96,7 @@ export interface PluginEntry {
   id: string;
   manifest: PluginManifest;
   marketMeta: PluginMarketMeta;
+  logoUrl?: string;
   href: string;
   readmeModule?: SkillMarkdownModule;
   readmeSource: string;
@@ -136,6 +140,10 @@ const MANIFEST_FILES = import.meta.glob<PluginManifest>("@plugins/*/plugin.json"
   eager: true,
   import: "default",
 });
+const LOGO_FILES = import.meta.glob<string>("@plugins/*/assets/logo.{svg,png,webp,jpg,jpeg}", {
+  eager: true,
+  import: "default",
+});
 const README_MODULES = import.meta.glob<SkillMarkdownModule>("@plugins/*/README.md", {
   eager: true,
 });
@@ -163,7 +171,13 @@ export const MARKET = {
 };
 
 function cleanDescription(desc: string): string {
-  return desc.replace(/^사용자가 명시적으로 호출했을 때만 사용합니다\.\s*/, "").trim();
+  return desc
+    .replace(/^사용자가 명시적으로 호출했을 때만 사용합니다\.\s*/, "")
+    .replace(
+      /^프로젝트 AGENTS\.md에 [^\s]+ 기준 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다\.\s*/,
+      "",
+    )
+    .trim();
 }
 
 function extractHeadingTitle(raw: string, fallback: string): string {
@@ -177,6 +191,12 @@ function buildPlugins(): PluginEntry[] {
   for (const [key, value] of Object.entries(MANIFEST_FILES)) {
     const norm = normalizePluginKey(key);
     if (norm && norm.rest === "plugin.json") manifests.set(norm.pluginId, value);
+  }
+
+  const logos = new Map<string, string>();
+  for (const [key, url] of Object.entries(LOGO_FILES)) {
+    const norm = normalizePluginKey(key);
+    if (norm) logos.set(norm.pluginId, url);
   }
 
   const readmes = new Map<string, { mod: SkillMarkdownModule; raw: string }>();
@@ -222,11 +242,15 @@ function buildPlugins(): PluginEntry[] {
 
   for (const [pluginId, manifest] of manifests) {
     const rawMeta = declaredMeta[pluginId] ?? {};
+    const invocation: InvocationMode =
+      rawMeta.invocation === "conditional" || rawMeta.invocation === "auto"
+        ? rawMeta.invocation
+        : "explicit";
     const marketMeta: PluginMarketMeta = {
       tier: rawMeta.tier === "core" ? "core" : "experimental",
       channel: rawMeta.channel === "stable" ? "stable" : "canary",
       category: rawMeta.category ?? "Productivity",
-      invocation: rawMeta.invocation === "auto" ? "auto" : "explicit",
+      invocation,
       listed: rawMeta.listed !== false,
     };
     if (!marketMeta.listed) continue;
@@ -344,9 +368,7 @@ function buildPlugins(): PluginEntry[] {
         name: skillName,
         title: entryTitle,
         description: entryDesc,
-        explicitOnly: Boolean(
-          entryMeta["disable-model-invocation"] ?? marketMeta.invocation !== "auto",
-        ),
+        invocation: entryMeta["disable-model-invocation"] ? "explicit" : marketMeta.invocation,
         href: entryDoc.href,
         entryDoc,
         playbooks,
@@ -372,6 +394,7 @@ function buildPlugins(): PluginEntry[] {
       id: pluginId,
       manifest,
       marketMeta,
+      logoUrl: logos.get(pluginId),
       href: `/marketplace/${pluginId}`,
       readmeModule: readme?.mod,
       readmeSource: readme?.raw ?? "",
