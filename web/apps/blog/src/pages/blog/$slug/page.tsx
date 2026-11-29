@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { buttonVariants } from "@goraebap/ui-react/components/button";
-import { BLOG_MENU, ContentArticle, menuDocs } from "@/entities/content-doc";
+import { BlogArticle, findBlogPost } from "@/entities/blog-post";
 import { useRegisterMobileToc } from "@/shared/lib/mobile-doc-bar";
 import {
   DominantColorImage,
@@ -9,16 +9,14 @@ import {
   TableOfContents,
   extractHeadingsFromMarkdown,
 } from "@/shared/ui";
-import { skillPageHref } from "@/pages/lib/skill-pages";
 
 export const Route = createFileRoute("/blog/$slug/")({
   component: BlogPostPage,
 });
 
-// Blog 글 한 편: 스택이 없어서 스택 선택기와 스택 주소가 없다.
 function BlogPostPage() {
   const { slug } = Route.useParams();
-  const post = menuDocs(BLOG_MENU).find((doc) => doc.slug === slug);
+  const post = findBlogPost(slug);
   const headings = useMemo(() => extractHeadingsFromMarkdown(post?.source ?? ""), [post?.source]);
   useRegisterMobileToc(headings);
 
@@ -38,12 +36,16 @@ function BlogPostPage() {
 
   return (
     <div className="mx-auto flex max-w-5xl items-start justify-center gap-12 px-6 py-12">
-      <div className="min-w-0 flex-1 max-w-3xl space-y-6">
-        {post.meta.date && (
-          <time dateTime={post.meta.date} className="text-muted-foreground block text-sm">
-            {post.meta.date}
-          </time>
-        )}
+      <div className="max-w-3xl min-w-0 flex-1 space-y-6">
+        <div className="text-muted-foreground flex items-center gap-2 text-sm">
+          <span>{post.categoryLabel}</span>
+          {post.meta.date && (
+            <>
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.meta.date}>{post.meta.date}</time>
+            </>
+          )}
+        </div>
         {post.meta.thumbnail && (
           <DominantColorImage
             src={post.meta.thumbnail}
@@ -53,7 +55,7 @@ function BlogPostPage() {
             className="corner-squircle aspect-[16/9] w-full rounded-[22px]"
           />
         )}
-        <ContentArticle doc={post} stack="" skillHref={skillPageHref} />
+        <BlogArticle post={post} />
       </div>
 
       {headings.length > 0 && (
@@ -61,7 +63,7 @@ function BlogPostPage() {
           aria-label="글 목차"
           className="hidden w-52 shrink-0 xl:sticky xl:top-[calc(3.5rem+2.5rem)] xl:block"
         >
-          <div className="max-h-[calc(100dvh-7rem)] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="max-h-[calc(100dvh-7rem)] [scrollbar-width:none] overflow-y-auto pr-1 [&::-webkit-scrollbar]:hidden">
             <TableOfContents items={headings} />
           </div>
         </aside>

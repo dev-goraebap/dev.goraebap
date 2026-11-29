@@ -13,6 +13,9 @@ import { defineConfig, type PluginOption } from "vite";
 import { renderBrandMarkSvg } from "./src/shared/ui/brand-mark-geometry";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "../../..");
+const PLUGINS_ROOT = path.resolve(REPO_ROOT, "plugins");
+const BLOG_RESOLVE_ANCHOR = path.resolve(__dirname, "src/app/entry.tsx");
 const BRAND_DRAW_CSS_PATH = path.resolve(__dirname, "src/shared/ui/brand-draw.css");
 
 // 정적 부트 스플래시(index.html)에 React BrandMark와 동일한 SVG·그리기 CSS 원본을 주입해 중복을 없앤다.
@@ -23,6 +26,21 @@ const brandSplashPlugin: PluginOption = {
     return html
       .replace("/* <!--brand-draw-css--> */", drawCss)
       .replace("<!--brand-mark-->", renderBrandMarkSvg("splash-logo brand-draw-loop"));
+  },
+};
+
+// web/ 밖의 plugins/ 마크다운이 컴파일될 때 react/jsx-runtime을 blog 앱 기준으로 해석하게 한다(SSR 단일 React 보장).
+const pluginsJsxResolvePlugin: PluginOption = {
+  name: "plugins-jsx-resolve",
+  async resolveId(source, importer, options) {
+    if (
+      importer &&
+      path.resolve(importer).startsWith(PLUGINS_ROOT) &&
+      (source === "react" || source.startsWith("react/"))
+    ) {
+      return this.resolve(source, BLOG_RESOLVE_ANCHOR, { ...options, skipSelf: true });
+    }
+    return null;
   },
 };
 
@@ -48,13 +66,12 @@ const pwaServiceWorkerPlugin: PluginOption = {
 
 const mdxPlugin = mdx({
   mdExtensions: [".md"],
-  // content 밖의 md와 ?raw로 읽는 파일은 글자 그대로 둔다.
-  include: /[\\/]content[\\/].*\.mdx?$/,
+  // content/ 및 plugins/ 안의 마크다운만 컴파일하고, ?raw로 읽는 파일은 글자 그대로 둔다.
+  include: /[\\/](?:content|plugins)[\\/].*\.mdx?$/,
   remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm],
 });
 
-const rawMdxTransform =
-  typeof mdxPlugin.transform === "function" ? mdxPlugin.transform : undefined;
+const rawMdxTransform = typeof mdxPlugin.transform === "function" ? mdxPlugin.transform : undefined;
 
 const contentMdxPlugin = {
   ...mdxPlugin,
@@ -68,8 +85,8 @@ const contentMdxPlugin = {
 export default defineConfig({
   plugins: [
     brandSplashPlugin,
+    pluginsJsxResolvePlugin,
     pwaServiceWorkerPlugin,
-    // 지침 글의 원본(content/). SKILL.md도 같은 방식으로 읽어 사이트에 보인다.
     contentMdxPlugin,
     tanstackRouter({
       target: "react",
@@ -85,24 +102,14 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@plugins": PLUGINS_ROOT,
+      "@repo": REPO_ROOT,
     },
   },
   server: {
     port: 5175,
-    proxy: {
-      "/demos/react": {
-        target: "http://localhost:5176",
-        changeOrigin: true,
-        ws: true,
-      },
-      "/demos/angular": {
-        target: "http://localhost:5177",
-        changeOrigin: true,
-        ws: true,
-      },
-    },
     fs: {
-      allow: [path.resolve(__dirname, "../..")],
+      allow: [REPO_ROOT],
     },
   },
 });

@@ -1,24 +1,8 @@
-import { LAYOUT_DOCS, layoutPage } from "@/entities/layout-doc";
-import {
-  DIATAXIS_SECTION_LABELS,
-  diataxisAllDocs,
-  diataxisDocHref,
-} from "@/entities/diataxis-doc";
-import { blogPosts, docHref, menuDocs, plainText } from "@/entities/content-doc";
+import { BLOG_POSTS, stripMarkdownText } from "@/entities/blog-post";
+import { PLUGINS } from "@/entities/plugin-catalog";
 import { GLOSSARY_ENTRIES, stripGlossaryMarkup } from "@/shared/lib/glossary";
 
-export const DOC_GROUPS = [
-  "Blog",
-  "웹 애플리케이션",
-  "프론트엔드",
-  "백엔드",
-  "디자인 시스템",
-  "파운데이션",
-  "컴포넌트",
-  "레이아웃",
-  "패턴",
-  "용어집",
-] as const;
+export const DOC_GROUPS = ["플러그인", "스킬", "블로그", "용어집"] as const;
 
 export interface DocEntry {
   id: string;
@@ -31,87 +15,61 @@ export interface DocEntry {
 }
 
 const MAX_RESULTS = 40;
-const SUGGESTED_GROUPS: DocEntry["group"][] = ["디자인 시스템", "파운데이션", "패턴"];
-
-const page = (
-  group: DocEntry["group"],
-  title: string,
-  href: string,
-  description: string,
-): DocEntry => ({ id: href, group, title, href, description, keywords: description });
+const SUGGESTED_GROUPS: DocEntry["group"][] = ["플러그인", "블로그"];
 
 const DOC_ENTRIES: DocEntry[] = [
-  ...blogPosts().map((doc) => ({
-    id: `blog:${doc.slug}`,
-    group: "Blog" as const,
-    title: doc.meta.title ?? doc.slug,
-    href: docHref(doc, ""),
-    description: doc.meta.summary ?? "",
-    keywords: plainText(doc.source),
+  {
+    id: "/marketplace",
+    group: "플러그인",
+    title: "마켓플레이스",
+    href: "/marketplace",
+    description: "공개된 모든 에이전트 플러그인과 스킬북 카탈로그",
+    keywords: "플러그인 마켓플레이스 스킬북 설치 claude codex antigravity",
+  },
+  ...PLUGINS.map((plugin) => ({
+    id: `plugin:${plugin.id}`,
+    group: "플러그인" as const,
+    title: `${plugin.manifest.displayName ?? plugin.id} (${plugin.id})`,
+    href: plugin.href,
+    description: plugin.manifest.description,
+    keywords: `${plugin.id} ${plugin.skills.map((s) => s.name).join(" ")} ${plugin.manifest.description}`,
   })),
-  page("디자인 시스템", "개요", "/webapp/design-system/overview", "디자인 시스템의 구조와 쓰임"),
-  ...diataxisAllDocs("webapp").map((doc) => ({
-    id: `webapp:${doc.section}/${doc.slug}`,
-    group: "웹 애플리케이션" as const,
-    title: doc.meta.title ?? doc.slug,
-    href: diataxisDocHref(doc),
-    description: `${DIATAXIS_SECTION_LABELS[doc.section]} · ${doc.meta.summary ?? ""}`,
-    keywords: [doc.source, ...doc.stacks.map((s) => s.source)].map(plainText).join(" "),
-  })),
-  ...diataxisAllDocs("frontend").map((doc) => ({
-    id: `frontend:${doc.section}/${doc.slug}`,
-    group: "프론트엔드" as const,
-    title: doc.meta.title ?? doc.slug,
-    href: diataxisDocHref(doc),
-    description: `${DIATAXIS_SECTION_LABELS[doc.section]} · ${doc.meta.summary ?? ""}`,
-    keywords: [doc.source, ...doc.stacks.map((s) => s.source)].map(plainText).join(" "),
-  })),
-  ...diataxisAllDocs("backend").map((doc) => ({
-    id: `backend:${doc.section}/${doc.slug}`,
-    group: "백엔드" as const,
-    title: doc.meta.title ?? doc.slug,
-    href: diataxisDocHref(doc),
-    description: `${DIATAXIS_SECTION_LABELS[doc.section]} · ${doc.meta.summary ?? ""}`,
-    keywords: [doc.source, ...doc.stacks.map((s) => s.source)].map(plainText).join(" "),
-  })),
-  page("컴포넌트", "컴포넌트 개요", "/webapp/design-system/components", "전체 컴포넌트 목록"),
-  ...menuDocs("design-system/components")
-    .filter((doc) => !doc.isSkill)
-    .map((doc) => ({
-      id: `component:${doc.slug}`,
-      group: "컴포넌트" as const,
-      title: doc.meta.title ?? doc.slug,
-      href: `/webapp/design-system/components/${doc.slug}`,
-      description: doc.meta.summary ?? "",
-      keywords: `${doc.slug} ${doc.meta.group ?? ""} ${plainText(doc.source)}`,
-    })),
-  page("레이아웃", "레이아웃 개요", "/webapp/design-system/layouts", "앱 외곽과 메인 영역 레이아웃"),
-  // 메인 영역 레이아웃은 「페이지 배치」 문서의 절이다. 앱 외곽 레이아웃은 아래 content 문서로 찾는다.
-  ...LAYOUT_DOCS.filter((doc) => doc.level === "content").map((doc) => ({
-    id: `layout:${doc.id}`,
-    group: "레이아웃" as const,
-    title: doc.name,
-    href: layoutPage(doc.id) ?? "/webapp/design-system/layouts",
-    description: doc.summary,
-    keywords: `${doc.id} ${doc.summary}`,
-  })),
-  ...menuDocs("design-system").map((doc) => ({
-    id: `design-system:${doc.slug}`,
-    // 머리말의 묶음(파운데이션·레이아웃·패턴 등)을 따르고, 플레이북·아티클·AI 지침은 디자인 시스템에 둔다.
-    group: ((DOC_GROUPS as readonly string[]).includes(doc.meta.group ?? "")
-      ? doc.meta.group
-      : "디자인 시스템") as DocEntry["group"],
-    title: doc.meta.title ?? doc.slug,
-    href: `/webapp/design-system/${doc.slug}`,
-    description: doc.meta.summary ?? doc.meta.description ?? "",
-    keywords: plainText(doc.source),
-  })),
-  page(
-    "용어집",
-    "통합 용어집",
-    "/glossary",
-    "프론트엔드·백엔드·디자인 시스템 등 문서 전반의 아키텍처·설계 용어 모음",
+  ...PLUGINS.flatMap((plugin) =>
+    plugin.skills.flatMap((skill) =>
+      skill.allDocs.map((doc) => ({
+        id: `skill:${plugin.id}:${skill.name}:${doc.docSlug || "entry"}`,
+        group: "스킬" as const,
+        title:
+          doc.section === "entry" ? `${skill.name} — ${doc.title}` : `${doc.title} (${skill.name})`,
+        href: doc.href,
+        description: doc.summary || `${plugin.id} · ${skill.name}`,
+        keywords: [
+          plugin.id,
+          skill.name,
+          doc.title,
+          doc.summary,
+          stripMarkdownText(doc.source),
+          ...doc.stacks.map((s) => stripMarkdownText(s.source)),
+        ].join(" "),
+      })),
+    ),
   ),
+  ...BLOG_POSTS.map((post) => ({
+    id: `blog:${post.slug}`,
+    group: "블로그" as const,
+    title: post.meta.title ?? post.slug,
+    href: post.href,
+    description: post.meta.summary ?? "",
+    keywords: `${post.categoryLabel} ${stripMarkdownText(post.source)}`,
+  })),
+  {
+    id: "/glossary",
+    group: "용어집",
+    title: "통합 용어집",
+    href: "/glossary",
+    description: "프론트엔드·백엔드·디자인 시스템 등 스킬 전반의 아키텍처·설계 용어 모음",
+    keywords: "용어집 glossary 프론트엔드 백엔드 디자인 시스템",
+  },
   ...GLOSSARY_ENTRIES.map((entry) => ({
     id: `glossary:${entry.domain}:${entry.id}`,
     group: "용어집" as const,

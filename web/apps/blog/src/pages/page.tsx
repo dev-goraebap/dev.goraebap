@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { SystemIcon } from "@goraebap/ui-react/icons";
-import { SITE_SPACES } from "@/shared/config/site-menus";
+import { SITE_MENUS } from "@/shared/config/site-menus";
 import { BrandMark, DesignSettings, LineFieldCanvas, Wordmark } from "@/shared/ui";
 
 export const Route = createFileRoute("/")({
@@ -23,17 +23,17 @@ function WorkshopPage() {
           개발하며 다듬어 온 방식과 도구를 정리해 두는 작업실
         </p>
         <nav
-          aria-label="공간"
+          aria-label="주요 메뉴"
           className="workshop-reveal mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm [animation-delay:240ms]"
         >
-          {SITE_SPACES.map((space) => (
+          {SITE_MENUS.map((menu) => (
             <Link
-              key={space.id}
-              to={space.to}
-              title={space.description}
+              key={menu.id}
+              to={menu.to}
+              title={menu.description}
               className="group decoration-foreground/30 hover:decoration-foreground inline-flex items-center gap-1.5 font-medium underline underline-offset-6 transition-colors"
             >
-              {space.label}
+              {menu.label}
               <SystemIcon
                 name="arrowRight"
                 className="size-3.5 transition-transform group-hover:translate-x-0.5"

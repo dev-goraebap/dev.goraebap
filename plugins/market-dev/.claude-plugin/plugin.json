@@ -1,0 +1,9 @@
+{
+  "name": "market-dev",
+  "version": "0.1.0",
+  "description": "다른 프로젝트에서 작업 중 발견한 플러그인·디자인 시스템 문제를 로컬 마켓 저장소의 독립 worktree에서 안전하게 핫픽스하고 검증·동기화합니다.",
+  "author": {
+    "name": "dev-goraebap"
+  },
+  "skills": "./skills/"
+}

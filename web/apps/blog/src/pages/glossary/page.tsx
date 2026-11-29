@@ -12,15 +12,14 @@ import {
   TableRow,
 } from "@goraebap/ui-react/components/table";
 import { SystemIcon } from "@goraebap/ui-react/icons";
-import { menuDocs } from "@/entities/content-doc";
-import {
-  GLOSSARY_DOMAINS,
-  GLOSSARY_ENTRIES,
-  type GlossaryEntry,
-} from "@/shared/lib/glossary";
+import { findPlugin } from "@/entities/plugin-catalog";
+import { GLOSSARY_DOMAINS, GLOSSARY_ENTRIES, type GlossaryEntry } from "@/shared/lib/glossary";
 
+const uiuxSkill = findPlugin("fullstack")?.skills.find((s) => s.name === "frontend-uiux");
 const COMPONENT_TITLES = new Map(
-  menuDocs("design-system/components").map((doc) => [doc.slug, doc.meta.title ?? doc.slug]),
+  (uiuxSkill?.references ?? [])
+    .filter((doc) => doc.docSlug.startsWith("reference/components/"))
+    .map((doc) => [doc.docSlug.slice("reference/components/".length), doc.title]),
 );
 
 const VALID_DOMAINS = new Set(GLOSSARY_DOMAINS.map((domain) => domain.id));
@@ -82,8 +81,7 @@ function GlossaryPage() {
 
   const activeDomain = GLOSSARY_DOMAINS.find((item) => item.id === domain);
   const availableCategories = activeDomain?.categories ?? [];
-  const activeCategory =
-    category && availableCategories.includes(category) ? category : undefined;
+  const activeCategory = category && availableCategories.includes(category) ? category : undefined;
 
   const filtered = GLOSSARY_ENTRIES.filter(
     (entry) =>
@@ -130,7 +128,8 @@ function GlossaryPage() {
           </span>
         </div>
         <p className="text-muted-foreground max-w-3xl text-base leading-relaxed break-keep sm:text-lg">
-          프론트엔드·백엔드·디자인 시스템 등 문서 전반에서 같은 개념을 같은 이름으로 부르기 위해 한곳에 모아 둔 통합 용어집입니다.
+          프론트엔드·백엔드·디자인 시스템 등 문서 전반에서 같은 개념을 같은 이름으로 부르기 위해
+          한곳에 모아 둔 통합 용어집입니다.
         </p>
       </header>
 
@@ -181,7 +180,7 @@ function GlossaryPage() {
               className="h-7 px-3 text-xs"
             >
               전체
-              <span className="ml-1 opacity-70 tabular-nums">{GLOSSARY_ENTRIES.length}</span>
+              <span className="ml-1 tabular-nums opacity-70">{GLOSSARY_ENTRIES.length}</span>
             </Button>
             {GLOSSARY_DOMAINS.map((item) => (
               <Button
@@ -195,7 +194,7 @@ function GlossaryPage() {
                 className="h-7 px-3 text-xs"
               >
                 {item.label}
-                <span className="ml-1 opacity-70 tabular-nums">{item.count}</span>
+                <span className="ml-1 tabular-nums opacity-70">{item.count}</span>
               </Button>
             ))}
           </div>
@@ -280,7 +279,10 @@ function GlossaryPage() {
                           className="cursor-pointer"
                           title={`${entry.domainLabel} 영역으로 필터`}
                         >
-                          <Badge variant={domainBadgeVariant(entry.domain)} className="text-[0.6875rem]">
+                          <Badge
+                            variant={domainBadgeVariant(entry.domain)}
+                            className="text-[0.6875rem]"
+                          >
                             {entry.domainLabel}
                           </Badge>
                         </button>
@@ -334,8 +336,11 @@ function GlossaryPage() {
                               {entry.components.map((slug) => (
                                 <Link
                                   key={slug}
-                                  to="/webapp/design-system/components/$slug"
-                                  params={{ slug }}
+                                  to="/marketplace/$plugin/$"
+                                  params={{
+                                    plugin: "fullstack",
+                                    _splat: `frontend-uiux/reference/components/${slug}`,
+                                  }}
                                   className="border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground rounded-full border px-2 py-0.5 text-[0.6875rem] font-medium transition-colors"
                                 >
                                   {COMPONENT_TITLES.get(slug) ?? slug}

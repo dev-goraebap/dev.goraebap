@@ -48,24 +48,24 @@ function run(cmd, cmdArgs, cwd = REPO_ROOT) {
 const findings = [];
 const sections = [];
 
-// 1) plugins/fullstack check (순수성 · 링크 · 앵커 · dist 정합성)
-const pluginCheck = run("npm", ["run", "check"], path.join(REPO_ROOT, "plugins/fullstack"));
+// 1) 마켓플레이스 린트 (매니페스트 정합성 · 순수성 · 링크 · 앵커 · 기밀 차단)
+const pluginCheck = run("node", ["scripts/market/lint.mjs", "--skip-cli"], REPO_ROOT);
 if (!pluginCheck.ok) {
   findings.push({
     kind: "plugin-check",
-    title: "fullstack 플러그인 정합성·순수성 검사 실패",
+    title: "플러그인 마켓 정합성·순수성 검사 실패",
     detail: (pluginCheck.stderr || pluginCheck.stdout).slice(0, 1500),
   });
   sections.push(
-    `### 1. 플러그인 정합성 · 중립성 검사 — 실패\n\`\`\`text\n${(pluginCheck.stderr || pluginCheck.stdout).slice(0, 1500)}\n\`\`\``,
+    `### 1. 플러그인 마켓 정합성 · 중립성 검사 — 실패\n\`\`\`text\n${(pluginCheck.stderr || pluginCheck.stdout).slice(0, 1500)}\n\`\`\``,
   );
 } else {
-  sections.push(`### 1. 플러그인 정합성 · 중립성 검사 — 정상\n- ${pluginCheck.stdout.split("\n").pop()}`);
+  sections.push(`### 1. 플러그인 마켓 정합성 · 중립성 검사 — 정상\n- ${pluginCheck.stdout.split("\n").pop()}`);
 }
 
 // 2) 고정 커밋 링크 검사 (온라인)
 if (!skipLinks) {
-  const linksCheck = run("npm", ["run", "check:links"], path.join(REPO_ROOT, "plugins/fullstack"));
+  const linksCheck = run("node", ["scripts/market/check-links.mjs"], REPO_ROOT);
   if (!linksCheck.ok) {
     findings.push({
       kind: "broken-links",

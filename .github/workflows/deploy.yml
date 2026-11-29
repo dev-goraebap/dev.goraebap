@@ -45,15 +45,15 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
 
-      - name: Install & build (blog + React/Angular demos + registry)
+      - name: Install & build (blog + registry)
         if: steps.check.outputs.ready == 'true'
         working-directory: web
         run: |
           pnpm install --frozen-lockfile
           pnpm build
           test -f apps/blog/dist/index.html
-          test -f apps/blog/dist/demos/react/index.html
-          test -f apps/blog/dist/demos/angular/index.html
+          test -f apps/blog/dist/marketplace/index.html
+          test -f apps/blog/dist/marketplace/fullstack/index.html
 
       - name: Upload release to homeserver
         if: steps.check.outputs.ready == 'true'

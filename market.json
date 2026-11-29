@@ -1,0 +1,36 @@
+{
+  "name": "dev-goraebap",
+  "displayName": "데브 고래밥",
+  "description": "웹 앱 풀스택 구현 기준과 에이전트 워크플로 스킬 마켓플레이스",
+  "owner": {
+    "name": "dev-goraebap"
+  },
+  "homepage": "https://dev.goraebap.xyz",
+  "repository": "https://github.com/dev-goraebap/dev.goraebap",
+  "visibility": "public",
+  "feedbackRepo": "dev-goraebap/dev.goraebap",
+  "plugins": {
+    "fullstack": {
+      "tier": "core",
+      "channel": "stable",
+      "category": "Development",
+      "invocation": "explicit",
+      "listed": true,
+      "enforcePurity": true
+    },
+    "common": {
+      "tier": "core",
+      "channel": "stable",
+      "category": "Productivity",
+      "invocation": "explicit",
+      "listed": true
+    },
+    "market-dev": {
+      "tier": "experimental",
+      "channel": "canary",
+      "category": "Development",
+      "invocation": "explicit",
+      "listed": false
+    }
+  }
+}

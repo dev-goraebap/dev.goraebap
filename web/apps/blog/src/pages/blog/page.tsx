@@ -1,100 +1,43 @@
 import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { diataxisDocHref, diataxisSectionDocs } from "@/entities/diataxis-doc";
-import { blogPosts, docHref } from "@/entities/content-doc";
+import { BLOG_POSTS, type BlogCategory } from "@/entities/blog-post";
 import { DominantColorImage, PromoBannerCard } from "@/shared/ui";
 
 export const Route = createFileRoute("/blog/")({
   component: BlogListPage,
 });
 
-type FeedSource = "blog" | "backend" | "frontend";
-
-interface FeedItem {
-  id: string;
-  source: FeedSource;
-  sourceLabel: string;
-  title: string;
-  summary?: string;
-  href: string;
-  date?: string;
-  thumbnail?: string;
-  thumbnailColor?: string;
-}
-
-function buildFeed(): FeedItem[] {
-  const own: FeedItem[] = blogPosts().map((post) => ({
-    id: `blog:${post.slug}`,
-    source: "blog",
-    sourceLabel: "블로그",
-    title: post.meta.title ?? post.slug,
-    summary: post.meta.summary,
-    href: docHref(post, ""),
-    date: post.meta.date,
-    thumbnail: post.meta.thumbnail,
-    thumbnailColor: post.meta.thumbnailColor,
-  }));
-
-  const frontend: FeedItem[] = diataxisSectionDocs("frontend", "articles").map((doc) => ({
-    id: `frontend:${doc.slug}`,
-    source: "frontend",
-    sourceLabel: "프론트엔드 아티클",
-    title: doc.meta.title ?? doc.slug,
-    summary: doc.meta.summary,
-    href: diataxisDocHref(doc),
-    date: doc.meta.date,
-    thumbnail: doc.meta.thumbnail,
-    thumbnailColor: doc.meta.thumbnailColor,
-  }));
-
-  const backend: FeedItem[] = diataxisSectionDocs("backend", "articles").map((doc) => ({
-    id: `backend:${doc.slug}`,
-    source: "backend",
-    sourceLabel: "백엔드 아티클",
-    title: doc.meta.title ?? doc.slug,
-    summary: doc.meta.summary,
-    href: diataxisDocHref(doc),
-    date: doc.meta.date,
-    thumbnail: doc.meta.thumbnail,
-    thumbnailColor: doc.meta.thumbnailColor,
-  }));
-
-  return [...own, ...frontend, ...backend];
-}
-
-const FEED_ITEMS = buildFeed();
-
-const RAW_TAG_FILTERS: { id: FeedSource | null; label: string; count: number }[] = [
-  { id: null, label: "전체", count: FEED_ITEMS.length },
+const RAW_TAG_FILTERS: { id: BlogCategory | null; label: string; count: number }[] = [
+  { id: null, label: "전체", count: BLOG_POSTS.length },
   {
     id: "blog",
     label: "블로그",
-    count: FEED_ITEMS.filter((item) => item.source === "blog").length,
+    count: BLOG_POSTS.filter((item) => item.category === "blog").length,
   },
   {
     id: "frontend",
     label: "프론트엔드",
-    count: FEED_ITEMS.filter((item) => item.source === "frontend").length,
+    count: BLOG_POSTS.filter((item) => item.category === "frontend").length,
   },
   {
     id: "backend",
     label: "백엔드",
-    count: FEED_ITEMS.filter((item) => item.source === "backend").length,
+    count: BLOG_POSTS.filter((item) => item.category === "backend").length,
   },
 ];
 
 const TAG_FILTERS = RAW_TAG_FILTERS.filter((entry) => entry.id === null || entry.count > 0);
 
-const DESIGN_SYSTEM_PROMO = {
-  imageSrc: "/banners/design-system-beta.jpg",
-  imageAlt: "디자인 시스템 Beta 모듈형 UI 블록 일러스트",
+const MARKETPLACE_PROMO = {
+  imageSrc: "/banners/marketplace.jpg",
+  imageAlt: "데브 고래밥 에이전트 플러그인 마켓플레이스 일러스트",
   imageColor: "#F5F1E6",
-  title: "디자인 시스템",
-  badge: "Beta",
+  title: "마켓플레이스",
+  badge: "New",
   description:
-    "React와 Angular에서 같은 스타일 레시피를 쓰는 컴포넌트·레이아웃·화면 패턴을 미리 둘러볼 수 있습니다.",
-  ctaLabel: "디자인 시스템 둘러보기",
-  ctaTo: "/webapp/design-system/overview",
+    "Claude Code·Codex·Antigravity에서 바로 설치해 쓰는 풀스택 구현 기준과 워크플로 스킬북을 둘러보세요.",
+  ctaLabel: "마켓플레이스 둘러보기",
+  ctaTo: "/marketplace",
 } as const;
 
 function TagFilterGroup({
@@ -102,8 +45,8 @@ function TagFilterGroup({
   onChange,
   variant = "inline",
 }: {
-  filter: FeedSource | null;
-  onChange: (next: FeedSource | null) => void;
+  filter: BlogCategory | null;
+  onChange: (next: BlogCategory | null) => void;
   variant?: "inline" | "rail";
 }) {
   return (
@@ -123,7 +66,7 @@ function TagFilterGroup({
             className={`focus-visible:outline-ring inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] ${
               active
                 ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-transparent text-foreground hover:bg-accent"
+                : "border-border text-foreground hover:bg-accent bg-transparent"
             }`}
           >
             <span>{entry.label}</span>
@@ -144,8 +87,8 @@ function TagFilterGroup({
 }
 
 function BlogListPage() {
-  const [filter, setFilter] = useState<FeedSource | null>(null);
-  const items = filter ? FEED_ITEMS.filter((item) => item.source === filter) : FEED_ITEMS;
+  const [filter, setFilter] = useState<BlogCategory | null>(null);
+  const items = filter ? BLOG_POSTS.filter((item) => item.category === filter) : BLOG_POSTS;
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
@@ -163,16 +106,16 @@ function BlogListPage() {
 
           <ul className="divide-border grid grid-cols-1 divide-y sm:grid-cols-2 sm:gap-6 sm:divide-y-0">
             {items.map((item) => (
-              <li key={item.id} className="py-7 first:pt-0 last:pb-0 sm:py-0">
+              <li key={item.slug} className="py-7 first:pt-0 last:pb-0 sm:py-0">
                 <Link
                   to={item.href}
                   className="group corner-squircle sm:border-border sm:hover:border-foreground/20 bg-background sm:hover:bg-muted/65 flex h-full flex-col transition-colors duration-200 sm:rounded-[28px] sm:border sm:p-3.5"
                 >
-                  {item.thumbnail ? (
+                  {item.meta.thumbnail ? (
                     <DominantColorImage
-                      src={item.thumbnail}
-                      alt={item.title}
-                      dominantColor={item.thumbnailColor}
+                      src={item.meta.thumbnail}
+                      alt={item.meta.title ?? item.slug}
+                      dominantColor={item.meta.thumbnailColor}
                       className="corner-squircle aspect-[16/9] w-full rounded-[18px]"
                       imgClassName="group-hover:scale-[1.03]"
                     />
@@ -181,20 +124,20 @@ function BlogListPage() {
                   )}
                   <div className="flex flex-1 flex-col gap-2 pt-4 sm:px-1.5 sm:pb-2">
                     <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
-                      <span>{item.sourceLabel}</span>
-                      {item.date && (
+                      <span>{item.categoryLabel}</span>
+                      {item.meta.date && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <time dateTime={item.date}>{item.date}</time>
+                          <time dateTime={item.meta.date}>{item.meta.date}</time>
                         </>
                       )}
                     </div>
                     <h2 className="text-foreground text-lg leading-snug font-semibold tracking-tight break-keep group-hover:underline group-hover:underline-offset-4">
-                      {item.title}
+                      {item.meta.title ?? item.slug}
                     </h2>
-                    {item.summary && (
+                    {item.meta.summary && (
                       <p className="text-muted-foreground line-clamp-2 text-sm leading-relaxed break-keep">
-                        {item.summary}
+                        {item.meta.summary}
                       </p>
                     )}
                   </div>
@@ -204,7 +147,7 @@ function BlogListPage() {
           </ul>
 
           <div className="xl:hidden">
-            <PromoBannerCard {...DESIGN_SYSTEM_PROMO} />
+            <PromoBannerCard {...MARKETPLACE_PROMO} />
           </div>
         </article>
 
@@ -212,12 +155,12 @@ function BlogListPage() {
           aria-label="블로그 필터와 안내"
           className="hidden w-64 shrink-0 xl:sticky xl:top-[calc(3.5rem+2.5rem)] xl:block"
         >
-          <div className="max-h-[calc(100dvh-7rem)] space-y-7 overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="max-h-[calc(100dvh-7rem)] [scrollbar-width:none] space-y-7 overflow-y-auto pr-1 [&::-webkit-scrollbar]:hidden">
             <section aria-label="태그 필터" className="space-y-3">
               <p className="text-muted-foreground text-xs font-semibold">태그</p>
               <TagFilterGroup filter={filter} onChange={setFilter} variant="rail" />
             </section>
-            <PromoBannerCard {...DESIGN_SYSTEM_PROMO} />
+            <PromoBannerCard {...MARKETPLACE_PROMO} />
           </div>
         </aside>
       </div>

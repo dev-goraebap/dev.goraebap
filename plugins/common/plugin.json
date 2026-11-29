@@ -1,0 +1,19 @@
+{
+  "name": "common",
+  "displayName": "Common",
+  "version": "0.1.0",
+  "description": "데브 고래밥 마켓플레이스 공통 유틸리티 — 작업 흐름을 끊지 않고 지침 마찰 피드백을 접수하거나 프로젝트 규칙을 수확합니다.",
+  "author": {
+    "name": "dev-goraebap"
+  },
+  "homepage": "https://dev.goraebap.xyz/marketplace/common",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dev-goraebap/dev.goraebap"
+  },
+  "suggestedPrompts": [
+    "방금 작업에서 겪은 지침 마찰을 common:feedback으로 제보해 줘",
+    "이 프로젝트 AGENTS.md에서 범용 규칙 후보를 common:feedback harvest로 추려 줘",
+    "디자인 시스템 컴포넌트 개선 아이디어를 익명화해서 이슈로 남겨 줘"
+  ]
+}

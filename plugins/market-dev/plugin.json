@@ -1,0 +1,19 @@
+{
+  "name": "market-dev",
+  "displayName": "Market Dev",
+  "version": "0.1.0",
+  "description": "다른 프로젝트에서 작업 중 발견한 플러그인·디자인 시스템 문제를 로컬 마켓 저장소의 독립 worktree에서 안전하게 핫픽스하고 검증·동기화합니다.",
+  "author": {
+    "name": "dev-goraebap"
+  },
+  "homepage": "https://dev.goraebap.xyz/marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dev-goraebap/dev.goraebap"
+  },
+  "suggestedPrompts": [
+    "방금 겪은 지침 오류를 market-dev:skill-hotfix로 로컬 마켓 저장소에 바로 반영해 줘",
+    "이 프로젝트에서 다듬은 버튼 레시피 개선안을 dev.goraebap worktree에 패치해 줘",
+    "새로 실험 중인 스킬을 로컬 마켓에 추가하고 린트·동기화까지 검증해 줘"
+  ]
+}

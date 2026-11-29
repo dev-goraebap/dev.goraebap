@@ -21,7 +21,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CONTENT_ROOT = path.join(REPO_ROOT, "web", "apps", "blog", "content");
+const CONTENT_ROOTS = [
+  path.join(REPO_ROOT, "web", "apps", "blog", "content"),
+  path.join(REPO_ROOT, "plugins"),
+];
 const AI_SCORES_PATH = path.join(REPO_ROOT, "docs", "quality-scores.json");
 
 const argv = process.argv.slice(2);
@@ -45,12 +48,20 @@ const VALID_FACT_CHECKS = new Set(["pass", "warn", "fail"]);
 const FACT_CAP = { pass: 5, warn: 3, fail: 2 };
 
 function walk(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name === "glossary") continue;
+      if (["glossary", "evals", "agents", ".claude-plugin", ".codex-plugin", "node_modules"].includes(entry.name)) {
+        continue;
+      }
       walk(full, out);
-    } else if (/\.(md|mdx)$/.test(entry.name) && entry.name !== "SKILL.md") {
+    } else if (
+      /\.(md|mdx)$/.test(entry.name) &&
+      entry.name !== "SKILL.md" &&
+      entry.name !== "README.md" &&
+      entry.name !== "glossary.md"
+    ) {
       out.push(full);
     }
   }
@@ -77,12 +88,12 @@ function computeContentHash(meta, body) {
 }
 
 function detectQuadrant(contentRel) {
-  if (contentRel.startsWith("blog/")) return "blog";
+  if (contentRel.includes("/content/blog/") || contentRel.startsWith("blog/")) return "blog";
   if (contentRel.includes("/tutorials/")) return "tutorials";
   if (contentRel.includes("/playbooks/")) return "playbooks";
   if (contentRel.includes("/articles/")) return "articles";
+  if (contentRel.includes("/frontend-uiux/")) return "design-system";
   if (contentRel.includes("/reference/")) return "reference";
-  if (contentRel.startsWith("design-system/")) return "design-system";
   return "other";
 }
 
@@ -120,13 +131,13 @@ function aiPolicyFor(score) {
 }
 
 const aiStore = loadAiScores();
-const allFiles = walk(CONTENT_ROOT).sort();
+const allFiles = CONTENT_ROOTS.flatMap((root) => walk(root)).sort();
 const existingContentPaths = new Set();
 
 const docs = allFiles
   .map((absPath) => {
     const relPath = path.relative(REPO_ROOT, absPath).replace(/\\/g, "/");
-    const contentRel = path.relative(CONTENT_ROOT, absPath).replace(/\\/g, "/");
+    const contentRel = relPath;
     existingContentPaths.add(contentRel);
     return { absPath, relPath, contentRel };
   })

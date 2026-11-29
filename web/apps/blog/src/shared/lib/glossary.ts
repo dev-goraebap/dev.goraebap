@@ -28,11 +28,14 @@ interface ParsedDomainGlossary {
   labelToId: Map<string, string>;
 }
 
-const RAW_GLOSSARY_FILES = import.meta.glob<string>("/content/glossary/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+const RAW_GLOSSARY_FILES = import.meta.glob<string>(
+  "@plugins/fullstack/skills/*/reference/glossary.md",
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  },
+);
 
 const ESCAPE = /[.*+?^${}()|[\]\\]/g;
 
@@ -53,7 +56,8 @@ function parseGlossaryFile(filePath: string, raw: string): ParsedDomainGlossary 
   const { meta, body } = parseFrontmatter(raw);
   const domainId = meta.domain || slug;
   const domainLabel = meta.label || domainId;
-  const order = Number.isFinite(Number(meta.order)) ? Number(meta.order) : 99;
+  const orderRaw = meta.glossaryOrder ?? meta.order;
+  const order = Number.isFinite(Number(orderRaw)) ? Number(orderRaw) : 99;
 
   const categories: string[] = [];
   const entries: GlossaryEntry[] = [];

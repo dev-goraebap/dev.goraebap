@@ -1,23 +1,23 @@
 # dev-goraebap
 
-웹 앱 풀스택 구현 기준 플러그인 **`fullstack`**(`goraebap-mode`, `frontend-engineering`, `frontend-uiux`, `backend-engineering`, `feedback`)과 같은 기준을 사람이 읽는 사이트([dev.goraebap.xyz](https://dev.goraebap.xyz))를 함께 관리하는 저장소입니다.
+웹 앱 풀스택 구현 기준과 에이전트 워크플로 플러그인 마켓플레이스(`fullstack`, `common`, `market-dev`) 및 그 스킬북을 사람이 읽는 사이트([dev.goraebap.xyz](https://dev.goraebap.xyz))를 함께 관리하는 저장소입니다.
 
 ## 설계 방식
 
-- **단일 원본에서 사이트와 플러그인을 함께**: 지침 글의 원본은 `web/apps/blog/content/`입니다. 같은 문서가 사이트 페이지가 되고, `plugins/fullstack/`에서 빌드하면 Claude Code·Codex·Antigravity용 `fullstack` 플러그인과 마켓플레이스 파일이 생성됩니다.
-- **Diátaxis 분면과 공통·스택 분리**: 튜토리얼·플레이북·아티클·레퍼런스·용어집으로 나누고, 특정 프레임워크에 묶이지 않는 공통 기준(`index.md`)과 스택 구현(`react-tanstack`·`angular`·`springboot`)을 파일로 분리합니다.
-- **명시 호출 전용 · 구현 기준 집중**: 모든 스킬은 의도치 않게 개입하지 않도록 명시 호출 전용으로 패키징합니다. 요구사항·명세·리뷰 같은 작업 절차는 외부 하네스에 맡깁니다([ADR 0002](docs/adr/0002-implementation-only.md)).
+- **플러그인 폴더가 단일 원본 (제로-빌드 유니버설)**: 모든 스킬의 유일한 원본은 `plugins/<plugin>/skills/<skill>/SKILL.md`입니다. `dist/` 복제 없이 한 폴더에 Claude Code·Codex·Antigravity 매니페스트 3종이 공존하며, `scripts/market/sync-manifests.mjs`가 매니페스트와 루트 마켓플레이스 파일만 동기화합니다([ADR 0009](docs/adr/0009-plugin-first-zero-build-marketplace.md)).
+- **블로그는 순수 뷰어 (마켓플레이스 · 스킬북)**: `web/apps/blog/`가 `plugins/`를 직접 읽어 `/marketplace` 마켓플레이스·스킬북·통합 용어집(`/glossary`)·검색을 렌더링하고, 사람용 에세이·아티클은 `web/apps/blog/content/blog/`에 둡니다.
+- **명시 호출 전용 · 구현 기준 집중**: 모든 스킬은 의도치 않게 개입하지 않도록 명시 호출 전용으로 설정합니다. 요구사항·명세·리뷰 같은 작업 절차는 외부 하네스에 맡깁니다([ADR 0002](docs/adr/0002-implementation-only.md)).
 - **디자인 시스템 레지스트리**: 스타일 레시피와 프레임워크별 어댑터(React, Angular)를 [dev.goraebap.xyz/r](https://dev.goraebap.xyz/r/registry.json)에서 제공합니다.
 
 ## 저장소 구성
 
 | 경로 | 내용 |
 | --- | --- |
-| `web/apps/blog/` | 지침 사이트 `dev.goraebap.xyz` (React)와 지침 단일 원본 `content/` |
-| `plugins/fullstack/` | `content/`에서 Claude·Codex·Antigravity용 `fullstack` 플러그인 빌드·검사 (`dist/` 커밋) |
-| `.claude-plugin/` · `.agents/plugins/` | Claude Code · Codex 마켓플레이스 매니페스트 |
-| `web/apps/react-tanstack-demo/` | React 어댑터(`ui-react`) 라이브 데모 앱 (블로그 iframe 연동) |
-| `web/apps/angular-demo/` | Angular 어댑터(`ui-angular`) 라이브 데모 앱 (블로그 iframe 연동) |
+| `market.json` | 마켓플레이스 메타데이터 · 플러그인 티어(`core`/`experimental`) · 채널 설정 |
+| `plugins/<plugin>/` | 제로-빌드 유니버설 플러그인 원본 (`fullstack`, `common`, `market-dev`) |
+| `scripts/market/` | 공통 마켓 엔진 (`sync-manifests.mjs`, `lint.mjs`, `check-links.mjs`, `sync-local.mjs`) |
+| `.claude-plugin/` · `.agents/plugins/` | Claude Code · Codex 마켓플레이스 매니페스트 (`sync-manifests.mjs` 자동 생성) |
+| `web/apps/blog/` | 지침·마켓플레이스 사이트 `dev.goraebap.xyz` (React)와 블로그 글 `content/blog/` |
 | `web/packages/` | 디자인 시스템 레시피(`design-system`)와 React·Angular 어댑터(`ui-react`, `ui-angular`) |
 | `docs/guides/` · `docs/adr/` | 저장소 작업 가이드와 되돌리기 어려운 아키텍처 결정 기록(ADR) |
 
@@ -25,38 +25,44 @@
 
 ### Claude Code
 
-저장소 루트의 `.claude-plugin/marketplace.json`을 통해 설치합니다.
-
 ```bash
 /plugin marketplace add dev-goraebap/dev.goraebap
 /plugin install fullstack@dev-goraebap
+/plugin install common@dev-goraebap
 ```
 
 ### Codex
 
-저장소 루트의 `.agents/plugins/marketplace.json`을 통해 `fullstack` 플러그인을 활성화합니다.
+```bash
+codex plugin marketplace add dev-goraebap/dev.goraebap --ref main
+codex plugin add fullstack@dev-goraebap
+codex plugin add common@dev-goraebap
+```
 
 ### Antigravity
 
-`plugins/fullstack/dist/antigravity/plugins/fullstack/` 디렉토리를 `~/.gemini/config/plugins/fullstack/`에 배치하면 자동으로 로드됩니다.
+로컬에서 `node scripts/market/sync-local.mjs`를 실행하거나 `plugins/<plugin>/` 폴더를 `~/.gemini/config/plugins/<plugin>/`에 배치하면 자동으로 로드됩니다.
 
-설치 후 필요에 따라 `/fullstack:goraebap-mode`, `/fullstack:frontend-engineering`, `/fullstack:frontend-uiux`, `/fullstack:backend-engineering`, `/fullstack:feedback`을 명시 호출해 사용합니다.
+설치 후 필요에 따라 `/fullstack:goraebap-mode`, `/fullstack:frontend-engineering`, `/fullstack:frontend-uiux`, `/fullstack:backend-engineering`, `/common:feedback`을 명시 호출해 사용합니다.
 
 ## 로컬 실행과 검사
 
 ```bash
 # 의존성 설치 (최초 1회)
 cd web && pnpm install
-cd ../plugins/fullstack && npm ci
 
 # 로컬 개발 서버 (루트)
-sh dev.sh [all|blog|react-demo|angular-demo]
+sh dev.sh
 
 # 웹 검사 · 빌드 (web/)
-pnpm lint && pnpm typecheck && pnpm build
+pnpm check
 
-# 플러그인 빌드 · 검사 (plugins/fullstack/)
-npm run build && npm run check
+# 마켓 매니페스트 동기화 · 정적 린트 · claude plugin validate (루트)
+node scripts/market/sync-manifests.mjs
+node scripts/market/lint.mjs
+
+# 플러그인 Ablation Eval (Claude CLI)
+claude plugin eval ./plugins/fullstack
 
 # L1 정적 · 보안 · 링크 감사 (루트)
 node scripts/audit-l1.mjs
@@ -65,13 +71,14 @@ node scripts/audit-l1.mjs
 node scripts/quality-audit.mjs --pending=10
 
 # 로컬 3종 에이전트(Claude · Codex · Antigravity) 플러그인 일괄 동기화 (루트)
-node scripts/sync-local-plugins.mjs
+node scripts/market/sync-local.mjs
 ```
 
 ## 자동화 운영 파이프라인 (`.github/workflows/`)
 
-- **`check.yml`**: PR 및 `main` 푸시 시 플러그인·웹 린트·타입·빌드 검증
-- **`deploy.yml`**: `main` 푸시 시 `dev.goraebap.xyz` 통합 빌드 및 홈서버 SSH 자동 배포
+- **`check.yml`**: PR 및 `main` 푸시 시 마켓 린트(`scripts/market/lint.mjs`)와 웹 린트·빌드·타입 검증
+- **`deploy.yml`**: `main` 푸시 시 `dev.goraebap.xyz` 통합 빌드(블로그 + 마켓플레이스 + 레지스트리) 및 홈서버 SSH 자동 배포
+- **`inbox-auto-label.yml`**: 외부 사용자가 `[inbox:*]` 제목 태그로 이슈를 열면 자동으로 `inbox:*` 라벨 부여
 - **`audit-l1.yml`**: 매주 월요일 정적·보안·링크·품질 점검 → 이상 시 `inbox:audit` 이슈 갱신
 - **`audit-quality.yml`**: 매주 토요일(및 수동 실행) Gemini CLI 기반 AI 문서 품질·사실 검증 증분 평가 → `docs/quality-scores.json` PR 생성
 - **`audit-l2.yml`**: 매월 1일 Gemini CLI 기반 공식문서 최신화 감사 → `inbox:upgrade` 이슈 등록

@@ -1,17 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
-    "apps/react-tanstack-demo": {
-      "entry": ["src/main.tsx"],
-      "ignoreDependencies": ["tailwindcss"]
-    },
-    "apps/angular-demo": {
-      "entry": ["src/main.ts"],
-      "ignoreDependencies": ["tailwindcss"]
-    },
     "apps/blog": {
       "entry": [
-        "src/pages/**/{__root,route,page}.tsx",
+        "src/pages/**/{__root,route,page,$}.tsx",
         "src/app/entry-server.tsx",
         "scripts/*.mjs"
       ],

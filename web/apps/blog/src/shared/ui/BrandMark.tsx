@@ -1,8 +1,4 @@
-import {
-  BRAND_MARK_SPARK,
-  BRAND_MARK_STROKES,
-  BRAND_MARK_VIEW_BOX,
-} from "./brand-mark-geometry";
+import { BRAND_MARK_SPARK, BRAND_MARK_STROKES, BRAND_MARK_VIEW_BOX } from "./brand-mark-geometry";
 
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -19,11 +15,7 @@ export function BrandMark({ className }: { className?: string }) {
           d={stroke.d}
         />
       ))}
-      <path
-        fill="currentColor"
-        transform={BRAND_MARK_SPARK.transform}
-        d={BRAND_MARK_SPARK.d}
-      />
+      <path fill="currentColor" transform={BRAND_MARK_SPARK.transform} d={BRAND_MARK_SPARK.d} />
     </svg>
   );
 }

@@ -28,7 +28,10 @@ function RouteNotFound() {
               이전으로
             </Button>
           )}
-          <Link to="/" className={buttonVariants({ variant: canGoBack ? "default" : "outline", size: "sm" })}>
+          <Link
+            to="/"
+            className={buttonVariants({ variant: canGoBack ? "default" : "outline", size: "sm" })}
+          >
             처음으로
           </Link>
         </>

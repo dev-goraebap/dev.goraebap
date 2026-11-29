@@ -7,18 +7,14 @@ permissions:
   contents: read
 jobs:
   plugins:
-    name: Fullstack Plugin Check
+    name: Plugin Marketplace Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-        working-directory: plugins/fullstack
-      # content에서 만든 plugins/fullstack/dist와 마켓플레이스 파일이 최신인지 함께 본다.
-      - run: npm run check
-        working-directory: plugins/fullstack
+      - run: node scripts/market/lint.mjs --skip-cli
 
   web:
     name: Web Check

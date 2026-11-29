@@ -91,24 +91,12 @@ function clearPinnedHeading() {
 }
 
 const TOP_OFFSET = 120;
-const SCROLL_KEYS = new Set([
-  "ArrowUp",
-  "ArrowDown",
-  "PageUp",
-  "PageDown",
-  "Home",
-  "End",
-  " ",
-]);
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 
 export function useActiveHeading(items: readonly TocItem[]): string {
   const itemsKey = items.map((item) => item.id).join("\n");
   const [scrollActiveId, setScrollActiveId] = useState(items[0]?.id ?? "");
-  const pinnedId = useSyncExternalStore(
-    subscribePin,
-    getPinnedSnapshot,
-    getPinnedServerSnapshot,
-  );
+  const pinnedId = useSyncExternalStore(subscribePin, getPinnedSnapshot, getPinnedServerSnapshot);
 
   useEffect(() => {
     if (!itemsKey) return;
@@ -138,8 +126,7 @@ export function useActiveHeading(items: readonly TocItem[]): string {
       const lastRestTop = elements[elements.length - 1].getBoundingClientRect().top - remaining;
       const maxThreshold = Math.max(TOP_OFFSET, lastRestTop + 8);
       const bottomZone = Math.min(maxScroll, Math.max(180, window.innerHeight * 0.45));
-      const progress =
-        bottomZone > 0 && remaining < bottomZone ? 1 - remaining / bottomZone : 0;
+      const progress = bottomZone > 0 && remaining < bottomZone ? 1 - remaining / bottomZone : 0;
       const threshold = TOP_OFFSET + progress * (maxThreshold - TOP_OFFSET);
 
       let current = elements[0].id;

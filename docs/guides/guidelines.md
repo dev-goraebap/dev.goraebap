@@ -1,40 +1,32 @@
-# 지침 글 쓰기와 `fullstack` 플러그인 빌드
+# 플러그인 · 스킬 작성과 마켓 엔진 (`plugins/`, `scripts/market/`)
 
-## 단일 원본 (`web/apps/blog/content/`)
+## 단일 원본 (`plugins/<plugin>/skills/<skill>/`)
 
-지침의 단일 원본은 사이트 `web/apps/blog/content/`입니다. `plugins/fullstack/`에서 빌드하면 Claude Code · Codex · Antigravity용 `fullstack` 플러그인과 루트 마켓플레이스 파일이 생성됩니다.
+모든 스킬의 유일한 원본은 `plugins/<plugin>/skills/<skill>/`입니다([ADR 0009](../adr/0009-plugin-first-zero-build-marketplace.md)). 별도 `dist/` 복사본 없이 이 폴더 자체가 Claude Code·Codex·Antigravity 3종 에이전트와 블로그 스킬북(`/marketplace`)의 원본으로 동작합니다.
 
-| 원본 (`web/apps/blog/content/`) | 빌드되는 스킬 (`fullstack`) | 형식 |
+| 플러그인 | 티어 | 포함 스킬 |
 | --- | --- | --- |
-| `webapp/{playbooks,articles,reference}/` | `goraebap-mode` (전역 오케스트레이터) | Diátaxis 순수 MD (`tutorials/`는 사람 전용으로 제외) |
-| `design-system/` | `frontend-uiux` | MDX + `<Slot>/<Fill>` (`react.mdx` · `angular.mdx`) |
-| `frontend/{playbooks,articles,reference}/` | `frontend-engineering` | Diátaxis 순수 MD (`react-tanstack.md` · `angular.md`) |
-| `backend/{playbooks,articles,reference}/` | `backend-engineering` | Diátaxis 순수 MD (`springboot.md`) |
-| `plugins/fullstack/skills/feedback/` *(플러그인 전용)* | `feedback` | 사이트 메뉴 제외, 피드백 투척·규칙 수확(`harvest`) 유틸리티 |
+| `fullstack` | `core` | `goraebap-mode`, `frontend-engineering`, `frontend-uiux`, `backend-engineering` |
+| `common` | `core` | `feedback` (외부 사용자 피드백 투척 · 규칙 수확) |
+| `market-dev` | `experimental` | `skill-hotfix` (로컬 `sources.json` 기반 worktree 핫픽스) |
 
-- content 기반 4개 스킬은 `SKILL.md`(얇은 라우터)와 같은 레벨에 `playbooks/`, `articles/`, `reference/`를 평탄하게 두고, 말미에 실제 마찰 시에만 `/fullstack:feedback` 기록 여부를 묻는 1줄 안내를 붙입니다.
-- 모든 스킬은 명시 호출 전용으로 패키징합니다(Claude `disable-model-invocation: true`, Codex `agents/openai.yaml`, Antigravity `description` 명시 호출 안내).
-- 특정 회사 제품의 동작·업무 데이터·접속 정보는 넣지 않습니다.
+## 작성 규칙
 
-## MDX 문서 (`content/design-system/`) 규칙
+- **유니버설 매니페스트**: 각 플러그인은 Antigravity 허용 필드만 담은 `plugin.json`과 `README.md`를 둡니다. `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `skills/*/agents/openai.yaml`, 루트 마켓플레이스 파일은 `node scripts/market/sync-manifests.mjs`가 자동 생성합니다.
+- **명시 호출 잠금**: 기본 정책이 `explicit`인 플러그인의 모든 `SKILL.md`는 frontmatter에 `disable-model-invocation: true`와 `description` 앞 문구(`사용자가 명시적으로 호출했을 때만 사용합니다. `)를 포함합니다.
+- **순수 마크다운 원칙**: `plugins/` 안에는 MDX 컴포넌트(`<Slot>`, `<Fill>`, `<Demo>`, `<Story>`, `<Diagram>`)와 블로그 전용 썸네일 메타데이터를 두지 않습니다. 공통 문서(`index.md`)와 스택 파일(`<stack>.md`)을 같은 폴더에 나란히 둡니다.
+- **용어집과 아티클 경계**: 도메인 용어 계약(`reference/glossary.md`)은 각 도메인 스킬에 두고 블로그 `/glossary`가 직접 읽습니다. 사람용 설계 회고 에세이는 `web/apps/blog/content/blog/`에 둡니다.
+- **기밀 금지**: 특정 회사·제품의 업무 데이터·사내 주소·로컬 절대 경로는 넣지 않습니다. 공개 오픈소스 예시는 40자리 고정 커밋 주소를 사용합니다.
 
-- 공통 글(`.mdx`, `index.mdx`)에는 모든 스택에서 참인 문장만 씁니다. 스택 이름은 `npm run check`가 막습니다.
-- 스택마다 다른 부분은 `<Slot name>`으로 두고 스택 파일(`react.mdx` · `angular.mdx`)의 `<Fill name>`이 채웁니다.
-- `<Story>`, `<Diagram>`, `<Demo>`는 스킬 빌드 시 제거되므로 판단 기준은 본문 텍스트에도 남깁니다. `<Callout>`과 `<Term>`은 안의 글자만 남습니다.
-- `group: 플레이북`인 문서는 스킬의 `playbooks/`로, `group: 아티클`인 문서는 `articles/`로, 나머지는 `reference/`로 빌드됩니다.
-- 예시 발췌를 공개 오픈소스에서 가져올 때는 40자리 고정 커밋 주소(`https://github.com/<owner>/<repo>/blob/<40자리 커밋>/...`)를 사용합니다.
+## 동기화 · 린트 · Eval
 
-## 빌드와 검사
-
-`plugins/fullstack/`에서 실행합니다(처음 한 번 `npm ci`).
-
-| 바꾼 것 | 실행 |
+| 작업 | 명령 |
 | --- | --- |
-| `content/` 지침 글 수정 | `npm run build` 후 `plugins/fullstack/dist/`와 루트 마켓플레이스 파일을 함께 커밋 |
-| 플러그인·링크·순수성 검사 | `npm run check` |
-| 예시의 GitHub 고정 커밋 링크 | `npm run check:links` (온라인) |
-
-`plugins/fullstack/dist/`는 직접 고치지 않습니다. `npm run check`가 `content/`에서 다시 만든 결과와 커밋된 `dist/`가 다르면 실패합니다. `content/`를 고쳤으면 `docs/guides/blog.md`에 따라 사이트 빌드도 확인합니다.
+| 매니페스트·루트 마켓플레이스 동기화 | `node scripts/market/sync-manifests.mjs` |
+| 정적 린트 · 순수성 · 링크 · `claude plugin validate` | `node scripts/market/lint.mjs` |
+| 고정 커밋 GitHub 링크 온라인 검사 | `node scripts/market/check-links.mjs` |
+| 로컬 3종 에이전트 동기화 (`sources.json` 지원) | `node scripts/market/sync-local.mjs` (`--local`로 로컬 트리 즉시 반영) |
+| With/Without Ablation Eval | `claude plugin eval ./plugins/fullstack` |
 
 ## 결정 기록
 

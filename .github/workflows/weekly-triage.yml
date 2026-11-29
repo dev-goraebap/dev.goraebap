@@ -74,7 +74,6 @@ jobs:
         if: steps.check_key.outputs.ready == 'true' && steps.inbox.outputs.count != '0'
         run: |
           set -euo pipefail
-          npm ci --prefix plugins/fullstack
           pnpm --dir web install --frozen-lockfile
           git config user.name "dev-goraebap-bot"
           git config user.email "dev-goraebap-bot@users.noreply.github.com"
