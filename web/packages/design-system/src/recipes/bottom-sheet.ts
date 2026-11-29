@@ -1,7 +1,7 @@
 import { tv } from "tailwind-variants";
 
 export const bottomSheetBackdropVariants = tv({
-  base: "fixed inset-0 z-40 bg-foreground/25 opacity-[calc(1-var(--drawer-swipe-progress,0))] backdrop-blur-[2px] transition-opacity duration-300 ease-out data-[swiping]:duration-0 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
+  base: "fixed inset-0 z-40 bg-black/30 dark:bg-black/60 opacity-[calc(1-var(--drawer-swipe-progress,0))] backdrop-blur-[2px] transition-opacity duration-300 ease-out data-[swiping]:duration-0 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
 });
 
 export const bottomSheetViewportVariants = tv({
