@@ -21,7 +21,7 @@ description: "프로젝트 AGENTS.md에 workflow 기준 사용이 명시되어 �
 
 | 주제 | 레퍼런스 |
 | --- | --- |
-| 무엇을 명세로 남길지, `docs/specs/<feature>/` 구조와 작성 규칙 | [기능 명세와 설계 규약](reference/spec-and-design/index.md) |
+| 무엇을 명세로 남길지, Use-Case 3.0 기반 `docs/specs/<feature>/` 구조와 작성 규칙 | [기능 명세와 설계 규약](reference/spec-and-design/index.md) |
 | 언제 ADR을 쓸지, `docs/adr/NNNN-<slug>.md` 형식과 불변 원칙 | [결정기록(ADR) 규약](reference/adr/index.md) |
 | 작업 중 문서 보류, 결정 단위 커밋 묶기, 승인 범위와 완료 보고 | [작업과 커밋 루프](reference/commit-loop/index.md) |
 | 얇은 `AGENTS.md` 라우터 구성과 `docs/` vs 로컬 스킬 선택 기준 | [프로젝트 AGENTS.md와 docs 규약](reference/project-agent-docs/index.md) |

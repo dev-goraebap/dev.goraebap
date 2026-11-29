@@ -9,7 +9,7 @@
 | 스킬 | 역할 |
 | --- | --- |
 | `goraebap-mode` | 최상위 전역 오케스트레이터 — 프로젝트 `AGENTS.md`·`docs/` 확인, 온보딩 유도, 경량 SDLC 루프 실행, 설치된 도메인 플러그인(`fullstack` 등) 동적 라우팅 |
-| `lean-sdlc` | CLI 없는 경량 SDLC — 대화형 온보딩(`AGENTS.md`에 `docs/specs`·`docs/adr` 연결), 살아있는 기능 명세(`docs/specs/`), 불변 결정기록(`docs/adr/`), 결정 단위 커밋 루프, 얇은 `AGENTS.md` 구성 |
+| `lean-sdlc` | CLI 없는 경량 SDLC — 대화형 온보딩(`AGENTS.md`에 `docs/specs`·`docs/adr` 연결), Use-Case 3.0 기반 살아있는 기능 명세(`docs/specs/`), 불변 결정기록(`docs/adr/`), 결정 단위 커밋 루프, 얇은 `AGENTS.md` 구성 |
 
 ## 핵심 원칙
 
