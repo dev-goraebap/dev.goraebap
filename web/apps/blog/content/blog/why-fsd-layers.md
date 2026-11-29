@@ -89,4 +89,8 @@ v2.1에서는 이 지점을 정면으로 손봅니다. 여러 페이지에 걸�
 
 돌아보면 역할별 폴더는 작은 앱에서 여전히 가볍고 빠른 출발점이고, 아토믹 디자인 역시 디자인 시스템이나 순수 UI 컴포넌트를 바라볼 때는 유효한 시선입니다. 다만 제품 기능이 계속 붙는 웹 앱을 관리할 때는, **기능 중심으로 패키지를 묶고 폴더 배치로 의존성을 드러내는 FSD의 기본 원칙**이 지금까지 써 본 기준 가운데 가장 설득력이 높았습니다.
 
-지금 이 사이트에서 정리하는 프론트엔드 구조 역시 공식 FSD v2.1의 레이어 기준을 그대로 바탕으로 삼되, `pages`를 URL 트리와 맞추는 습관만 더해 쓰고 있습니다. 구체적인 레이어 규칙과 React·Angular별 적용 방식은 [디렉토리 구조](/marketplace/fullstack/frontend-engineering/reference/directory-structure)에, 실제 작업 순서는 [화면·슬라이스 추가](/marketplace/fullstack/frontend-engineering/playbooks/new-page-and-slice)에 정리해 두었습니다.
+지금 이 사이트에서 정리하는 프론트엔드 구조 역시 공식 FSD v2.1의 레이어 기준을 그대로 바탕으로 삼되, `pages`를 URL 트리와 맞추는 습관만 더해 쓰고 있습니다. 백엔드에서 이 시선을 어떻게 변주해 기능(컨텍스트) 중심 구조로 옮겼는지는 [백엔드 패키지, 왜 계층 대신 기능으로 나누는가](/blog/type-vs-feature-packaging)에서 이어서 볼 수 있습니다. 구체적인 레이어 규칙과 React·Angular별 적용 방식은 [디렉토리 구조](/marketplace/fullstack/frontend-engineering/reference/directory-structure)에, 실제 작업 순서는 [화면·슬라이스 추가](/marketplace/fullstack/frontend-engineering/playbooks/new-page-and-slice)에 정리해 두었습니다.
+
+## 참고 자료
+
+- [Feature-Sliced Design 공식 문서](https://feature-sliced.design/kr/docs) — FSD v2.1의 레이어, 슬라이스, 공개 API, `@x` 크로스 임포트 규칙의 공식 기준

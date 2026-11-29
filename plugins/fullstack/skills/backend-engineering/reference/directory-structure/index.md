@@ -5,6 +5,10 @@ order: 1
 icon: layouts
 ---
 
+- 설계 배경: [백엔드 패키지, 왜 계층 대신 기능으로 나누는가](https://dev.goraebap.xyz/blog/type-vs-feature-packaging), [모듈러 모놀리스에서 컨텍스트와 내부 계층 나누기](https://dev.goraebap.xyz/blog/context-and-layers)
+- 실행 경계와 흐름: [구성 요소와 실행 흐름](../components-and-flow/index.md)
+- 스택별 구현: [springboot.md](springboot.md)
+
 ## 최상위 분리
 
 소스 루트 아래는 **업무 영역(컨텍스트)**과 **업무와 무관한 기술 기반**으로 1차 분리합니다. 아래의 `shared/`는 기술 기반 폴더의 기본 예시이며, 프로젝트에서 업무 영역과 기술 기반을 구분하는 기준만 일관되게 지킨다면 폴더 이름(`shared`, `common`, `core` 등)은 자유롭게 정할 수 있습니다.
