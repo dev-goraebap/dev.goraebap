@@ -1,4 +1,11 @@
-import { Component, Directive, booleanAttribute, computed, input, signal } from "@angular/core";
+import {
+  Component,
+  Directive,
+  booleanAttribute,
+  computed,
+  input,
+  linkedSignal,
+} from "@angular/core";
 import { cn } from "@goraebap/design-system/cn";
 import { alertVariants, type AlertRecipeProps } from "@goraebap/design-system/recipes/alert";
 import {
@@ -98,11 +105,15 @@ export class GbAvatarComponent {
   readonly name = input("");
   readonly size = input<AvatarRecipeProps["size"]>("default");
   readonly shape = input<AvatarRecipeProps["shape"]>("default");
-  protected readonly failed = signal(false);
+  readonly class = input<string>("");
+  protected readonly failed = linkedSignal({
+    source: this.src,
+    computation: () => false,
+  });
   protected readonly imageClass = avatarImageVariants();
   protected readonly fallbackClass = avatarFallbackVariants();
   protected readonly initial = computed(() => this.name().trim().slice(0, 1).toUpperCase());
   protected readonly classes = computed(() =>
-    avatarVariants({ size: this.size(), shape: this.shape() }),
+    cn(avatarVariants({ size: this.size(), shape: this.shape() }), this.class()),
   );
 }

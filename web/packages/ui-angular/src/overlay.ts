@@ -13,6 +13,10 @@ import {
 } from "@angular/core";
 import { cn } from "@goraebap/design-system/cn";
 import {
+  alertDialogBackdropVariants,
+  alertDialogPopupVariants,
+} from "@goraebap/design-system/recipes/alert-dialog";
+import {
   dialogBackdropVariants,
   dialogCloseButtonVariants,
   dialogPopupVariants,
@@ -49,11 +53,37 @@ export class GbDialog {
   }
 }
 
+// 확인이 필요한 경고 대화상자. 배경 클릭이나 Esc로 실수로 닫히지 않게 disableClose를 기본으로 켠다.
+@Injectable({ providedIn: "root" })
+export class GbAlertDialog {
+  private readonly dialog = inject(Dialog);
+
+  open<R, D, C>(component: ComponentType<C>, config: DialogConfig<D, DialogRef<R, C>> = {}) {
+    return this.dialog.open<R, D, C>(component, {
+      backdropClass: alertDialogBackdropVariants().split(" "),
+      role: "alertdialog",
+      ariaModal: true,
+      disableClose: true,
+      ...config,
+    });
+  }
+}
+
 // 대화상자 내용의 바깥 면
 @Directive({ selector: "[gbDialogPopup]", host: { "[class]": "classes()" } })
 export class GbDialogPopupDirective {
   readonly class = input<string>("");
   protected readonly classes = computed(() => cn(dialogPopupVariants(), this.class()));
+  constructor() {
+    enterTransition(inject(ElementRef).nativeElement);
+  }
+}
+
+// 경고 대화상자 내용의 바깥 면
+@Directive({ selector: "[gbAlertDialogPopup]", host: { "[class]": "classes()" } })
+export class GbAlertDialogPopupDirective {
+  readonly class = input<string>("");
+  protected readonly classes = computed(() => cn(alertDialogPopupVariants(), this.class()));
   constructor() {
     enterTransition(inject(ElementRef).nativeElement);
   }

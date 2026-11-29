@@ -172,16 +172,35 @@ function syncUnlistedSkillsToDir(repoDir, unlistedPlugins, targetRoot) {
   return synced;
 }
 
+function getGitCommonDir(dir) {
+  if (!dir || !fs.existsSync(dir)) return null;
+  try {
+    const raw = execFileSync('git', ['rev-parse', '--git-common-dir'], {
+      cwd: dir,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    const normalized = path.resolve(dir, raw);
+    return isWin ? normalized.toLowerCase() : normalized;
+  } catch {
+    return null;
+  }
+}
+
 const registries = loadRegistries();
 const prevState = readState();
 const nextState = { ...prevState, registries: { ...(prevState.registries ?? {}) } };
 const hasClaude = runCommand(isWin ? 'where' : 'which', ['claude']).ok;
 const hasCodex = runCommand(isWin ? 'where' : 'which', ['codex']).ok;
+const invokedCommonDir = localMode ? getGitCommonDir(REPO_ROOT) : null;
 
 let overallOk = true;
 
 for (const reg of registries) {
-  const repoDir = reg.localPath ? path.resolve(reg.localPath) : REPO_ROOT;
+  const configuredDir = reg.localPath ? path.resolve(reg.localPath) : REPO_ROOT;
+  const sameGitRepo =
+    localMode && invokedCommonDir !== null && getGitCommonDir(configuredDir) === invokedCommonDir;
+  const repoDir = sameGitRepo ? REPO_ROOT : configuredDir;
   if (!fs.existsSync(repoDir)) {
     console.warn(`[SKIP] ${reg.name}: 로컬 경로가 없습니다 (${repoDir})`);
     continue;
@@ -206,7 +225,9 @@ for (const reg of registries) {
   const plugins = listPluginsFromWorktree(repoDir);
   const listedPlugins = plugins.filter(p => marketMeta.plugins?.[p]?.listed !== false);
   const unlistedPlugins = plugins.filter(p => marketMeta.plugins?.[p]?.listed === false);
-  console.log(`\n[${reg.name}] 플러그인 ${plugins.length}개 동기화 (${localMode ? '로컬 작업 트리' : `origin/main ${sha.slice(0, 8)}`}): ${plugins.join(', ')}`);
+  console.log(
+    `\n[${reg.name}] 플러그인 ${plugins.length}개 동기화 (${localMode ? `로컬 작업 트리: ${repoDir}` : `origin/main ${sha.slice(0, 8)}`}): ${plugins.join(', ')}`,
+  );
   const results = [];
 
   // Claude Code (공개 플러그인은 마켓플레이스, 비공개 유틸리티는 ~/.claude/skills)

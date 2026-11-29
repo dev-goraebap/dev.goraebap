@@ -1,5 +1,6 @@
 import { Directive, booleanAttribute, computed, input } from "@angular/core";
 import { cn } from "@goraebap/design-system/cn";
+import { checkboxVariants } from "@goraebap/design-system/recipes/checkbox";
 import { inputVariants, type InputRecipeProps } from "@goraebap/design-system/recipes/input";
 import { textareaVariants } from "@goraebap/design-system/recipes/textarea";
 
@@ -35,6 +36,21 @@ export class GbTextareaDirective {
   protected readonly classes = computed(() =>
     cn(textareaVariants({ invalid: this.invalid() }), this.class()),
   );
+}
+
+// 네이티브 체크박스에 디자인 시스템 레시피를 입힌다.
+@Directive({
+  selector: "input[type=checkbox][gbCheckbox]",
+  host: {
+    "data-slot": "checkbox",
+    "[class]": "classes()",
+    "[attr.aria-invalid]": "invalid() || null",
+  },
+})
+export class GbCheckboxDirective {
+  readonly invalid = input(false, { transform: booleanAttribute });
+  readonly class = input<string>("");
+  protected readonly classes = computed(() => cn(checkboxVariants(), this.class()));
 }
 
 // 칸 이름. 레시피가 따로 없어 디자인 시스템의 글자 토큰만 쓴다.
