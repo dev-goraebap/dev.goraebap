@@ -36,9 +36,10 @@ metadata:
    ```
    - 린트(기밀 패턴·순수성·3계층 단방향·링크·앵커·`claude plugin validate`)가 실패하면 즉시 수정하고 재검증합니다.
 5. **로컬 즉시 반영 (선택)**:
-   - 사용자가 현재 PC에 바로 반영하길 원하면 아래 명령으로 로컬 에이전트 환경에 반영합니다.
+   - 사용자가 현재 PC에 바로 반영하길 원하면 아래 명령으로 worktree 기준으로 즉시 반영합니다.
    ```bash
    node "<worktreeDir>/scripts/market/sync-local.mjs" --local
    ```
+   - Antigravity(`kit` 전체)와 Claude Code·Codex의 로컬 스킬(`internal: true`)은 worktree에서 즉시 반영됩니다. Claude Code·Codex의 공개 플러그인(`kit`)은 원격 `main` 기반이므로 PR 머지 후 `node scripts/market/sync-local.mjs`로 반영합니다.
 6. **요약 보고 및 복귀**:
    - 수정한 파일, 브랜치/worktree 경로, 린트 결과, 다음 액션(커밋·PR 또는 worktree 정리 명령)을 짧게 알리고 원래 프로젝트 작업으로 복귀합니다.

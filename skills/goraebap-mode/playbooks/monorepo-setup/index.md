@@ -7,13 +7,13 @@ icon: workspace
 
 프론트엔드 단독 저장소나 백엔드 단독 저장소는 각 도메인 스킬의 `프로젝트 구성` 플레이북을 바로 실행합니다. 한 제품을 만들기 위해 프론트엔드와 백엔드를 단일 저장소(모노레포)에 함께 둘 때 이 플레이북을 따릅니다.
 
-- 기준 구조: [모노레포 디렉토리 구조](../../../project-agent-docs/references/monorepo-structure/index.md)
+- 기준 구조: [모노레포 디렉토리 구조](../../../agent-context/references/monorepo-structure/index.md)
 - 백엔드 세팅: [백엔드 프로젝트 구성](../backend-setup/index.md)
 - 프론트엔드 세팅: [프론트엔드 프로젝트 구성](../frontend-setup/index.md)
 
 ## 1. 저장소 루트와 공통 골격 초기화
 
-1. [모노레포 디렉토리 구조](../../../project-agent-docs/references/monorepo-structure/index.md)에 맞춰 루트 폴더(`web/`, `server/`, `deploy/`, `docs/`, `scripts/`)를 준비합니다.
+1. [모노레포 디렉토리 구조](../../../agent-context/references/monorepo-structure/index.md)에 맞춰 루트 폴더(`web/`, `server/`, `deploy/`, `docs/`, `scripts/`)를 준비합니다.
 2. 루트 `.gitignore`에 빌드 산출물, 의존성 폴더, 로컬 환경변수(`.env`), 로컬 데이터 디렉토리, 생성된 임시 계약 산출물 중 커밋 제외 대상을 등록합니다.
 3. 루트에 환경변수 키와 설명을 담은 `.env.example`을 두고, 실제 비밀값은 버전 관리에 포함하지 않습니다.
 

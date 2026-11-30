@@ -253,7 +253,7 @@ tasks.named('check') {
 
 ## 7. `fullstack` 스킬 설치와 `AGENTS.md` 연결
 
-백엔드 단독 저장소라면 프로젝트 스코프에 스킬을 설치하고 `workflow` 플러그인의 [프로젝트 에이전트 문서 구성](../project-agent-docs/index.md) 절차에 따라 `AGENTS.md`와 `CLAUDE.md`를 만듭니다.
+백엔드 단독 저장소라면 프로젝트 스코프에 스킬을 설치하고 [에이전트 컨텍스트 구성](../agent-context/index.md) 절차에 따라 `AGENTS.md`와 `CLAUDE.md`를 만듭니다.
 
 ```bash
 npx skills add dev-goraebap/dev.goraebap --skill goraebap-mode lean-sdlc backend-engineering
