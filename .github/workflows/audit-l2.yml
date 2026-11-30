@@ -1,8 +1,6 @@
 name: L2 Monthly Official Docs Audit
 on:
-  schedule:
-    # 매월 1일 09:30 KST (00:30 UTC)
-    - cron: "30 0 1 * *"
+  # 정기 실행은 홈서버 Paseo 스케줄(monthly-docs-audit · Gitea 이슈 연동)로 이관됨. 수동 실행 전용.
   workflow_dispatch:
 
 permissions:

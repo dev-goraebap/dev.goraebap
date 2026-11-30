@@ -1,8 +1,6 @@
 name: L1 Static Audit
 on:
-  schedule:
-    # 매주 월요일 09:00 KST (00:00 UTC)
-    - cron: "0 0 * * 1"
+  # 정기 실행은 홈서버 Paseo 스케줄(weekly-l1-audit · Gitea 이슈 연동)로 이관됨. 수동 실행 전용.
   workflow_dispatch:
 
 permissions:

@@ -1,8 +1,6 @@
 name: Weekly AI Quality & Fact Audit
 on:
-  schedule:
-    # 매주 토요일 10:00 KST (01:00 UTC) — 일요일 주간 트리아지 전날 증분 평가
-    - cron: "0 1 * * 6"
+  # 정기 실행은 홈서버 Paseo 스케줄(weekly-quality-audit · Gitea PR 연동)로 이관됨. 수동 실행 전용.
   workflow_dispatch:
     inputs:
       batch_size:

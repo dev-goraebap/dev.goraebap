@@ -1,11 +1,7 @@
 name: Weekly Inbox Triage & PR Revision
 on:
-  schedule:
-    # 매주 일요일 10:00 KST (01:00 UTC)
-    - cron: "0 1 * * 0"
+  # 정기 실행과 이슈 트래커는 홈서버 Paseo 스케줄(weekly-inbox-triage · Gitea)로 이관됨. 수동 실행 전용.
   workflow_dispatch:
-  issue_comment:
-    types: [created]
 
 concurrency:
   group: weekly-triage-${{ github.event.issue.number || 'batch' }}

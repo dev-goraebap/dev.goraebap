@@ -23,7 +23,7 @@
 | `skills/` 스킬 작성 · 3계층 단방향 · `scripts/market/` 동기화·린트 | `docs/guides/guidelines.md` |
 | Diátaxis 분면(플레이북·아티클·레퍼런스·용어집·품질 점수) 문서 작성 | `docs/guides/diataxis.md` |
 | `web/apps/blog/` 마켓플레이스·스킬북·블로그·검색·프리렌더·빌드·배포 | `docs/guides/blog.md` |
-| 이슈 생성·조회 (`gh`) | `docs/agents/issue-tracker.md` |
+| 이슈 생성·조회 (Gitea `scripts/gitea.mjs`) | `docs/agents/issue-tracker.md` |
 | 이슈 Triage 라벨 | `docs/agents/triage-labels.md` |
 | 용어집(`glossary/index.md`) · ADR(`docs/adr/`) 작성 | `docs/agents/domain.md` |
 
