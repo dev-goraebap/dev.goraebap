@@ -57,7 +57,7 @@ icon: rocket
 
 ## 7. 에이전트 지침(`fullstack`)과 `AGENTS.md` 연결
 
-백엔드 단독 저장소라면(모노레포는 루트에서 한 번만 구성) 프로젝트에 `fullstack` 스킬을 설치하고 `workflow` 플러그인의 [프로젝트 에이전트 문서 구성](../project-agent-docs/index.md) 절차에 따라 `AGENTS.md`와 `CLAUDE.md`를 세팅합니다.
+백엔드 단독 저장소라면(모노레포는 루트에서 한 번만 구성) 프로젝트에 필요한 스킬을 설치하고 [에이전트 컨텍스트 구성](../agent-context/index.md) 절차에 따라 `AGENTS.md`와 `CLAUDE.md`를 세팅합니다.
 
 ## 8. 동작 확인
 

@@ -23,7 +23,7 @@ description: "프로젝트 AGENTS.md에 kit(또는 goraebap-mode) 기준 사용�
 | --- | --- |
 | 저장소에 `docs/specs` · `docs/adr` · 커밋 정책과 도메인 기준을 처음 연결 | [경량 SDLC 온보딩](playbooks/onboarding/index.md) |
 | 제품 기능 추가·변경 시 명세(Use-Case 3.0)·ADR 확인/갱신 및 결정 단위 커밋 루프 | [명세 · 결정기록 · 커밋 루프](playbooks/spec-and-decision/index.md) |
-| 저장소 고유 가이드를 얇은 `AGENTS.md` 라우터와 `docs/`로 구성 | [프로젝트 에이전트 문서 구성](playbooks/project-agent-docs/index.md) |
+| 저장소 고유 가이드·로컬 스킬을 얇은 `AGENTS.md`·`docs/`·`.agents/skills/`로 구성 | [에이전트 컨텍스트 구성](playbooks/agent-context/index.md) |
 
 ### 풀스택 · 모노레포
 
@@ -51,7 +51,7 @@ description: "프로젝트 AGENTS.md에 kit(또는 goraebap-mode) 기준 사용�
 | 기준 스킬 | 맡는 영역 |
 | --- | --- |
 | [lean-sdlc](../lean-sdlc/SKILL.md) | Use-Case 3.0 기능 명세(`docs/specs/`), 결정기록(`docs/adr/`), 결정 단위 커밋 루프 규약 |
-| [project-agent-docs](../project-agent-docs/SKILL.md) | 얇은 `AGENTS.md` 라우터, `docs/` 배치, 프로젝트 로컬 스킬 선택 기준, 모노레포 루트 구조 |
+| [agent-context](../agent-context/SKILL.md) | 얇은 `AGENTS.md` 라우터, `docs/guides/` vs `.agents/skills/` 분리, `npx skills` 심링크, 모노레포 루트 구조 |
 | [frontend-uiux](../frontend-uiux/SKILL.md) | 테마·글자·간격·면 위계·아이콘·레이아웃·화면 패턴·컴포넌트 기준과 UI 용어집 |
 | [frontend-engineering](../frontend-engineering/SKILL.md) | FSD v2.1 구조·실행 흐름·상태·라우팅·렌더링·표준 라이브러리·코드 스타일과 프론트엔드 용어집 |
 | [backend-engineering](../backend-engineering/SKILL.md) | 컨텍스트 모듈 구조·실행 흐름·API·에러·경량 CQRS 데이터 접근·코드 스타일과 백엔드 용어집 |

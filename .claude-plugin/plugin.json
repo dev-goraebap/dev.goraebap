@@ -1,7 +1,7 @@
 {
   "name": "kit",
   "version": "1.0.0",
-  "description": "고래밥 모드(모든 플레이북) · 경량 SDLC · 프로젝트 에이전트 문서 · 풀스택(UI/UX · FE · BE) 기준 · 피드백을 담은 데브 고래밥 단일 스킬 키트",
+  "description": "고래밥 모드(모든 플레이북) · 경량 SDLC · 에이전트 컨텍스트 · 풀스택(UI/UX · FE · BE) 기준 · 피드백을 담은 데브 고래밥 단일 스킬 키트",
   "license": "MIT",
   "author": {
     "name": "dev-goraebap"
@@ -9,7 +9,7 @@
   "skills": [
     "./skills/goraebap-mode",
     "./skills/lean-sdlc",
-    "./skills/project-agent-docs",
+    "./skills/agent-context",
     "./skills/frontend-uiux",
     "./skills/frontend-engineering",
     "./skills/backend-engineering",

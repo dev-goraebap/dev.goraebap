@@ -152,6 +152,17 @@ export const Route = createRootRoute({
     if (/^\/blog\/project-structure\/?$/.test(location.pathname)) {
       throw redirect({ href: "/blog", replace: true });
     }
+    // 구 스킬 이름(/marketplace/project-agent-docs/*)을 /marketplace/agent-context/*로 리다이렉트
+    const oldAgentDocsPath = location.pathname.match(
+      /^\/marketplace\/project-agent-docs(?:\/(.*))?$/,
+    );
+    if (oldAgentDocsPath) {
+      const rest = (oldAgentDocsPath[1] ?? "").replace(/\/$/, "");
+      throw redirect({
+        href: rest ? `/marketplace/agent-context/${rest}` : "/marketplace/agent-context",
+        replace: true,
+      });
+    }
     // 구 멀티 플러그인 주소(/marketplace/(workflow|fullstack|common|kit)/*)를 단일 스킬 중심 경로(/marketplace/<skill>/*)로 리다이렉트
     const oldPluginPath = location.pathname.match(
       /^\/marketplace\/(?:workflow|fullstack|common|kit)(?:\/(.*))?$/,
@@ -171,18 +182,20 @@ export const Route = createRootRoute({
             ? rawSkill === "backend-engineering"
               ? "backend-setup"
               : "frontend-setup"
-            : pb;
+            : pb === "project-agent-docs"
+              ? "agent-context"
+              : pb;
         throw redirect({ href: `/marketplace/goraebap-mode/playbooks/${mappedPb}`, replace: true });
       }
       if (sub === "reference/project-agent-docs" || sub === "references/project-agent-docs") {
         throw redirect({
-          href: "/marketplace/project-agent-docs/references/agents-md-and-docs",
+          href: "/marketplace/agent-context/references/agents-md-and-docs",
           replace: true,
         });
       }
       if (sub === "reference/monorepo-structure" || sub === "references/monorepo-structure") {
         throw redirect({
-          href: "/marketplace/project-agent-docs/references/monorepo-structure",
+          href: "/marketplace/agent-context/references/monorepo-structure",
           replace: true,
         });
       }

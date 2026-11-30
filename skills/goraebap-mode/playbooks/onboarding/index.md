@@ -9,7 +9,7 @@ icon: rocket
 
 - 명세 형식 기준: [기능 명세와 설계 규약](../../../lean-sdlc/references/spec-and-design/index.md)
 - ADR 형식 기준: [결정기록(ADR) 규약](../../../lean-sdlc/references/adr/index.md)
-- 문서 배치 규약: [프로젝트 AGENTS.md와 docs 규약](../../../project-agent-docs/references/agents-md-and-docs/index.md)
+- 컨텍스트 배치 규약: [AGENTS.md · docs · 프로젝트 스킬 규약](../../../agent-context/references/agents-md-and-docs/index.md)
 
 ## 1. 저장소 탐색 (먼저 읽고 추측하지 않기)
 
