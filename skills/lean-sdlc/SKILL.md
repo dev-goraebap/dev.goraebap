@@ -1,11 +1,11 @@
 ---
 name: lean-sdlc
-description: "프로젝트 AGENTS.md에 경량 SDLC(docs/specs · docs/adr) 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. CLI 없이 Use-Case 3.0 기능 명세, 불변 ADR, 결정 단위 커밋 루프 규약을 제공하는 기준 스킬입니다."
+description: "프로젝트 AGENTS.md에 경량 SDLC(docs/specs · docs/adr) 사용이 명시되어 있거나 사용자가 명시적으로 호출했을 때 사용합니다. CLI 없이 Use-Case 3.0 기능 명세, 불변 ADR, 결정 단위 커밋 루프, 플랫폼 무관 이슈 트래커 규약을 제공하는 기준 스킬입니다."
 ---
 
 # 경량 SDLC (Lean SDLC)
 
-별도 CLI나 전용 뷰어 없이 **순수 마크다운과 Git**만으로 "지금 제품이 무엇을 보장하는지(`docs/specs/`)"와 "왜 그렇게 결정했는지(`docs/adr/`)"를 코드와 함께 유지하는 규약입니다. 단계별 실행 절차(대화형 온보딩 · 명세/결정/커밋 루프)는 `goraebap-mode`의 플레이북을 따릅니다.
+별도 CLI나 전용 뷰어 없이 **순수 마크다운과 Git**만으로 "지금 제품이 무엇을 보장하는지(`docs/specs/`)"와 "왜 그렇게 결정했는지(`docs/adr/`)"를 코드와 함께 유지하고, 저장소별 이슈 트래커를 유연하게 연결하는 규약입니다. 단계별 실행 절차(대화형 온보딩 · 명세/결정/커밋 루프)는 `goraebap-mode`의 플레이북을 따릅니다.
 
 ## 레퍼런스 (규칙과 형식)
 
@@ -16,6 +16,7 @@ description: "프로젝트 AGENTS.md에 경량 SDLC(docs/specs · docs/adr) 사�
 | 무엇을 명세로 남길지, Use-Case 3.0 기반 `docs/specs/<feature>/` 구조와 작성 규칙 | [기능 명세와 설계 규약](references/spec-and-design/index.md) |
 | 언제 ADR을 쓸지, `docs/adr/NNNN-<slug>.md` 3조건과 append-only 불변 원칙 | [결정기록(ADR) 규약](references/adr/index.md) |
 | 작업 중 문서 보류, 결정 단위 1커밋, 미커밋 1회 제안과 사실 기반 완료 보고 | [작업과 커밋 루프](references/commit-loop/index.md) |
+| GitHub·Gitea·GitLab·MCP·로컬 마크다운을 `docs/agents/issue-tracker.md`로 연결하는 규약 | [이슈 트래커 규약](references/issue-tracker/index.md) |
 
 ## 핵심 원칙 요약
 

@@ -10,13 +10,15 @@ icon: transition
 - 명세 작성 기준: [기능 명세와 설계 규약](../../../lean-sdlc/references/spec-and-design/index.md)
 - ADR 작성 기준: [결정기록(ADR) 규약](../../../lean-sdlc/references/adr/index.md)
 - 커밋·보고 기준: [작업과 커밋 루프](../../../lean-sdlc/references/commit-loop/index.md)
+- 이슈 트래커 기준: [이슈 트래커 규약](../../../lean-sdlc/references/issue-tracker/index.md)
 
 ## 1. 작업 전 맥락과 기존 결정 확인
 
 1. `git status`와 현재 브랜치를 확인해 진행 중인 변경이나 기존 staging을 보존합니다.
-2. 루트 `AGENTS.md`에서 이 저장소의 명세 경로(기본 `docs/specs/`), ADR 경로(기본 `docs/adr/`), 프로젝트 가이드를 확인합니다.
-3. 수정할 기능의 `docs/specs/<feature>/` 문서와 관련된 `docs/adr/` 파일을 먼저 읽습니다. 파일이 아직 없다면 조용히 넘어갑니다.
-4. 요청이 기존 ADR의 결정과 어긋나면 조용히 덮어쓰지 않고, 어떤 ADR과 충돌하는지와 다시 열 이유를 사용자에게 먼저 드러냅니다.
+2. 루트 `AGENTS.md`에서 이 저장소의 명세 경로(기본 `docs/specs/`), ADR 경로(기본 `docs/adr/`), 프로젝트 가이드와 이슈 트래커 어댑터(`docs/agents/issue-tracker.md`)를 확인합니다.
+3. 작업 요청에 이슈 번호·URL이나 티켓 참조가 포함되어 있다면 `docs/agents/issue-tracker.md`에 적힌 조회 규칙으로 원문과 댓글 맥락을 먼저 읽습니다.
+4. 수정할 기능의 `docs/specs/<feature>/` 문서와 관련된 `docs/adr/` 파일을 먼저 읽습니다. 파일이 아직 없다면 조용히 넘어갑니다.
+5. 요청이 기존 ADR의 결정과 어긋나면 조용히 덮어쓰지 않고, 어떤 ADR과 충돌하는지와 다시 열 이유를 사용자에게 먼저 드러냅니다.
 
 ## 2. 명세 대상 필터링
 
@@ -33,7 +35,7 @@ icon: transition
 
 ## 4. 구현과 문서 동기화
 
-1. 실제 코드 구현은 프로젝트에 설치된 도메인 스킬(예: `fullstack` 플러그인의 `frontend-engineering`·`frontend-uiux`·`backend-engineering`, 또는 타 도메인 스킬)과 프로젝트 `docs/guides/`를 따라 수행합니다.
+1. 실제 코드 구현은 프로젝트에 설치된 도메인 스킬(예: `kit`의 `frontend-engineering`·`frontend-uiux`·`backend-engineering`, 또는 타 도메인 스킬)과 프로젝트 `docs/guides/`를 따라 수행합니다.
 2. 대화 중 빠른 시행착오가 오갈 때마다 문서를 반복 수정하지 않습니다. 구현 방향이 정리된 시점에 `docs/specs/<feature>/`를 **최종 확정된 현재 진실**로 맞추고, 필요한 ADR을 작성합니다.
 3. 기존에 커밋된 ADR 파일은 수정하지 않습니다. 결정이 바뀌면 새 번호의 ADR을 추가합니다.
 

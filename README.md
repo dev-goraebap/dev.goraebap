@@ -84,12 +84,9 @@ node scripts/quality-audit.mjs --pending=10
 node scripts/market/sync-local.mjs
 ```
 
-## 자동화 운영 파이프라인 (`.github/workflows/`)
+## 자동화 운영 파이프라인 (`.github/workflows/` · Gitea)
 
 - **`check.yml`**: PR 및 `main` 푸시 시 마켓 린트(`scripts/market/lint.mjs`)와 웹 린트·빌드·타입 검증
 - **`deploy.yml`**: `main` 푸시 시 `dev.goraebap.xyz` 통합 빌드(블로그 + 마켓플레이스 + 레지스트리) 및 홈서버 SSH 자동 배포
 - **`inbox-auto-label.yml`**: 외부 사용자가 `[inbox:*]` 제목 태그로 이슈를 열면 자동으로 `inbox:*` 라벨 부여
-- **`audit-l1.yml`**: 매주 월요일 정적·보안·링크·품질 점검 → 이상 시 `inbox:audit` 이슈 갱신
-- **`audit-quality.yml`**: 매주 토요일(및 수동 실행) Gemini CLI 기반 AI 문서 품질·사실 검증 증분 평가 → `docs/quality-scores.json` PR 생성
-- **`audit-l2.yml`**: 매월 1일 Gemini CLI 기반 공식문서 최신화 감사 → `inbox:upgrade` 이슈 등록
-- **`weekly-triage.yml`**: 매주 일요일(및 수동 실행) 신뢰된 `inbox:*` 이슈를 주간 묶음 PR 1개로 정리 + 소유자의 `@gemini-cli` PR 댓글 수정 응답
+- **정기 감사 · 트리아지 (홈서버 Paseo + Gitea `goraebap.xyz/studio/dev.goraebap`)**: 주간 L1 감사·문서 품질 평가·트리아지·월간 공식문서 점검은 홈서버 Paseo 스케줄이 `scripts/gitea.mjs`로 Gitea 이슈·Draft PR을 생성해 운영합니다. `.github/workflows/`의 `audit-l1.yml` · `audit-quality.yml` · `audit-l2.yml` · `weekly-triage.yml`은 수동 실행(`workflow_dispatch`) 백업용으로 유지합니다.

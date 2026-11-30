@@ -32,6 +32,7 @@
 - 이 저장소는 `kit` 플러그인(`goraebap-mode`, `lean-sdlc`, `agent-context`) 기준을 따르며, 프로젝트 규칙이 다르면 프로젝트 규칙을 우선합니다.
 - **기능 명세 · 설계**: `docs/specs/<feature>/` (`spec.md`, `design.md`) — Use-Case 3.0 형식(기본 흐름 · 대체 흐름 · 경로별 수용 조건)을 기본으로 쓰며, 제품 동작·제약을 수정하기 전에 관련 명세를 먼저 읽고 완료 시 현재 진실로 맞춥니다.
 - **결정기록(ADR)**: `docs/adr/` (`0012-<slug>.md`부터 이어서 부여) — 되돌리기 어려운 선택이나 기각한 대안을 append-only로 남깁니다. 작업 전 관련 ADR을 확인해 이미 기각한 안을 다시 제안하지 않습니다.
+- **이슈 트래커**: 자체 호스팅 Gitea([goraebap.xyz/studio/dev.goraebap](https://goraebap.xyz/studio/dev.goraebap) · `scripts/gitea.mjs`). 상세 명령과 신뢰 작성자 가드레일은 `docs/agents/issue-tracker.md`, 라벨 어휘는 `docs/agents/triage-labels.md`를 따릅니다.
 - **커밋 · 푸시**: 커밋은 사용자 요청 시에만 수행하며, 작업이 끝났는데 미커밋이면 명세·ADR·코드·테스트를 한 커밋으로 묶을지 1회 제안합니다. 푸시·배포·전역 설치는 별도로 요청받습니다.
 
 ## 실행과 작업 원칙
