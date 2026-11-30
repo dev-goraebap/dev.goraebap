@@ -48,7 +48,7 @@ fi
 
 [ -f "$DIST/index.html" ] || { echo "빌드 결과에 index.html이 없습니다"; exit 1; }
 [ -f "$DIST/marketplace/index.html" ] || { echo "빌드 결과에 marketplace/index.html이 없습니다"; exit 1; }
-[ -f "$DIST/marketplace/fullstack/index.html" ] || { echo "빌드 결과에 marketplace/fullstack/index.html이 없습니다"; exit 1; }
+[ -f "$DIST/marketplace/goraebap-mode/index.html" ] || { echo "빌드 결과에 marketplace/goraebap-mode/index.html이 없습니다"; exit 1; }
 
 echo "올리기: releases/$ID"
 tar -C "$DIST" --exclude='./brand-drafts' --exclude='brand-drafts' -czf - . | remote "set -e; mkdir -p $SITE/releases/$ID; tar -xzf - -C $SITE/releases/$ID;

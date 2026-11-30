@@ -11,6 +11,7 @@ import {
   SKILL_CATEGORIES,
   type SkillEntry,
 } from "@/entities/plugin-catalog";
+import { SkillHierarchyMap } from "@/widgets/skill-map";
 
 export const Route = createFileRoute("/marketplace/")({
   component: MarketplacePage,
@@ -161,28 +162,33 @@ function MarketplacePage() {
         </div>
       </header>
 
+      <SkillHierarchyMap />
+
       <section className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div role="group" aria-label="스킬 카테고리 필터" className="flex flex-wrap gap-1.5">
-            {["전체", ...SKILL_CATEGORIES].map((cat) => {
-              const count =
-                cat === "전체" ? SKILLS.length : SKILLS.filter((s) => s.category === cat).length;
-              return (
-                <Button
-                  key={cat}
-                  type="button"
-                  size="sm"
-                  shape="pill"
-                  variant={category === cat ? "default" : "outline"}
-                  aria-pressed={category === cat}
-                  onClick={() => setCategory(cat)}
-                  className="h-7 px-3 text-xs"
-                >
-                  {cat}
-                  <span className="ml-1 tabular-nums opacity-70">{count}</span>
-                </Button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-foreground text-lg font-semibold tracking-tight">개별 스킬 목록</h2>
+            <div role="group" aria-label="스킬 카테고리 필터" className="flex flex-wrap gap-1.5">
+              {["전체", ...SKILL_CATEGORIES].map((cat) => {
+                const count =
+                  cat === "전체" ? SKILLS.length : SKILLS.filter((s) => s.category === cat).length;
+                return (
+                  <Button
+                    key={cat}
+                    type="button"
+                    size="sm"
+                    shape="pill"
+                    variant={category === cat ? "default" : "outline"}
+                    aria-pressed={category === cat}
+                    onClick={() => setCategory(cat)}
+                    className="h-7 px-3 text-xs"
+                  >
+                    {cat}
+                    <span className="ml-1 tabular-nums opacity-70">{count}</span>
+                  </Button>
+                );
+              })}
+            </div>
           </div>
 
           <Link

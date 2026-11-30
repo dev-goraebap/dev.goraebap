@@ -53,7 +53,7 @@ jobs:
           pnpm build
           test -f apps/blog/dist/index.html
           test -f apps/blog/dist/marketplace/index.html
-          test -f apps/blog/dist/marketplace/fullstack/index.html
+          test -f apps/blog/dist/marketplace/goraebap-mode/index.html
 
       - name: Upload release to homeserver
         if: steps.check.outputs.ready == 'true'

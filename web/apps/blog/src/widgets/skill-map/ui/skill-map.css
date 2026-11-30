@@ -1,0 +1,61 @@
+.skill-map-flow {
+  --xy-background-color: transparent;
+  --xy-node-background-color: transparent;
+  --xy-node-border: none;
+  --xy-node-boxshadow-hover: none;
+  --xy-node-boxshadow-selected: none;
+  --xy-edge-stroke: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  --xy-edge-stroke-selected: var(--foreground);
+  --xy-controls-button-background-color: var(--card);
+  --xy-controls-button-background-color-hover: var(--muted);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--border);
+  --xy-attribution-background-color: transparent;
+}
+
+.skill-map-flow .react-flow__node {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.skill-map-flow .react-flow__handle {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--card);
+  background: color-mix(in oklab, var(--muted-foreground) 65%, transparent);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.skill-map-flow .react-flow__node:hover .react-flow__handle,
+.skill-map-flow .react-flow__node.selected .react-flow__handle {
+  background: var(--foreground);
+}
+
+.skill-map-flow .react-flow__edge-path {
+  transition:
+    stroke 180ms ease,
+    stroke-width 180ms ease,
+    opacity 180ms ease;
+}
+
+.skill-map-flow .react-flow__controls {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.skill-map-flow .react-flow__attribution {
+  font-size: 10px;
+  color: color-mix(in oklab, var(--muted-foreground) 65%, transparent);
+  padding: 2px 6px;
+}
+
+.skill-map-flow .react-flow__attribution a {
+  color: inherit;
+}

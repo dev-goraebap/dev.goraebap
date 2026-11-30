@@ -98,6 +98,29 @@ export interface PluginInfo {
   totalSkillTokens: number;
 }
 
+export type SkillLayer = "orchestrator" | "reference" | "utility";
+
+export interface SkillLinkEdge {
+  source: string;
+  target: string;
+  count: number;
+  kind: "orchestrates" | "references" | "feedback";
+}
+
+export interface SkillGlossaryLeaf {
+  id: string;
+  skillName: string;
+  title: string;
+  href: string;
+  termCount: number;
+}
+
+export interface SkillGraph {
+  edges: SkillLinkEdge[];
+  glossaryLeaves: SkillGlossaryLeaf[];
+  layerOf: Record<string, SkillLayer>;
+}
+
 const STACK_LABELS: Record<string, string> = {
   common: "공통",
   "react-tanstack": "React · TanStack",
@@ -332,6 +355,106 @@ function buildSkills(): SkillEntry[] {
 export const SKILLS: SkillEntry[] = buildSkills();
 
 export const SKILL_CATEGORIES: string[] = Array.from(new Set(SKILLS.map((s) => s.category)));
+
+function resolveTargetSkillFromLink(
+  skillName: string,
+  relPath: string,
+  rawHref: string,
+): string | null {
+  if (!rawHref || /^(https?:|mailto:|#|\/)/.test(rawHref)) return null;
+  const [filePart] = rawHref.split("#");
+  if (!filePart.endsWith(".md")) return null;
+  const segments = [skillName, ...relPath.split("/").slice(0, -1)];
+  for (const seg of decodeURI(filePart).split("/")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") segments.pop();
+    else segments.push(seg);
+  }
+  return segments[0] ?? null;
+}
+
+function buildSkillGraph(skills: SkillEntry[]): SkillGraph {
+  const skillNames = new Set(skills.map((s) => s.name));
+  const layerOf: Record<string, SkillLayer> = {};
+
+  for (const skill of skills) {
+    if (skill.playbooks.length > 0) {
+      layerOf[skill.name] = "orchestrator";
+    } else if (skill.invocation === "explicit" && skill.references.length === 0) {
+      layerOf[skill.name] = "utility";
+    } else {
+      layerOf[skill.name] = "reference";
+    }
+  }
+
+  const counts = new Map<string, number>();
+  const linkRe = /\]\(([^)]+\.md(?:#[^)]*)?)\)/g;
+
+  for (const skill of skills) {
+    const sources: { relPath: string; raw: string }[] = [];
+    for (const doc of skill.allDocs) {
+      sources.push({ relPath: doc.relPath, raw: doc.source });
+      for (const stack of doc.stacks) {
+        sources.push({ relPath: stack.relPath, raw: stack.source });
+      }
+    }
+    for (const item of sources) {
+      for (const match of item.raw.matchAll(linkRe)) {
+        const target = resolveTargetSkillFromLink(skill.name, item.relPath, match[1]);
+        if (target && target !== skill.name && skillNames.has(target)) {
+          const key = `${skill.name}->${target}`;
+          counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
+      }
+    }
+  }
+
+  const edges: SkillLinkEdge[] = [];
+  for (const [key, count] of counts) {
+    const [source, target] = key.split("->");
+    edges.push({
+      source,
+      target,
+      count,
+      kind: layerOf[source] === "orchestrator" ? "orchestrates" : "references",
+    });
+  }
+
+  const orchestrator = skills.find((s) => layerOf[s.name] === "orchestrator");
+  const utilities = skills.filter((s) => layerOf[s.name] === "utility");
+  if (orchestrator) {
+    for (const util of utilities) {
+      const exists = edges.some((e) => e.source === orchestrator.name && e.target === util.name);
+      if (!exists) {
+        edges.push({
+          source: orchestrator.name,
+          target: util.name,
+          count: 1,
+          kind: "feedback",
+        });
+      }
+    }
+  }
+
+  const glossaryLeaves: SkillGlossaryLeaf[] = [];
+  for (const skill of skills) {
+    for (const doc of skill.glossaryDocs) {
+      const termCount = (doc.source.match(/^###\s+/gm) ?? []).length;
+      const metaLabel = (doc.meta as { label?: string }).label;
+      glossaryLeaves.push({
+        id: `glossary:${skill.name}`,
+        skillName: skill.name,
+        title: metaLabel ? `${metaLabel} 용어집` : doc.title,
+        href: doc.href,
+        termCount,
+      });
+    }
+  }
+
+  return { edges, glossaryLeaves, layerOf };
+}
+
+export const SKILL_GRAPH: SkillGraph = buildSkillGraph(SKILLS);
 
 export const PLUGIN: PluginInfo = {
   name: marketJson.plugin.name,
