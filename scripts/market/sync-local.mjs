@@ -162,10 +162,16 @@ const nextState = { ...prevState, registries: { ...(prevState.registries ?? {}) 
 const hasClaude = runCommand(isWin ? 'where' : 'which', ['claude']).ok;
 const hasCodex = runCommand(isWin ? 'where' : 'which', ['codex']).ok;
 
+const currentMarketName = readMarketMeta(REPO_ROOT).name;
 let overallOk = true;
 
 for (const reg of registries) {
-  const repoDir = reg.localPath ? path.resolve(reg.localPath) : REPO_ROOT;
+  const isCurrentWorktree = localMode && Boolean(currentMarketName) && reg.name === currentMarketName;
+  const repoDir = isCurrentWorktree
+    ? REPO_ROOT
+    : reg.localPath
+      ? path.resolve(reg.localPath)
+      : REPO_ROOT;
   if (!fs.existsSync(repoDir)) {
     console.warn(`[SKIP] ${reg.name}: 로컬 경로가 없습니다 (${repoDir})`);
     continue;
@@ -227,10 +233,11 @@ for (const reg of registries) {
     const okParts = [];
     if (!localMode && reg.repo) okParts.push(`플러그인 ${pluginName}`);
     if (internalSkills.length > 0) okParts.push(`로컬 스킬 ${internalSkills.join(', ')}`);
+    const localNote = localMode && reg.repo ? ` (공개 ${pluginName}은 main 머지 후 반영)` : '';
     results.push({
       agent: 'Claude Code',
       ok: claudeOk,
-      note: claudeOk ? `${okParts.join(' + ') || '변경 없음'} 동기화 완료` : notes.join('; '),
+      note: claudeOk ? `${okParts.join(' + ') || '변경 없음'} 동기화 완료${localNote}` : notes.join('; '),
     });
   } else {
     results.push({ agent: 'Claude Code', ok: true, note: 'CLI 미설치(건너뜀)' });
@@ -266,10 +273,11 @@ for (const reg of registries) {
     const okParts = [];
     if (!localMode && reg.repo) okParts.push(`플러그인 ${pluginName}`);
     if (internalSkills.length > 0) okParts.push(`로컬 스킬 ${internalSkills.join(', ')}`);
+    const localNote = localMode && reg.repo ? ` (공개 ${pluginName}은 main 머지 후 반영)` : '';
     results.push({
       agent: 'Codex',
       ok: codexOk,
-      note: codexOk ? `${okParts.join(' + ') || '변경 없음'} 동기화 완료` : notes.join('; '),
+      note: codexOk ? `${okParts.join(' + ') || '변경 없음'} 동기화 완료${localNote}` : notes.join('; '),
     });
   } else {
     results.push({ agent: 'Codex', ok: true, note: 'CLI 미설치(건너뜀)' });
