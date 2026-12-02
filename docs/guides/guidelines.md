@@ -16,6 +16,7 @@
 | --- | --- | --- | --- | --- |
 | `goraebap-mode` | 워크플로 | `SKILL.md` + `playbooks/*` (+ `scripts/*`) | `conditional` | 공개 |
 | `lean-sdlc` | 워크플로 | `SKILL.md` + `references/*` | `conditional` | 공개 |
+| `issue-management` | 워크플로 | `SKILL.md` + `references/*` | `conditional` | 공개 |
 | `agent-context` | 워크플로 | `SKILL.md` + `references/*` | `conditional` | 공개 |
 | `frontend-uiux` | 프론트엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |
 | `frontend-engineering` | 프론트엔드 | `SKILL.md` + `references/*` + `glossary/` | `conditional` | 공개 |

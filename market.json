@@ -12,11 +12,11 @@
   "plugin": {
     "name": "kit",
     "displayName": "Kit",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "logo": "assets/logo.svg",
     "category": "Development",
-    "description": "고래밥 모드(모든 플레이북) · 경량 SDLC · 에이전트 컨텍스트 · 풀스택(UI/UX · FE · BE) 기준 · 피드백을 담은 데브 고래밥 단일 스킬 키트",
+    "description": "고래밥 모드(모든 플레이북) · 경량 SDLC · 이슈 관리 · 에이전트 컨텍스트 · 풀스택(UI/UX · FE · BE) 기준 · 피드백을 담은 데브 고래밥 단일 스킬 키트",
     "suggestedPrompts": [
       "goraebap-mode로 이 프로젝트에 경량 SDLC(docs/specs · docs/adr) 온보딩을 진행해 줘",
       "goraebap-mode로 새 풀스택 기능의 명세를 정리하고 백엔드·프론트엔드·UI까지 구현해 줘",
@@ -33,6 +33,11 @@
     "lean-sdlc": {
       "category": "워크플로",
       "role": "Use-Case 3.0 명세 · ADR · 커밋 규약",
+      "invocation": "conditional"
+    },
+    "issue-management": {
+      "category": "워크플로",
+      "role": "이슈 트래커 어댑터 · 트리아지 5역할 · 이슈 작성과 처리 규약",
       "invocation": "conditional"
     },
     "agent-context": {

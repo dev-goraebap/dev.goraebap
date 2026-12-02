@@ -10,12 +10,14 @@
 - **블로그는 순수 뷰어 (스킬 중심 마켓플레이스 · 스킬북)**: `web/apps/blog/`가 루트 `skills/`를 직접 읽어 `/marketplace` 스킬 중심 카탈로그·스킬북·통합 용어집(`/glossary`)·검색을 렌더링하고, 사람용 에세이·아티클은 `web/apps/blog/content/blog/`에 둡니다.
 - **디자인 시스템 레지스트리**: 스타일 레시피와 프레임워크별 어댑터(React, Angular)를 [dev.goraebap.xyz/r](https://dev.goraebap.xyz/r/registry.json)에서 제공합니다.
 
+- **이슈 관리**: `issue-management`가 저장소별 트래커 연결, 기본 트리아지 라벨 매핑 및 이슈 기록 규약을 소유합니다. `goraebap-mode`의 플레이북에서 이를 실행하고 `lean-sdlc`의 명세·ADR을 연결합니다.
+
 ## 저장소 구성
 
 | 경로 | 내용 |
 | --- | --- |
 | `market.json` · `plugin.json` | 마켓 메타데이터 · 단일 플러그인(`kit`) · 스킬별 호출 정책(`conditional`/`explicit`) · `internal` 설정 |
-| `skills/<skill>/` | 제로-빌드 유니버설 스킬 원본 (`goraebap-mode`, `lean-sdlc`, `agent-context`, `frontend-uiux`, `frontend-engineering`, `backend-engineering`, `feedback`, 비공개 `skill-hotfix`) |
+| `skills/<skill>/` | 제로-빌드 유니버설 스킬 원본 (`goraebap-mode`, `lean-sdlc`, `issue-management`, `agent-context`, `frontend-uiux`, `frontend-engineering`, `backend-engineering`, `feedback`, 비공개 `skill-hotfix`) |
 | `evals/` | 스킬 실행 평가(`claude plugin eval`) 케이스 |
 | `scripts/market/` | 공통 마켓 엔진 (`sync-manifests.mjs`, `lint.mjs`, `check-links.mjs`, `sync-local.mjs`) |
 | `.claude-plugin/` · `.codex-plugin/` · `.agents/plugins/` | Claude Code · Codex 플러그인 및 마켓플레이스 매니페스트 (`sync-manifests.mjs` 자동 생성) |
@@ -34,7 +36,7 @@
 npx skills add dev-goraebap/dev.goraebap
 
 # 필요한 스킬만 선택 설치
-npx skills add dev-goraebap/dev.goraebap --skill goraebap-mode lean-sdlc frontend-engineering
+npx skills add dev-goraebap/dev.goraebap --skill goraebap-mode lean-sdlc issue-management frontend-engineering
 
 # 최신 기준 업데이트
 npx skills update

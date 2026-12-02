@@ -89,12 +89,26 @@ function writeState(next) {
   fs.writeFileSync(STATE_FILE, JSON.stringify(next, null, 2) + '\n', 'utf8');
 }
 
-function readMarketMeta(repoDir) {
+function readMarketMeta(repoDir, ref) {
+  if (ref) {
+    const json = execFileSync('git', ['show', `${ref}:market.json`], { cwd: repoDir, encoding: 'utf8' });
+    return JSON.parse(json);
+  }
   try {
     return JSON.parse(fs.readFileSync(path.join(repoDir, 'market.json'), 'utf8'));
   } catch {
     return {};
   }
+}
+
+function listSkillsFromRef(repoDir, ref) {
+  const files = execFileSync('git', ['ls-tree', '-r', '--name-only', ref, 'skills'], {
+    cwd: repoDir, encoding: 'utf8',
+  }).split(/\r?\n/);
+  return files.flatMap(file => {
+    const match = file.match(/^skills\/([^/]+)\/SKILL\.md$/);
+    return match ? [match[1]] : [];
+  }).sort();
 }
 
 function listSkillsFromWorktree(repoDir) {
@@ -192,9 +206,10 @@ for (const reg of registries) {
     }
   }
 
-  const marketMeta = readMarketMeta(repoDir);
+  // Remote sync must discover skills from the same ref copied below: a local checkout may be older or on another branch.
+  const marketMeta = readMarketMeta(repoDir, localMode ? undefined : 'origin/main');
   const pluginName = marketMeta.plugin?.name ?? 'kit';
-  const allSkills = listSkillsFromWorktree(repoDir);
+  const allSkills = localMode ? listSkillsFromWorktree(repoDir) : listSkillsFromRef(repoDir, 'origin/main');
   const publicSkills = allSkills.filter(s => !marketMeta.skills?.[s]?.internal);
   const internalSkills = allSkills.filter(s => Boolean(marketMeta.skills?.[s]?.internal));
 

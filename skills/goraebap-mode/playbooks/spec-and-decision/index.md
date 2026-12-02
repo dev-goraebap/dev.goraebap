@@ -10,15 +10,16 @@ icon: transition
 - 명세 작성 기준: [기능 명세와 설계 규약](../../../lean-sdlc/references/spec-and-design/index.md)
 - ADR 작성 기준: [결정기록(ADR) 규약](../../../lean-sdlc/references/adr/index.md)
 - 커밋·보고 기준: [작업과 커밋 루프](../../../lean-sdlc/references/commit-loop/index.md)
-- 이슈 트래커 기준: [이슈 트래커 규약](../../../lean-sdlc/references/issue-tracker/index.md)
+- 이슈 트래커 기준: [이슈 트래커 규약](../../../issue-management/references/issue-tracker/index.md), [이슈와 작업 기록](../../../issue-management/references/issue-lifecycle/index.md)
 
 ## 1. 작업 전 맥락과 기존 결정 확인
 
 1. `git status`와 현재 브랜치를 확인해 진행 중인 변경이나 기존 staging을 보존합니다.
 2. 루트 `AGENTS.md`에서 이 저장소의 명세 경로(기본 `docs/specs/`), ADR 경로(기본 `docs/adr/`), 프로젝트 가이드와 이슈 트래커 어댑터(`docs/agents/issue-tracker.md`)를 확인합니다.
 3. 작업 요청에 이슈 번호·URL이나 티켓 참조가 포함되어 있다면 `docs/agents/issue-tracker.md`에 적힌 조회 규칙으로 원문과 댓글 맥락을 먼저 읽습니다.
-4. 수정할 기능의 `docs/specs/<feature>/` 문서와 관련된 `docs/adr/` 파일을 먼저 읽습니다. 파일이 아직 없다면 조용히 넘어갑니다.
-5. 요청이 기존 ADR의 결정과 어긋나면 조용히 덮어쓰지 않고, 어떤 ADR과 충돌하는지와 다시 열 이유를 사용자에게 먼저 드러냅니다.
+4. 요청에 관련 이슈가 있으면 [이슈와 작업 기록](../../../issue-management/references/issue-lifecycle/index.md)에 따라 저장소의 진행·종료 정책을 확인합니다.
+5. 수정할 기능의 `docs/specs/<feature>/` 문서와 관련된 `docs/adr/` 파일을 먼저 읽습니다. 파일이 아직 없다면 조용히 넘어갑니다.
+6. 요청이 기존 ADR의 결정과 어긋나면 조용히 덮어쓰지 않고, 어떤 ADR과 충돌하는지와 다시 열 이유를 사용자에게 먼저 드러냅니다.
 
 ## 2. 명세 대상 필터링
 
@@ -43,7 +44,7 @@ icon: transition
 
 1. 코드 변경에 맞는 린트·타입 검사·테스트·빌드를 실제로 실행합니다.
 2. 문서만 수정한 경우에는 마크다운 상대 링크, 수용 조건과 코드의 일치, ADR 번호 중복 여부를 확인합니다.
-3. 결과 보고에서 **문서 반영 · 실제 실행한 검증 · 미실행 항목 · 커밋 여부**를 사실대로 구분해 알립니다.
+3. 결과 보고에서 **문서 반영 · 실제 실행한 검증 · 미실행 항목 · 커밋 여부**를 사실대로 구분해 알립니다. 관련 이슈의 결과·종료는 저장소 정책과 이슈 관리 규약의 범위에서 실제 상태를 반영합니다. UI 변경은 [UI 변경의 검증 증거](../../../issue-management/references/issue-lifecycle/index.md#ui-변경의-검증-증거)에 따라 대표 화면 캡처와 검증 결과를 관련 이슈에 남깁니다.
 
 ## 6. 결정 단위 커밋 마무리
 
