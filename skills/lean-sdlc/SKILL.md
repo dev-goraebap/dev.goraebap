@@ -15,7 +15,7 @@ description: "프로젝트 AGENTS.md에 경량 SDLC(docs/specs · docs/adr) 사�
 | --- | --- |
 | 무엇을 명세로 남길지, Use-Case 3.0 기반 `docs/specs/<feature>/` 구조와 작성 규칙 | [기능 명세와 설계 규약](references/spec-and-design/index.md) |
 | 언제 ADR을 쓸지, `docs/adr/NNNN-<slug>.md` 3조건과 append-only 불변 원칙 | [결정기록(ADR) 규약](references/adr/index.md) |
-| 작업 중 문서 보류, 결정 단위 1커밋, 미커밋 1회 제안과 사실 기반 완료 보고 | [작업과 커밋 루프](references/commit-loop/index.md) |
+| 작업 중 문서 보류, 검증 통과 결정 단위 로컬 커밋(수동 커밋 프로젝트는 1회 제안), 푸시·배포 분리와 사실 기반 완료 보고 | [작업과 커밋 루프](references/commit-loop/index.md) |
 
 이슈 트래커, 트리아지 및 작업 진행 기준은 별도 [issue-management](../issue-management/SKILL.md) 스킬이 소유합니다.
 
